@@ -23,4 +23,4 @@ Revisão de 17 de dezembro de 2026. Escopo de código, configuração, empacotam
 
 ## Limites
 
-A simulação de versão usa o identificador do cliente ao consultar o canal. Não houve instalação em cada máquina antiga. Não foram repetidas ações reais de conta, publicação de vídeo, sincronização do histórico, testes de mídia em todos os dispositivos nem consultas pagas ao Gemini. Manter o teste de uma conta dedicada separado da validação do instalador.
+Além da simulação pelo identificador do cliente, um processo isolado carregou cada assembly de 3.10.30 a 3.10.34 e executou os métodos de validação da assinatura e rota sobre o manifesto público. Os cinco aceitaram a versão 3.10.34. Não houve instalação em cada máquina antiga. Não foram repetidas ações reais de conta, publicação de vídeo, sincronização do histórico, testes de mídia em todos os dispositivos nem consultas pagas ao Gemini. Manter o teste de uma conta dedicada separado da validação do instalador.
