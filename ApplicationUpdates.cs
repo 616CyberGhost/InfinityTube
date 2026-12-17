@@ -59,9 +59,16 @@ namespace YouTubeClient {
     if(availableUpdate==null){await CheckForUpdates(false);if(availableUpdate==null)return;}
     ShowReleaseNotes();
    };
-   updateTimer.Tick+=async(s,e)=>{if(prefs.AutoCheckUpdates||prefs.AutoDownloadUpdates)await CheckForUpdates(true);};
-   window.Loaded+=async(s,e)=>{updateTimer.Start();if(prefs.AutoCheckUpdates||prefs.AutoDownloadUpdates)await CheckForUpdates(true);};
-   window.Closed+=(s,e)=>{updateTimer.Stop();updateHintTimer.Stop();};
+   WireAutomaticUpdateChecks(window, updateTimer, CheckForUpdates);
+   window.Closed+=(s,e)=>updateHintTimer.Stop();
+  }
+  private static void WireAutomaticUpdateChecks(Window owner, DispatcherTimer timer, Func<bool, Task> check){
+   timer.Tick+=async(s,e)=>await check(true);
+   owner.Loaded+=async(s,e)=>{
+    timer.Start();
+    await check(true);
+   };
+   owner.Closed+=(s,e)=>timer.Stop();
   }
   void UpdateCheckButton(Button button,string label,bool busy){if(button==null)return;if(!busy){button.Content=label;return;}var row=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};var icon=new TextBlock{Text="\uE863",FontFamily=Navigation.Icons,FontSize=17,Margin=new Thickness(0,0,8,0),RenderTransform=new RotateTransform(),RenderTransformOrigin=new Point(.5,.5)};icon.SetResourceReference(TextBlock.ForegroundProperty,"Accent");icon.RenderTransform.BeginAnimation(RotateTransform.AngleProperty,new DoubleAnimation(0,360,TimeSpan.FromMilliseconds(850)){RepeatBehavior=RepeatBehavior.Forever});row.Children.Add(icon);row.Children.Add(new TextBlock{Text=label,VerticalAlignment=VerticalAlignment.Center});button.Content=row;}
   readonly DispatcherTimer updateHintTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(8)};

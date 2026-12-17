@@ -6,7 +6,8 @@ Data de referência 17 de dezembro de 2026. A tabela cobre a linha de distribui�
 | --- | --- | --- |
 | 3.10.34 | Canal unificado, manifesto assinado e instalação por confirmação. | Primeira referência do código público. Instalador arquivado no repositório privado. |
 | 3.10.35 | Configurações com um botão de atualização e componentes no pacote completo. | Instalador arquivado no repositório privado. |
-| 3.10.36 | Recuperação do contexto do assistente quando a etapa de interpretação falha. | Instalador no canal de atualização e em release privada. |
+| 3.10.37 | Verificação automática mesmo com a preferência antiga desativada. | Canal de atualização e release privada. |
+| 3.10.36 | Recuperação do contexto do assistente quando a etapa de interpretação falha. | Instalador arquivado no repositório privado. |
 
 ## Manutenção
 

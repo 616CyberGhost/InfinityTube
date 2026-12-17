@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.10.37 · 17 de dezembro de 2026
+
+- O app volta a verificar atualizações automaticamente ao abrir e a cada seis horas, inclusive se a verificação anterior estava desligada.
+- Configurações mantém um botão para verificar manualmente. A preferência antiga de download continua valendo e a instalação exige confirmação.
+
 ## 3.10.36 · 17 de dezembro de 2026
 
 - Quando o serviço de classificação falha, o assistente tenta responder com os turnos da conversa. Se o histórico não resolver a pergunta, pede um esclarecimento específico.

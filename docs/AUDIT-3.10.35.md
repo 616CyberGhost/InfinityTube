@@ -36,6 +36,6 @@ No novo servidor, quatro pedidos com dados fictícios passaram. A pergunta do ca
 ### Pendências verificadas
 
 - O limite de contexto e o filtro por vídeo ainda descartam ou encurtam turnos em certas conversas. Os pedidos enviados enquanto a resposta anterior está pendente recebem o assunto da pergunta anterior, mas ainda não têm o texto da resposta.
-- A configuração simplificada preserva a automação já salva. Uma instalação com as duas opções antigas desativadas depende da verificação manual e não tem um controle equivalente exposto nessa tela.
+- **Corrigido na 3.10.37.** A verificação automática ocorre mesmo que as duas preferências antigas estejam desabilitadas. Um teste exercita o carregamento da janela, um disparo periódico e a parada do temporizador no fechamento. A preferência de download permanece separada da verificação.
 - As tarefas sem espera e os blocos catch vazios registrados acima ainda exigem testes de navegação, notificação e upload. Os avisos por si só não demonstram uma falha em produção.
 - A documentação identifica as obrigações pendentes de redistribuição de dependências, permissões da plataforma, identificação do controlador e retenção. Os textos descrevem o estado e as responsabilidades. A aprovação e a comprovação documental dessas obrigações permanecem pendentes.
