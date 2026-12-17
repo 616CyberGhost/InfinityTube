@@ -28,22 +28,17 @@ namespace YouTubeClient {
   public string NotesEs {get;set;}
  }
  public partial class Shell {
-  AppUpdateManifest availableUpdate;Button updateHeader,checkUpdateButton,downloadUpdateButton;Border updateDot,updateCard;TextBlock updateStatus;ProgressBar updateProgress;bool checkingUpdate,downloadingUpdate;string downloadedUpdate;readonly DispatcherTimer updateTimer=new DispatcherTimer{Interval=TimeSpan.FromHours(6)};
+  AppUpdateManifest availableUpdate;Button updateHeader,checkUpdateButton;Border updateDot,updateCard;TextBlock updateStatus;ProgressBar updateProgress;bool checkingUpdate,downloadingUpdate;string downloadedUpdate;readonly DispatcherTimer updateTimer=new DispatcherTimer{Interval=TimeSpan.FromHours(6)};
   string UpdateFeed(){try{string url=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Tools","update-feed-url.txt")).Trim();Uri uri;return Uri.TryCreate(url,UriKind.Absolute,out uri)&&uri.Scheme=="https"&&String.IsNullOrEmpty(uri.UserInfo)?url:null;}catch{return null;}}
   void WireUpdates(){
    var settings=E<FrameworkElement>("LocalFilesSettings").Parent as StackPanel;if(settings==null)return;
    var panel=new StackPanel{Margin=new Thickness(0,30,0,0),Background=Brushes.Transparent};panel.Children.Add(new TextBlock{Text="Atualizações",FontSize=20,FontWeight=FontWeights.SemiBold});
    panel.Children.Add(new TextBlock{Text="InfinityTube "+Assembly.GetExecutingAssembly().GetName().Version.ToString(3),Margin=new Thickness(0,8,0,12)});
-   var autoCheck=new CheckBox{Content="Verificar atualizações automaticamente",IsChecked=prefs.AutoCheckUpdates,Margin=new Thickness(0,6,0,8)};
-   var autoDownload=new CheckBox{Content="Baixar atualizações automaticamente",IsChecked=prefs.AutoDownloadUpdates,Margin=new Thickness(0,0,0,12)};panel.Children.Add(autoCheck);panel.Children.Add(autoDownload);
-   autoCheck.SetResourceReference(Control.ForegroundProperty,"Fg");autoDownload.SetResourceReference(Control.ForegroundProperty,"Fg");autoCheck.Click+=(s,e)=>{prefs.AutoCheckUpdates=autoCheck.IsChecked==true;Persist();};autoDownload.Click+=async(s,e)=>{
-    prefs.AutoDownloadUpdates=autoDownload.IsChecked==true;Persist();
-    if(prefs.AutoDownloadUpdates)await CheckForUpdates(true);
-   };
-   var buttons=new WrapPanel();checkUpdateButton=new Button{Content="Verificar agora",Margin=new Thickness(0,0,10,8)};downloadUpdateButton=new Button{Content="Baixar atualização",Visibility=Visibility.Collapsed,Margin=new Thickness(0,0,0,8)};buttons.Children.Add(checkUpdateButton);buttons.Children.Add(downloadUpdateButton);panel.Children.Add(buttons);
+   checkUpdateButton=new Button{Content=UpdateLabel("Verificar agora"),HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,0,0,8)};
+   panel.Children.Add(checkUpdateButton);
    updateProgress=new ProgressBar{Minimum=0,Maximum=100,Height=5,Visibility=Visibility.Collapsed,Margin=new Thickness(0,6,0,8)};panel.Children.Add(updateProgress);
    updateStatus=new TextBlock{Text="",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,12)};updateStatus.SetResourceReference(TextBlock.ForegroundProperty,"Muted");panel.Children.Add(updateStatus);
-   WireComponentVersions(panel);settings.Children.Add(panel);
+   settings.Children.Add(panel);
    // Keep the local-file section last, as requested.
    var local=E<UIElement>("LocalFilesSettings");settings.Children.Remove(local);settings.Children.Add(local);
    var icon=new Grid{Width=32,Height=24,IsHitTestVisible=false};
@@ -59,10 +54,6 @@ namespace YouTubeClient {
    var title=(StackPanel)E<Button>("ThemeButton").Parent;
    title.Children.Insert(title.Children.IndexOf(E<Button>("ThemeButton"))+1,updateHeader);
    checkUpdateButton.Click+=async(s,e)=>await CheckForUpdates(false);
-   downloadUpdateButton.Click+=async(s,e)=>{
-    if(UpdateReady())ShowReleaseNotes();
-    else await DownloadUpdate();
-   };
    updateHeader.Click+=async(s,e)=>{
     if(checkingUpdate||installingUpdate)return;
     if(availableUpdate==null){await CheckForUpdates(false);if(availableUpdate==null)return;}
@@ -99,7 +90,7 @@ namespace YouTubeClient {
    string feed=UpdateFeed();
    if(feed==null){if(!quiet)UpdateMessage(UpdateText("Canal de atualização indisponível.","Update channel unavailable.","Canal de actualización no disponible."),true);return;}
    checkingUpdate=true;
-   checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=false;
+   checkUpdateButton.IsEnabled=false;
    UpdateCheckButton(checkUpdateButton,UpdateLabel("Verificando…"),true);
    updateStatus.Text=UpdateLabel("Verificando atualizações…");
    try{using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromSeconds(25),MaxResponseContentBufferSize=65536}){
@@ -111,7 +102,7 @@ namespace YouTubeClient {
     if(latest<running)throw new InvalidDataException();
     if(latest==running){
      availableUpdate=null;downloadedUpdate=null;
-     updateDot.Visibility=downloadUpdateButton.Visibility=Visibility.Collapsed;
+     updateDot.Visibility=Visibility.Collapsed;
      HideUpdateHint();
      UpdateMessage(UpdateLabel("O InfinityTube está atualizado."),!quiet);return;
     }
@@ -125,18 +116,14 @@ namespace YouTubeClient {
      updateStatus.Text=UpdateText("Verificando o pacote…","Verifying the package…","Verificando el paquete…");
      downloadedUpdate=await ValidPackage(target,manifest)?target:null;
     }
-    downloadUpdateButton.Visibility=Visibility.Visible;
-    downloadUpdateButton.Content=UpdateLabel("Baixar atualização");
     checkingUpdate=false;
     if(UpdateReady())ReadyMessage(first||!quiet);
     else if(prefs.AutoDownloadUpdates)await DownloadUpdate();
     else UpdateMessage(UpdateText("Baixe agora e instale quando quiser.","Download now and install when you like.","Descarga ahora e instala cuando quieras."),first||!quiet);
    }}catch{if(quiet)updateTimer.Interval=TimeSpan.FromMinutes(15);checkingUpdate=false;UpdateMessage(UpdateLabel("Não foi possível verificar atualizações. Confira sua conexão e tente novamente."),!quiet);}
-   finally{checkingUpdate=false;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=true;UpdateCheckButton(checkUpdateButton,UpdateLabel("Verificar agora"),false);}
+   finally{checkingUpdate=false;checkUpdateButton.IsEnabled=true;UpdateCheckButton(checkUpdateButton,UpdateLabel("Verificar agora"),false);}
   }
   void ReadyMessage(bool notify){
-   downloadUpdateButton.Visibility=Visibility.Visible;
-   downloadUpdateButton.Content=UpdateLabel("Instalar atualização");
    UpdateMessage(UpdateText("Download verificado. O app será reiniciado ao instalar.",
     "Download verified. The app will restart when you install.",
     "Descarga verificada. La aplicación se reiniciará al instalar."),notify);
@@ -292,10 +279,8 @@ namespace YouTubeClient {
   }
   async Task DownloadUpdate(){
    if(availableUpdate==null||downloadingUpdate||checkingUpdate||UpdateReady())return;
-   downloadUpdateButton.Visibility=Visibility.Visible;
    var manifest=availableUpdate;string target=UpdatePath(manifest),partial=target+".partial";
-   downloadUpdateButton.Content=UpdateLabel("Baixar atualização");
-   downloadedUpdate=null;downloadingUpdate=true;downloadUpdateButton.IsEnabled=checkUpdateButton.IsEnabled=false;
+   downloadedUpdate=null;downloadingUpdate=true;checkUpdateButton.IsEnabled=false;
    updateProgress.Value=0;updateProgress.Visibility=Visibility.Visible;
    UpdateMessage(UpdateText("Baixando em segundo plano. Você escolhe quando instalar.","Downloading in the background. You choose when to install.","Descargando en segundo plano. Tú decides cuándo instalar."),updateCard!=null);
    bool verified=false;
@@ -310,7 +295,7 @@ namespace YouTubeClient {
     downloadedUpdate=target;verified=true;
    }catch{try{if(File.Exists(partial))File.Delete(partial);}catch{}}
    finally{
-    downloadingUpdate=false;downloadUpdateButton.IsEnabled=checkUpdateButton.IsEnabled=true;
+    downloadingUpdate=false;checkUpdateButton.IsEnabled=true;
     updateProgress.IsIndeterminate=false;updateProgress.Visibility=Visibility.Collapsed;
    }
    if(verified)ReadyMessage(true);
@@ -322,11 +307,11 @@ namespace YouTubeClient {
    var current=Assembly.GetExecutingAssembly().Location;
    var destination=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","InfinityTube","InfinityTube.exe");
    bool installed=String.Equals(Path.GetFullPath(current),Path.GetFullPath(destination),StringComparison.OrdinalIgnoreCase);
-   installingUpdate=downloadingUpdate=true;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=false;
+   installingUpdate=downloadingUpdate=true;checkUpdateButton.IsEnabled=false;
    try{
     using(var packageLock=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
     if(!await ValidPackage(path,manifest)){
-     downloadedUpdate=null;downloadUpdateButton.Content=UpdateLabel("Baixar atualização");downloadUpdateButton.Visibility=Visibility.Visible;
+     downloadedUpdate=null;
      throw new InvalidDataException();
     }
     if(availableUpdate!=manifest||!window.IsVisible)return;
@@ -340,7 +325,7 @@ namespace YouTubeClient {
     }
     if(installed)window.Close();
    }catch{UpdateMessage(UpdateText("Não foi possível abrir ou verificar o instalador. Tente novamente.","Could not open or verify the installer. Try again.","No se pudo abrir o verificar el instalador. Inténtalo de nuevo."),true);}
-   finally{installingUpdate=downloadingUpdate=false;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=true;}
+   finally{installingUpdate=downloadingUpdate=false;checkUpdateButton.IsEnabled=true;}
   }
  }
 }

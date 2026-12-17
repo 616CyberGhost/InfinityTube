@@ -1,6 +1,6 @@
 # Privacidade e dados
 
-Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.34. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
+Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.35. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
 
 ## Neste computador
 
@@ -13,7 +13,7 @@ Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3
 
 A navegação, autenticação, mídia, legendas e ações da conta podem enviar consultas, identificadores e conteúdo selecionado aos serviços do Google e do YouTube. Uploads podem enviar vídeo, título, miniatura e outros dados informados. O app usa serviços da API do YouTube. Consulte os [termos](https://www.youtube.com/t/terms) e a [privacidade do Google](https://policies.google.com/privacy).
 
-O assistente online pode enviar ao servidor da implantação e ao Gemini o texto do chat, contexto anterior, idioma, data, fuso, vídeo, métricas, descrição e legendas. Consultas públicas podem chegar a outros motores de busca e sites de notícias. Evite informações sensíveis. O processamento local de voz usa componentes de reconhecimento no computador. Atualizações consultam a infraestrutura Cloudflare e repositórios de componentes. Serviços externos recebem dados de rede, como o IP, e podem manter registros segundo suas próprias políticas. Consulte a [Cloudflare](https://www.cloudflare.com/privacypolicy/) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms).
+O assistente online pode enviar ao servidor da implantação e ao Gemini o texto do chat, contexto anterior, idioma, data, fuso, vídeo, métricas, descrição e legendas. Consultas públicas podem chegar a outros motores de busca e sites de notícias. Evite informações sensíveis. O processamento local de voz usa componentes de reconhecimento no computador. A atualização do app consulta o canal Cloudflare e baixa o instalador completo. Serviços externos recebem dados de rede, como o IP, e podem manter registros segundo suas próprias políticas. Consulte a [Cloudflare](https://www.cloudflare.com/privacypolicy/) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms).
 
 Ao traduzir comentários, o texto pode chegar ao Google Tradutor. A consulta de estimativas de votos envia o identificador do vídeo ao [Return YouTube Dislike](https://returnyoutubedislike.com/). As estimativas podem divergir dos números do canal.
 
@@ -22,3 +22,7 @@ O servidor do assistente pode guardar em cache por até 24 horas resumos e descr
 ## Controles
 
 Use os controles locais de histórico e pesquisa, saia da conta e, quando necessário, [revogue o acesso no Google](https://myaccount.google.com/permissions). Consulte a [Minha Atividade](https://myactivity.google.com/product/youtube) para dados da conta. Para solicitações sobre servidores de terceiros, procure o operador da instalação. Não publique dados pessoais, cookies, históricos ou tokens em issues. Uma cópia deste aviso por si só não comprova exclusão automática, cumprimento de prazos ou adequação à LGPD.
+
+## Bases e direitos no Brasil
+
+Quando a LGPD se aplicar, o operador deve documentar a hipótese legal para cada finalidade. A execução de um serviço solicitado pode fundamentar o tratamento estritamente necessário quando atender ao art. 7º, V. Quando a base escolhida for consentimento, ele deve ser específico, demonstrável e revogável. Autorizar uma conta via OAuth é uma permissão técnica. A base legal depende da finalidade e da implantação. O operador também deve informar o contato, viabilizar os direitos do art. 18, avaliar transferências internacionais e adotar as medidas de segurança do art. 46. [Lei 13.709/2018](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).

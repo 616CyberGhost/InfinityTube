@@ -23,7 +23,7 @@ class UpdateProbe {
    System.Threading.SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());shell=new Shell();var w=(Window)Get("window");var prefs=(Preferences)Get("prefs");
    var root=(Grid)w.FindName("Root");var button=(Button)Get("updateHeader");var dot=(Border)Get("updateDot");
    Check(dot.Visibility==Visibility.Collapsed,"no dot when current");
-   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version="3.10.34",ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
+   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version="3.10.35",ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
    Set("availableUpdate",manifest);dot.Visibility=Visibility.Visible;
    Call("UpdateMessage","Baixando em segundo plano. Você escolhe quando instalar.",true);
    Check(Get("updateCard")==null,"delay until intro finishes");
@@ -45,7 +45,7 @@ class UpdateProbe {
      var pos=card.TranslatePoint(new Point(),root);
      Check(card.ActualWidth==360&&card.ActualHeight>=70&&pos.Y>=100&&pos.X+card.ActualWidth<=1080,"card fits "+language+" light "+light);
      Console.WriteLine("dot "+dot.ActualWidth+" vis "+dot.Visibility+" button "+button.ActualWidth+" "+button.Visibility+" parent "+button.Parent);Check(Math.Abs(dot.ActualWidth-10)<1&&dot.Visibility==Visibility.Visible&&button.ActualWidth>=32,"dot stays after download");
-     Check(((Button)Get("downloadUpdateButton")).Visibility==Visibility.Visible,"settings can install");
+     Check(Get("checkUpdateButton") is Button,"settings can check the app update");
      var dialog=(Window)Call("BuildReleaseDialog",manifest);
      var panel=(StackPanel)dialog.Content;dialog.Content=null;
      var actions=(StackPanel)panel.Children[3];

@@ -4,7 +4,7 @@ Projeto independente de portfólio. Use somente serviços, contas e conteúdo pa
 
 ## Atualização
 
-Em Configurações, escolha se quer verificar e baixar automaticamente. Com uma dessas opções ativa, o aplicativo verifica a versão ao iniciar e a cada seis horas. O ponto vermelho indica uma versão mais recente. Abra o ícone para ver as novidades. Baixar não instala. Depois de conferir o pacote, use Instalar para atualizar e reiniciar. Dispensar mantém o aviso no ícone. O instalador interativo é usado em cópias portáteis.
+Em Configurações, use **Verificar atualizações**. O instalador completo inclui os componentes do aplicativo. A verificação em segundo plano usa a preferência já salva e ocorre na abertura e a cada seis horas quando habilitada. O ponto vermelho indica uma versão mais recente. Abra o ícone para ver as novidades. Baixar não instala. Depois de conferir o pacote, use Instalar para atualizar e reiniciar. Dispensar mantém o aviso no ícone. O instalador interativo é usado em cópias portáteis.
 
 ## Dados
 

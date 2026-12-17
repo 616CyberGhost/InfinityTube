@@ -28,6 +28,6 @@ Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $
 
 ## O que o usuário vê
 
-Com verificação ou download automático ativo, a versão 3.10.34 consulta na abertura e a cada seis horas. Uma falha em segundo plano reduz o intervalo para 15 minutos. O aviso aparece uma vez por abertura. O ponto vermelho continua disponível. Baixar não autoriza instalar. Ao confirmar a instalação, o app instalado é fechado, atualizado e reaberto. A cópia portátil abre o assistente interativo. Também há acesso em Configurações.
+Com verificação ou download automático ativo nas preferências salvas, o app consulta na abertura e a cada seis horas. Uma falha em segundo plano reduz o intervalo para 15 minutos. O aviso aparece uma vez por abertura. O ponto vermelho continua disponível. Baixar não autoriza instalar. Ao confirmar a instalação, o app instalado é fechado, atualizado e reaberto. A cópia portátil abre o assistente interativo. Em Configurações, use **Verificar atualizações**. O download e a instalação são acionados pelo aviso ou pelo ícone no cabeçalho.
 
 O Worker retorna 503 se faltar o instalador referenciado ou se o manifesto apontar para outra origem. A assinatura é conferida no cliente. Um canal desativado, bloqueio de rede ou uma versão antiga sem URL configurada exige intervenção local. Não há telemetria de instalações individuais.

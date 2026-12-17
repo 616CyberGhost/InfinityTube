@@ -1,6 +1,6 @@
 # Revisão de políticas e distribuição
 
-Referência da versão 3.10.34, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
+Referência da versão 3.10.35, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
 
 | Tema | Decisão antes de distribuir |
 | --- | --- |
@@ -11,6 +11,13 @@ Referência da versão 3.10.34, 17 de dezembro de 2026. Esta é uma lista de dec
 | Nome e marca | Preservar autoria e independência. Avaliar o nome e a arte em conjunto conforme as [diretrizes de marca](https://developers.google.com/youtube/terms/branding-guidelines). Não presumir que um aviso ou o uso de um termo isolado resolve o risco de associação. |
 | Privacidade | Identificar controlador, canal de contato, finalidade, base legal, retenção, exclusão e transferências. Validar revogação, eliminação e prazos da API. Revisar a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e os [termos de dados do Google](https://developers.google.com/terms/api-services-user-data-policy). |
 | Binários | Reunir avisos, licenças e fontes correspondentes às versões distribuídas, inclusive componentes transitivos e scripts exigidos pela [GPLv3 seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6). Ver [inventário](../THIRD-PARTY.md). Repositório privado não torna privada a rota pública de download. |
+
+## Bases jurídicas brasileiras
+
+- **Software e licença.** O código original do InfinityTube é publicado pela licença MIT. O regime de proteção dos programas de computador está na Lei 9.609/1998, art. 2º. Preserve os avisos de licença aplicáveis às contribuições e dependências. [Lei do Software](https://www.planalto.gov.br/ccivil_03/leis/l9609.htm).
+- **Conteúdo audiovisual e arte.** A distribuição de código e o uso de vídeos, músicas, imagens e legendas têm permissões próprias. Verifique a autorização para a modalidade de uso e as exceções aplicáveis conforme os arts. 29 e 46. [Lei de Direitos Autorais](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm).
+- **Marca.** Use InfinityTube como identidade do projeto. Preserve os nomes de provedores quando forem necessários para atribuição, termos ou privacidade. A disponibilidade do nome e o risco de associação dependem do conjunto da marca e do uso, inclusive o art. 124, XIX. [Lei da Propriedade Industrial](https://www.planalto.gov.br/ccivil_03/leis/l9279.htm) · [Diretrizes de atribuição da API](https://developers.google.com/youtube/terms/branding-guidelines).
+- **Assistente.** Verifique elegibilidade, público, região, modalidade contratada e tratamento de conteúdo antes de oferecer o serviço a terceiros. Documente o envio de dados e o prazo de retenção. [Termos da API Gemini](https://ai.google.dev/gemini-api/terms).
 
 ## Situação
 

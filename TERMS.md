@@ -1,6 +1,6 @@
 # Condições de uso
 
-InfinityTube é um projeto independente de estudo e portfólio. Google, YouTube e Cloudflare não são os autores nem patrocinadores deste aplicativo. As marcas e os conteúdos pertencem a seus titulares.
+InfinityTube é um projeto independente de estudo e portfólio. As referências a serviços externos identificam a origem ou a função de cada integração. As marcas e os conteúdos pertencem a seus titulares.
 
 Ao usar o YouTube pelo aplicativo você aceita os [Termos de Serviço do YouTube](https://www.youtube.com/t/terms). Veja a [Política de Privacidade do Google](https://policies.google.com/privacy), o aviso [PRIVACY.md](PRIVACY.md) e as [políticas para clientes da API](https://developers.google.com/youtube/terms/developer-policies).
 

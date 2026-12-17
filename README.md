@@ -2,7 +2,7 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 3.10.34** · [Mudanças](CHANGELOG.md) · [Auditoria](docs/AUDIT.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 3.10.35** · [Mudanças](CHANGELOG.md) · [Auditoria](docs/AUDIT-3.10.35.md) · [Guia do usuário](LEIA-ME.md)
 
 ## Como começar
 
@@ -29,4 +29,4 @@ Execute `dist/InfinityTube/InfinityTube.exe` para experimentar a compilação lo
 
 ## Licença e independência
 
-O código original está disponível sob a [licença MIT](LICENSE.txt). Recursos de terceiros têm condições próprias. Este projeto não é afiliado ao YouTube ou ao Google. A licença do código não autoriza o uso de serviços, conteúdo ou marcas de terceiros. Existem restrições relevantes para recursos de mídia e interfaces internas. Leia a revisão de políticas antes de ativar integrações ou distribuir binários.
+O código original está disponível sob a [licença MIT](LICENSE.txt). Recursos de terceiros têm condições próprias. InfinityTube é um projeto independente. Os serviços externos são identificados nas condições de uso. A licença do código não autoriza o uso de serviços, conteúdo ou marcas de terceiros. Existem restrições relevantes para recursos de mídia e interfaces internas. Leia a revisão de políticas antes de ativar integrações ou distribuir binários.
