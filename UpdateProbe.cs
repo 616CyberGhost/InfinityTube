@@ -23,6 +23,13 @@ class UpdateProbe {
    System.Threading.SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());shell=new Shell();var w=(Window)Get("window");var prefs=(Preferences)Get("prefs");
    var root=(Grid)w.FindName("Root");var button=(Button)Get("updateHeader");var dot=(Border)Get("updateDot");
    Check(dot.Visibility==Visibility.Collapsed,"no dot when current");
+   if(Call("UpdateFeed")==null){
+    Check(button.Visibility==Visibility.Collapsed && ((Button)Get("checkUpdateButton")).Visibility==Visibility.Collapsed
+      && !((DispatcherTimer)Get("updateTimer")).IsEnabled,"source-only build without updater");
+    // The remaining checks exercise the update interface using an offline manifest.
+    button.Visibility=Visibility.Visible;
+    ((Button)Get("checkUpdateButton")).Visibility=Visibility.Visible;
+   }else Check(button.Visibility==Visibility.Visible,"configured update channel");
    prefs.AutoCheckUpdates=false;
    prefs.AutoDownloadUpdates=false;
    var testWindow=new Window();

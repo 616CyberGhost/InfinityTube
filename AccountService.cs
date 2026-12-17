@@ -76,10 +76,12 @@ namespace YouTubeClient {
    LoadSession();
   }
 
+  // One authorization contract for the desktop client. Keep legacy grants readable only.
+  internal const string AccountScope = "https://www.googleapis.com/auth/youtube";
+  internal const string CommentsScope = "https://www.googleapis.com/auth/youtube.force-ssl";
+  internal const string DesktopScopes = AccountScope + " " + CommentsScope;
   public Task LoginAsync(){return LoginActionsAsync();}
-  public Task LoginAsync(string credentialJson){return LoginAsync(credentialJson,false);}
-  public Task LoginAsync(string credentialJson,bool advanced){return LoginWithScopesAsync(credentialJson,advanced?"https://www.googleapis.com/auth/youtube.readonly http://gdata.youtube.com":"https://www.googleapis.com/auth/youtube.readonly");}
-  public Task LoginActionsAsync(){return LoginWithScopesAsync(OAuthClient.Credentials(),"https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube");}
+  public Task LoginActionsAsync(){return LoginWithScopesAsync(OAuthClient.Credentials(),DesktopScopes);}
   async Task LoginWithScopesAsync(string credentialJson,string scopes) {
    if (disposed) throw new ObjectDisposedException("AccountService");
    if (loginInProgress) throw new InvalidOperationException("Já existe uma solicitação de login aberta no navegador.");

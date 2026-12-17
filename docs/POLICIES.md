@@ -1,6 +1,6 @@
 # Revisão de políticas e distribuição
 
-Referência da versão 3.10.38, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
+Referência da versão 3.10.39, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
 
 | Tema | Decisão antes de distribuir |
 | --- | --- |

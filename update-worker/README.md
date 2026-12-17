@@ -4,7 +4,7 @@ O Worker de leitura atende GET e HEAD. O bucket permanece privado, mas as rotas 
 
 ## Configurar um canal de distribuição próprio
 
-Estes passos são para operadores de canais. Quem usa a build do mantenedor recebe as atualizações pelo bucket oficial. Quem compila o repositório recebe o mesmo endereço no pacote padrão.
+Estes passos são para operadores de canais. Quem usa a build do mantenedor recebe as atualizações pelo bucket oficial. A partir da 3.10.39, a compilação independente deixa o canal vazio por padrão e é atualizada recompilando os fontes. A configuração de um canal próprio é opcional.
 
 1. Crie um bucket R2 privado. Em `wrangler.jsonc` defina nome do Worker e bucket do binding RELEASES. Publique o Worker de leitura com Wrangler autenticado. Não ative listagem pública.
 2. Defina o endereço final em `Tools/update-feed-url.local.txt`, por exemplo `https://updates.example.org/api/update`. O instalador deve vir da mesma origem HTTPS, sem redirecionamento.

@@ -13,4 +13,4 @@ foreach($servico in 'assistant-proxy-url','update-feed-url'){
   throw 'O perfil do projeto exige os endereços de referência. Confira os arquivos locais em Tools.'
  }
 }
-& (Join-Path $PSScriptRoot 'compilar.ps1') -Saida $Saida -OAuth $registro -Testar:$Testar
+& (Join-Path $PSScriptRoot 'compilar.ps1') -Saida $Saida -CanalDoProjeto -OAuth $registro -Testar:$Testar

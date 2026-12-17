@@ -1,6 +1,6 @@
 # Compilar o InfinityTube no Windows
 
-**3.10.38** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
+**3.10.39** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
 
 Quem recebeu o aplicativo do mantenedor já tem o registro de computador configurado. Use o login pelo navegador. Os passos abaixo são para quem vai compilar o programa.
 
@@ -37,16 +37,20 @@ O login nessa compilação é opcional e requer um registro de desktop. Consulte
 
 - Confira os relatórios dos testes do cliente e do instalador na pasta de saída. Um teste simulado do atualizador ou do assistente não comprova o funcionamento do serviço externo.
 - Se a verificação de uma dependência falhar, confira a procedência do arquivo antes de atualizar qualquer hash. Em uma nova tentativa, escolha uma saída vazia.
-- O canal padrão e o serviço do assistente apontam para o InfinityTube. Uma instalação confirmada do canal oficial pode substituir uma versão modificada. Os procedimentos para usar endereços próprios estão no [guia independente](INDEPENDENTE.md).
+- O pacote do mantenedor consulta o canal de atualização. A versão independente requer recompilação por padrão. Para revisar os escopos no catálogo público, use **./verificar-escopos.ps1**. Veja [Google Cloud](GOOGLE-CLOUD.md) e [PDF](google-cloud.pdf).
 - Antes de distribuir, leia os [avisos de componentes](../THIRD-PARTY.md), a [revisão de políticas](POLICIES.md) e o [guia de publicação](../update-worker/README.md).
 
 ## Atualizar os documentos
 
-Edite os capítulos numerados de MANUAL.md, PROJETO.md e INDEPENDENTE.md. O script gera os três PDFs na pasta docs. Para manter o sumário do manual atualizado, revise também seus links em Markdown. Rode na raiz dos fontes.
+Edite os capítulos numerados de MANUAL.md, PROJETO.md, INDEPENDENTE.md e GOOGLE-CLOUD.md. O script gera os quatro PDFs na pasta docs. Para manter o sumário do manual atualizado, revise também seus links em Markdown. Rode na raiz dos fontes.
 
 ~~~powershell
 python -m pip install reportlab Pillow
 python docs/gerar-cartilha.py
 ~~~
 
-Confira o índice, a legibilidade das imagens e os links antes de compilar. O instalador inclui o manual, a cartilha e as imagens. Os dois guias de desenvolvimento acompanham os fontes.
+Confira o índice, a legibilidade das imagens e os links antes de compilar. O instalador inclui o manual, a cartilha e as imagens. Os dois guias de desenvolvimento e o roteiro de verificação acompanham os fontes.
+
+## Assinatura opcional no Windows
+
+Para assinar uma distribuição, instale o SignTool do Windows SDK x64. Configure INFINITYTUBE_SIGN_THUMBPRINT com a impressão digital de um certificado de assinatura de código válido do repositório pessoal do Windows, com chave privada disponível. Defina INFINITYTUBE_TIMESTAMP_URL com o endereço HTTPS RFC 3161 da autoridade de carimbo de tempo. Compile uma nova saída. O script assina o cliente, o desinstalador e o pacote final e exige validação das assinaturas. Sem impressão digital configurada, o pacote é gerado sem Authenticode. Confira o resultado com Get-AuthenticodeSignature antes de assinar o manifesto. [Documentação do SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool).

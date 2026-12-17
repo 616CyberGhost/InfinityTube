@@ -4,6 +4,7 @@ Data de referência 17 de dezembro de 2026. A tabela cobre a linha de distribui�
 
 | Versão | Alteração principal | Distribuição |
 | --- | --- | --- |
+| [3.10.39](https://github.com/616CyberGhost/InfinityTube/tree/v3.10.39) | Autorizações unificadas, guia Google Cloud e atualização separada por perfil. | Fontes e guias. Instalador de teste em arquivo privado. |
 | [3.10.38](https://github.com/616CyberGhost/InfinityTube/tree/v3.10.38) | Manual, dois perfis de compilação e teste do aviso de pacote pronto. | Fontes e guias públicos. Instalador arquivado em privado. |
 | 3.10.37 | Verificação automática mesmo com a preferência antiga desativada. | Canal de atualização e release privada. |
 | 3.10.36 | Recuperação do contexto do assistente quando a etapa de interpretação falha. | Instalador arquivado no repositório privado. |

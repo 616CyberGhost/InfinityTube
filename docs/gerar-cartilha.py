@@ -178,6 +178,8 @@ def generate(name,out,title,sub,desc):
 if __name__=='__main__':
     generate('MANUAL','cartilha-infinitytube','Manual ilustrado','Guia do usuário',
              ['Conheça os controles do aplicativo em 30 capítulos.','As telas de demonstração usam dados fictícios.'])
+    generate('GOOGLE-CLOUD','google-cloud','Conta Google','Permissões e verificação',
+             ['Confira o acesso solicitado pelo InfinityTube.','Prepare o Console, a demonstração e a revisão.'])
     generate('PROJETO','compilar-projeto','Compilar o InfinityTube','Perfil do mantenedor',
              ['Use o registro de computador já autorizado pelo projeto.','Confira a versão, o pacote e o canal de atualização.'])
     generate('INDEPENDENTE','compilar-independente','Compilar o InfinityTube','Versão independente',

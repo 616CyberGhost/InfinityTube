@@ -1,6 +1,6 @@
 # Manual do InfinityTube
 
-**3.10.38** · Windows x64 · 17 de dezembro de 2026
+**3.10.39** · Windows x64 · 17 de dezembro de 2026
 
 Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). Os dois guias usam os nomes da interface em português. As imagens mostram os controles do aplicativo em ambiente de demonstração, com exemplos fictícios e sem conta conectada. A aparência varia conforme o tema, o tamanho da janela e o conteúdo.
 
@@ -39,7 +39,7 @@ Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). 
 
 ## 01. Instalar e começar
 
-O instalador do mantenedor inclui o aplicativo, os componentes de reprodução, os recursos de voz e os guias. Quem recebeu o pacote já pode usá-lo com a própria conta.
+O instalador do mantenedor inclui o aplicativo, os componentes de reprodução, os recursos de voz e os guias. O acesso à conta depende da autorização do Google.
 
 ![Login em Configurações antes de conectar uma conta](img/conta.png)
 
@@ -71,7 +71,7 @@ Você pode pesquisar, assistir a conteúdo público disponível e organizar a bi
 ### Se o app pedir autorização novamente
 A sessão é guardada no computador. Uma permissão ausente, expirada ou revogada pode exigir novo consentimento. Use a opção de autorização exibida pela função e escolha o mesmo canal. Se o navegador não concluir, confira a conexão e retorne ao convite do aplicativo.
 
-> **Registro do aplicativo.** Quem usa a distribuição do mantenedor só precisa fazer login. O projeto do Google Cloud e o arquivo de registro são responsabilidade de quem prepara uma distribuição com login próprio.
+> **Permissões da conta.** O aplicativo solicita acesso para gerenciar a conta e realizar ações como publicar comentários. Se o Google indicar que o acesso não foi verificado, interrompa o login e consulte o responsável pela distribuição. Você pode continuar sem conta.
 
 ## 03. Menu e navegação
 
@@ -88,7 +88,7 @@ O cabeçalho permanece acessível nas páginas principais. Use as setas no alto 
 ![Menu lateral de navegação no tema escuro](img/lateral.png)
 
 ### Reconheça os ícones
-A lupa pesquisa e o microfone inicia a busca por voz. À direita estão **Criar**, transmissão, downloads, assistente, notificações, configurações e perfil. Passe o mouse sobre o botão para ver a dica. As setas circulares no topo tratam de atualizações.
+A lupa pesquisa e o microfone inicia a busca por voz. À direita estão **Criar**, transmissão, downloads, assistente, notificações, configurações e perfil. Passe o mouse sobre o botão para ver a dica. Nas cópias com canal de atualização, as setas circulares no topo permitem verificar novidades.
 
 > **Janelas flutuantes.** Use o X ou Esc para fechar uma janela de consulta. Em um formulário, confira o que já foi salvo antes de sair.
 
@@ -463,7 +463,7 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-O InfinityTube verifica o canal ao abrir e a cada seis horas, inclusive para quem havia desligado a verificação em versões antigas. A instalação exige um clique em **Instalar**.
+Na distribuição do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 
@@ -479,7 +479,7 @@ Abra as setas circulares ou **Novidades**. Confira a versão, a data e as mudan�
 
 ## 27. Verificar a atualização
 
-O número exibido em **Configurações → Atualizações** identifica a versão em execução. Abra o aviso de novidades para comparar com o pacote oferecido.
+Em **Configurações → Atualizações**, confira a versão em execução. Nas cópias com canal configurado, abra as novidades para comparar as versões.
 
 ![Exemplo das notas da versão e dos botões Dispensar e Instalar](img/confirmar-instalacao.png)
 

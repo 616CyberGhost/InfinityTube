@@ -1,6 +1,6 @@
 # Privacidade e dados
 
-Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.38. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
+Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.39. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
 
 ## Neste computador
 
@@ -9,13 +9,15 @@ Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3
 - Histórico local e histórico da conta são controles distintos. A reprodução pode registrar atividade na conta quando habilitada. Limpar dados locais não apaga informações no Google.
 - Arquivos que você salva permanecem na pasta escolhida. A desinstalação preserva dados pessoais. Com o app fechado, o diretório de dados principal é %LOCALAPPDATA%\YouTubePersonal\Data. Faça backup antes de remover dados. Também verifique arquivos salvos, caches do navegador integrado e %LOCALAPPDATA%\InfinityTube\Updates.
 
+Novas autorizações solicitam os escopos youtube e youtube.force-ssl para a gestão da conta, do canal e das interações. O operador deve revisar o uso de interfaces internas antes de publicar o serviço.
+
 O arquivo desktop.dpapi na pasta de compilação do mantenedor representa o registro da aplicação. Os dados de login de usuários não fazem parte desse arquivo nem dos guias do programa.
 
 ## Serviços externos
 
 A navegação, autenticação, mídia, legendas e ações da conta podem enviar consultas, identificadores e conteúdo selecionado aos serviços do Google e do YouTube. Uploads podem enviar vídeo, título, miniatura e outros dados informados. O app usa serviços da API do YouTube. Consulte os [termos](https://www.youtube.com/t/terms) e a [privacidade do Google](https://policies.google.com/privacy).
 
-O assistente online pode enviar ao servidor da implantação e ao Gemini o texto do chat, contexto anterior, idioma, data, fuso, vídeo, métricas, descrição e legendas. Consultas públicas podem chegar a outros motores de busca e sites de notícias. Evite informações sensíveis. O processamento local de voz usa componentes de reconhecimento no computador. A atualização do app consulta o canal Cloudflare e baixa o instalador completo. Serviços externos recebem dados de rede, como o IP, e podem manter registros segundo suas próprias políticas. Consulte a [Cloudflare](https://www.cloudflare.com/privacypolicy/) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms).
+O assistente online pode enviar ao servidor da implantação e ao Gemini o texto do chat, contexto anterior, idioma, data, fuso, vídeo, métricas, descrição e legendas. Consultas públicas podem chegar a outros motores de busca e sites de notícias. Evite informações sensíveis. O processamento local de voz usa componentes de reconhecimento no computador. Na distribuição do mantenedor, o atualizador consulta o Cloudflare e pode baixar o instalador completo. Na cópia independente sem canal configurado essa consulta fica desativada. Serviços externos recebem dados de rede, como o IP, e podem manter registros segundo suas próprias políticas. Consulte a [Cloudflare](https://www.cloudflare.com/privacypolicy/) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms).
 
 Ao traduzir comentários, o texto pode chegar ao Google Tradutor. A consulta de estimativas de votos envia o identificador do vídeo ao [Return YouTube Dislike](https://returnyoutubedislike.com/). As estimativas podem divergir dos números do canal.
 

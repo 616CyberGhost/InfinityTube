@@ -1,6 +1,6 @@
 # Compilar uma versão independente
 
-**3.10.38** · Windows x64 · Perfil independente
+**3.10.39** · Windows x64 · Perfil independente
 
 [Guia em PDF](compilar-independente.pdf) · [Versão do mantenedor](PROJETO.md) · [Manual](MANUAL.md)
 
@@ -37,7 +37,7 @@ Esta etapa se aplica a quem mantém uma distribuição própria com login Google
 1. No [Google Cloud](https://console.cloud.google.com/), crie ou selecione o projeto dessa distribuição. Em APIs e serviços, abra Biblioteca e ative **YouTube Data API v3**.
 2. Abra **Google Auth Platform**. Configure a identidade do aplicativo, endereço de suporte e contato do desenvolvedor. Para uma distribuição pública, prepare a página inicial, a política de privacidade e os domínios autorizados.
 3. Em **Público**, escolha o público apropriado. Para testes externos, adicione as contas autorizadas. Nesse modo, com as permissões de vídeo, a autorização expira após sete dias.
-4. Em **Acesso a dados**, confira os escopos usados em AccountService.cs. O fluxo de ações solicita **youtube.readonly**, **youtube.force-ssl**, **youtube.upload** e **youtube** com o prefixo https://www.googleapis.com/auth/. Justifique cada permissão necessária. O fluxo avançado também referencia http://gdata.youtube.com. Confira com o provedor a compatibilidade e a necessidade desse escopo legado antes de distribuir.
+4. Em **Acesso a dados**, verifique **youtube** e **youtube.force-ssl** com o prefixo https://www.googleapis.com/auth/. Confira a necessidade de cada escopo e leia o [guia de permissões](GOOGLE-CLOUD.md).
 5. Em **Clientes**, crie um ID OAuth do tipo **App para computador**. Baixe o JSON do cliente, com a seção installed, e guarde-o fora dos fontes. Use, por exemplo, C:/privado/desktop.json.
 
 ### Antes de receber usuários externos
@@ -73,13 +73,13 @@ O instalador fica em **dist/propria/InfinityTube-Setup.exe**. Um cliente desktop
 
 ## 04. Configurar serviços e distribuir
 
-A compilação padrão consulta os endereços do InfinityTube para o assistente e o atualizador. A disponibilidade depende do operador, das cotas e da conexão. Decida quais serviços deseja usar antes da compilação.
+O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do mantenedor não é oferecido automaticamente a essas cópias.
 
 ### Isolar uma versão modificada
-O canal padrão pode oferecer uma versão do mantenedor que substituirá suas alterações se você confirmar a instalação. Para desligar os dois serviços, crie arquivos vazios na raiz dos fontes com os comandos abaixo. Se algum arquivo já existir, revise-o antes de alterá-lo.
+Para atualizar, selecione a nova versão dos fontes e repita a compilação em outra pasta. Guarde o registro OAuth e as configurações locais fora do Git. Para desativar também a IA online, crie o arquivo vazio abaixo antes de compilar.
 
 ~~~powershell
-New-Item -ItemType File -Path Tools/update-feed-url.local.txt
+
 New-Item -ItemType File -Path Tools/assistant-proxy-url.local.txt
 ~~~
 

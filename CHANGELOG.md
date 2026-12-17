@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.10.39 · 17 de dezembro de 2026
+
+- Os novos logins usam a mesma lista de duas permissões. As sessões de versões anteriores continuam legíveis. [Guia de verificação](docs/GOOGLE-CLOUD.md).
+- A compilação independente deixa o atualizador desligado até que o responsável configure um canal. O pacote do mantenedor conserva a consulta no próprio app.
+- Os eventos de interface acompanham as tarefas de atualização e verificam a página antes de reposicionar a rolagem. O monitor do envio libera a inscrição também em caso de falha.
+- O processo de compilação aceita assinatura opcional do Windows. O manifesto de atualização continua separado.
+
 ## 3.10.38 · 17 de dezembro de 2026
 
 - O manual e a cartilha ilustrada acompanham a instalação. Os guias de compilação separam o perfil autorizado e o independente.

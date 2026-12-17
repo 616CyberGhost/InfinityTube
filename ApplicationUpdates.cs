@@ -59,7 +59,15 @@ namespace YouTubeClient {
     if(availableUpdate==null){await CheckForUpdates(false);if(availableUpdate==null)return;}
     ShowReleaseNotes();
    };
-   WireAutomaticUpdateChecks(window, updateTimer, CheckForUpdates);
+   if(UpdateFeed()!=null)WireAutomaticUpdateChecks(window, updateTimer, CheckForUpdates);
+   else{
+    updateHeader.Visibility=Visibility.Collapsed;
+    checkUpdateButton.Visibility=Visibility.Collapsed;
+    updateStatus.Text=UpdateText("Compilação sem canal de atualização. Para atualizar, recompile o código-fonte.",
+     "This build has no update channel. Rebuild from source to update.",
+     "Esta compilación no tiene canal de actualización. Para actualizar, vuelve a compilar el código fuente.");
+    updateStatus.Visibility=Visibility.Visible;
+   }
    window.Closed+=(s,e)=>updateHintTimer.Stop();
   }
   private static void WireAutomaticUpdateChecks(Window owner, DispatcherTimer timer, Func<bool, Task> check){

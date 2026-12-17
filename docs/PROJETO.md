@@ -1,6 +1,6 @@
 # Compilar a versão do projeto
 
-**3.10.38** · Windows x64 · Perfil do mantenedor
+**3.10.39** · Windows x64 · Perfil do mantenedor
 
 [Guia em PDF](compilar-projeto.pdf) · [Versão independente](INDEPENDENTE.md) · [Manual](MANUAL.md)
 
@@ -65,6 +65,6 @@ Compilar é uma operação local. O script de compilação não cria releases ne
 3. Suba primeiro o instalador, valide o SHA-256 e só depois atualize o manifesto. Teste a detecção em uma versão anterior. Um manifesto com número ou hash incorreto precisa ser gerado e assinado de novo.
 
 ### Consentimento
-Na [Central de verificação](https://console.cloud.google.com/auth/verification), confira marca e acesso aos dados separadamente. Em [Acesso a dados](https://console.cloud.google.com/auth/scopes), compare os escopos com AccountService.cs, inclusive youtube. Revise a necessidade de cada permissão, documente os fluxos legados e prepare a demonstração e as justificativas antes de solicitar [verificação](https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification).
+Consulte o [guia do Google Cloud](GOOGLE-CLOUD.md). Confira youtube e youtube.force-ssl, as versões antigas ainda em uso, a finalidade de cada permissão e o acesso à demonstração. O aplicativo consulta o canal do mantenedor. A compilação independente se atualiza pela recompilação dos fontes.
 
 > **Se faltar o registro**, recupere a configuração na máquina autorizada. Para desenvolver de forma independente, use o [outro perfil](INDEPENDENTE.md).

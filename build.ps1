@@ -1,4 +1,4 @@
-﻿param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'), [string]$OAuth)
+﻿param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'), [switch]$CanalDoProjeto, [string]$OAuth)
 $ErrorActionPreference = 'Stop'
 $BuildRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildRoot)
 $DepsRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DepsRoot)
@@ -20,6 +20,32 @@ $webview = Join-Path $ComponentsRoot 'webview2'
 $refs += '/reference:' + (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Core.dll')
 $refs += '/reference:' + (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Wpf.dll')
 $sources = @('PremiereUI.cs','BrandCursors.cs','CreatorCards.cs','MusicRecovery.cs','AccountPlaybackHistory.cs','CardRemoval.cs','MiniPlayer.cs','MonitorLayout.cs','LoadingIndicators.cs','DownloadVisuals.cs','DownloadModes.cs','ResponsiveVideoPanel.cs','SubtitlePolicy.cs','UiPolishFixes.cs','PlaybackTraffic.cs','ContentAccessException.cs','AssistantFaq.cs','AssistantProxy.cs','Localization.cs','LocalizationReview.cs','SubtitleCache.cs','SearchSuggestions.cs','ChannelPhotos.cs','PlaybackSession.cs','AutomaticPaging.cs','SpeechRefinement.cs','CardAvatars.cs','WatchPolish.cs','TvSession.cs','ImageAssets.cs','SubscriptionNotifications.cs','OfficialPlayer.cs','AppAlerts.cs','OwnComments.cs','CardMetadata.cs','NotificationsView.cs','VoteTotals.cs','LocalText.cs','LocalAssistant.cs','CommentTranslator.cs','DownloadsPage.cs','DownloadMuxer.cs','EmojiPicker.cs','PlaybackMemory.cs','DescriptionView.cs','MenuAppearance.cs','OfflineSpeech.cs','InAppPanels.cs','DesktopFeatures.cs','HeaderTools.cs','CastDevices.cs','App.cs','ProfileMenu.cs','SubscriptionViews.cs','FeedMetadata.cs','VoiceSearch.cs','EmbeddedServices.cs','ApplicationUpdates.cs','AccountHistory.cs','AccountSignals.cs','ShareDialog.cs','ScreenRefresh.cs','WatchLayout.cs','CommentsView.cs','CommentReplies.cs','CommentActions.cs','WindowMode.cs','PlayerSettings.cs','UploadFilePicker.cs','UploadDialog.cs','UploadProcessingUI.cs','PlayerOverlay.cs','SocialIcons.cs','NativeActionsUI.cs','CacheStore.cs','AccountActions.cs','NativeBackend.cs','NativePlayer.cs','AccountService.cs','AccountViews.cs','VideoData.cs','InternalBrowse.cs','InternalViews.cs','HomeDiscovery.cs','PlaylistPicker.cs','WatchFeatures.cs','ChannelView.cs','AssemblyInfo.cs','SearchFilters.cs','OAuthClient.cs','Navigation.cs','FilterPanel.cs','FeatureTests.cs') | ForEach-Object { Join-Path $PSScriptRoot $_ }
+# Optional Authenticode. Never infer a signing identity from the user's certificate store.
+$signThumb = $env:INFINITYTUBE_SIGN_THUMBPRINT
+if ($signThumb) {
+ if ($signThumb -notmatch '\A[0-9a-fA-F]{40}\z') { throw 'Impressão digital inválida.' }
+ $cert = Get-Item -LiteralPath "Cert:\CurrentUser\My\$signThumb" -ErrorAction SilentlyContinue
+ if (!$cert -or !$cert.HasPrivateKey -or $cert.NotBefore -gt (Get-Date) -or $cert.NotAfter -lt (Get-Date)) {
+  throw 'Certificado de assinatura indisponível ou expirado. A compilação foi interrompida.'
+ }
+ $tsa = $env:INFINITYTUBE_TIMESTAMP_URL
+ if (!$tsa -or ![Uri]::IsWellFormedUriString($tsa,[UriKind]::Absolute) -or ([uri]$tsa).Scheme -ne 'https' -or ([uri]$tsa).UserInfo) {
+  throw 'Defina INFINITYTUBE_TIMESTAMP_URL com o endereço HTTPS do serviço RFC 3161 da certificadora.'
+ }
+ $signToolPath=(Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" -File |
+  Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1).FullName
+ if (!$signToolPath) {throw 'Instale o SignTool do Windows SDK.'}
+}
+function Set-InfinityTubeSignature([string]$Target) {
+ if (!$signThumb) {return}
+ & $signToolPath sign /sha1 $signThumb /fd SHA256 /tr $tsa /td SHA256 $Target
+ if ($LASTEXITCODE) {throw 'Falha ao assinar o executável.'}
+ & $signToolPath verify /pa /all $Target
+ $status=Get-AuthenticodeSignature -LiteralPath $Target
+ if ($LASTEXITCODE -or $status.Status -ne 'Valid' -or !$status.TimeStamperCertificate -or $status.SignerCertificate.Thumbprint -ne $signThumb) {
+  throw 'Assinatura ou carimbo de tempo inválido.'
+ }
+}
 $registration = $null
 try {
  if ($OAuth) {
@@ -55,6 +81,11 @@ Copy-Item $icon (Join-Path $appDir 'InfinityTube.ico') -Force
 Copy-Item (Join-Path $DepsRoot 'mpv\libmpv-2.dll'), (Join-Path $DepsRoot 'yt-dlp.exe'), (Join-Path $DepsRoot 'qjs.exe') (Join-Path $appDir 'Tools') -Force
 foreach($name in 'assistant-proxy-url','update-feed-url'){
  $custom=Join-Path $PSScriptRoot "Tools/$name.local.txt"
+ if($name -eq 'update-feed-url' -and !$CanalDoProjeto -and !(Test-Path -LiteralPath $custom)){
+  # A personal build must not silently switch to the maintainer's distribution.
+  [IO.File]::WriteAllText((Join-Path $appDir 'Tools/update-feed-url.txt'),'')
+  continue
+ }
  $source=if(Test-Path $custom){$custom}else{Join-Path $PSScriptRoot "Tools/$name.txt"}
  Copy-Item -LiteralPath $source -Destination (Join-Path $appDir "Tools/$name.txt")
 }
@@ -97,6 +128,7 @@ $guide = Join-Path $appDir 'docs'
 New-Item -Type Directory -Path $guide -Force | Out-Null
 Copy-Item -LiteralPath "$PSScriptRoot/docs/img" -Destination $guide -Recurse
 Copy-Item -LiteralPath "$PSScriptRoot/docs/MANUAL.md","$PSScriptRoot/docs/cartilha-infinitytube.pdf" -Destination $guide
+Set-InfinityTubeSignature (Join-Path $appDir 'InfinityTube.exe')
 $inventory = Get-ChildItem -Path $appDir -File -Recurse | Where-Object { $_.Extension -in '.exe','.dll','.bin','.zip','.ttf' } | ForEach-Object {
     [ordered]@{ file=$_.FullName.Substring($appDir.Length+1).Replace('\','/'); bytes=$_.Length; sha256=(Get-FileHash -LiteralPath $_.FullName).Hash }
 }
@@ -105,8 +137,10 @@ if($SkipPackage){ Write-Output "Compilado: $appDir/InfinityTube.exe"; return }
 $setupRefs = @('System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll') | ForEach-Object { '/reference:' + (Join-Path $fx $_) }
 & $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 /define:UNINSTALL "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$appDir\Uninstall.exe" @setupRefs "$PSScriptRoot\Setup.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o desinstalador.' }
+Set-InfinityTubeSignature (Join-Path $appDir 'Uninstall.exe')
 $payload = Join-Path $BuildRoot 'payload.zip'
 Compress-Archive -Path "$appDir\*" -DestinationPath $payload -CompressionLevel Optimal -Force
 & $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$BuildRoot\InfinityTube-Setup.exe" "/resource:$payload,payload.zip" @setupRefs "$PSScriptRoot\Setup.cs" "$PSScriptRoot\AssemblyInfo.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o instalador.' }
+Set-InfinityTubeSignature (Join-Path $BuildRoot 'InfinityTube-Setup.exe')
 Write-Output "Compilado: $BuildRoot\InfinityTube-Setup.exe"

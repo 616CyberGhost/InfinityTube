@@ -18,7 +18,7 @@ namespace YouTubeClient {public partial class Shell {
    if(page==null)page=await commentsBackend.GetPublicCommentsAsync(id,commentLimit,requestedRecent);
    if(current==null||current.Id!=id||stamp!=commentRevision)return;
    publicComments=page;commentHasMore=page.More;RefreshCommentList(!reset);RefreshCommentDislikeEstimates(id,stamp);E<TextBlock>("CommentsStatus").Text=page.Items.Count==0?Localization.Translate("Este vídeo ainda não tem comentários.",prefs.InterfaceLanguage):"";
-   if(!reset)window.Dispatcher.BeginInvoke(new Action(()=>{if(current!=null&&current.Id==id&&stamp==commentRevision)E<ScrollViewer>("CommentsScroll").ScrollToVerticalOffset(offset);}));
+   if(!reset)PostUi(window.Dispatcher,()=>{if(current!=null&&current.Id==id&&stamp==commentRevision)E<ScrollViewer>("CommentsScroll").ScrollToVerticalOffset(offset);});
   }catch{if(current!=null&&current.Id==id&&stamp==commentRevision)E<TextBlock>("CommentsStatus").Text=Localization.Translate("Não foi possível carregar os comentários.",prefs.InterfaceLanguage);}
   finally{if(stamp==commentRevision){commentLoading=false;E<Button>("MoreCommentsButton").Visibility=Visibility.Collapsed;}}
  }

@@ -2,7 +2,7 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 3.10.38** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.38.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 3.10.39** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.39.md) · [Guia do usuário](LEIA-ME.md)
 
 ## Usar o programa do mantenedor
 
@@ -17,13 +17,14 @@ O GitHub público contém os fontes, recursos, scripts e guias. Os dois perfis u
 | Independente | No Windows x64, abra o PowerShell 7 na raiz e rode `./compilar.ps1`. Para abrir, use `./abrir.ps1`. O login requer um registro de desktop. | [Markdown](docs/INDEPENDENTE.md) · [PDF](docs/compilar-independente.pdf) |
 | Mantenedor autorizado | Na máquina preparada, rode `./compilar-projeto.ps1 -Testar`. O registro do projeto fica fora do Git. | [Markdown](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
 
-Os [pré-requisitos e instruções de compilação](docs/BUILD.md) incluem .NET Framework 4.8 e WebView2 Runtime. O assistente e o atualizador usam os endereços do InfinityTube por padrão. Uma cópia modificada pode optar por serviços próprios.
+Os [pré-requisitos e instruções de compilação](docs/BUILD.md) incluem .NET Framework 4.8 e WebView2 Runtime. O assistente vem configurado. A distribuição do mantenedor consulta atualizações pelo app. Por padrão, quem usa os fontes públicos atualiza escolhendo a versão nova no Git e compilando outra vez.
 
 ## Onde encontrar cada parte
 
 | Objetivo | Documento |
 | --- | --- |
 | Aprender a usar o aplicativo | [Cartilha ilustrada em PDF](docs/cartilha-infinitytube.pdf) · [Manual completo](docs/MANUAL.md) |
+| Conferir permissões de conta e preparar a análise do Google | [Markdown](docs/GOOGLE-CLOUD.md) · [PDF](docs/google-cloud.pdf) |
 | Entender o cliente e os serviços | [Arquitetura](docs/ARCHITECTURE.md) |
 | Configurar o assistente | [Servidor de IA](ai-proxy/README.md) |
 | Publicar instalador e manifesto no Cloudflare R2 | [Atualizações](update-worker/README.md) |
