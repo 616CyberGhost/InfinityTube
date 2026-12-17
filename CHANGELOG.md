@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 3.10.36 · 17 de dezembro de 2026
+
+- Quando o serviço de classificação falha, o assistente tenta responder com os turnos da conversa. Se o histórico não resolver a pergunta, pede um esclarecimento específico.
+- Esse caminho evita transformar uma referência ao chat em pesquisa pública. Pedidos explícitos de busca continuam usando a pesquisa.
+- Teste de regressão com falha simulada de classificação e registro central de releases.
+
 ## 3.10.35 · 17 de dezembro de 2026
 
 - Configurações com um único botão para verificar atualizações do InfinityTube.

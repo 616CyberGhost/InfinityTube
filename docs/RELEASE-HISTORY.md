@@ -1,0 +1,15 @@
+# Registro de versões publicadas
+
+Data de referência 17 de dezembro de 2026. A tabela cobre a linha de distribuição com código publicado. Consulte [CHANGELOG.md](../CHANGELOG.md) para as mudanças por versão e [notas do atualizador](../update-worker/notes) para os textos apresentados no aplicativo em português, inglês e espanhol.
+
+| Versão | Alteração principal | Distribuição |
+| --- | --- | --- |
+| 3.10.34 | Canal unificado, manifesto assinado e instalação por confirmação. | Primeira referência do código público. Instalador arquivado no repositório privado. |
+| 3.10.35 | Configurações com um botão de atualização e componentes no pacote completo. | Instalador arquivado no repositório privado. |
+| 3.10.36 | Recuperação do contexto do assistente quando a etapa de interpretação falha. | Instalador no canal de atualização e em release privada. |
+
+## Manutenção
+
+Use o [guia do canal](../update-worker/README.md) para incrementar a versão, escrever notas, assinar o manifesto e enviar o pacote. Confirme o SHA-256 do download e o manifesto servido antes de retirar a versão anterior. Guarde os instaladores anteriores no arquivo privado. Se precisar voltar ao código de uma versão anterior, compile uma nova versão com número superior.
+
+As notas do servidor devem corresponder à versão do binário. O proxy do assistente é implantado separadamente do instalador. Registre também mudanças que passam a valer para builds anteriores conectadas ao mesmo proxy.

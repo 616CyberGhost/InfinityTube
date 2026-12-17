@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "pt": "O assistente recupera o contexto mesmo quando a interpretação inicial falha.",
+  "en": "The assistant uses conversation context when initial interpretation fails.",
+  "es": "El asistente usa el contexto cuando falla la interpretación inicial."
+}

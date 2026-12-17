@@ -23,7 +23,7 @@ class UpdateProbe {
    System.Threading.SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());shell=new Shell();var w=(Window)Get("window");var prefs=(Preferences)Get("prefs");
    var root=(Grid)w.FindName("Root");var button=(Button)Get("updateHeader");var dot=(Border)Get("updateDot");
    Check(dot.Visibility==Visibility.Collapsed,"no dot when current");
-   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version="3.10.35",ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
+   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version="3.10.36",ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
    Set("availableUpdate",manifest);dot.Visibility=Visibility.Visible;
    Call("UpdateMessage","Baixando em segundo plano. Você escolhe quando instalar.",true);
    Check(Get("updateCard")==null,"delay until intro finishes");

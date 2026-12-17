@@ -26,3 +26,16 @@ Em `ai-proxy/src/index.js`, a interpretação de referências curtas usa uma eta
 | Distribuição | A assinatura do manifesto e o SHA-256 protegem o canal de atualização. O instalador não tem assinatura Authenticode. As fontes correspondentes das dependências GPL e as permissões dos recursos de mídia continuam como itens em aberto. Consulte [políticas](POLICIES.md) e [avisos](../THIRD-PARTY.md). |
 
 A auditoria combina varredura do repositório, leitura de fluxos críticos, testes automatizados e requisições reais do assistente. Ela não confirma todos os caminhos do aplicativo nem conformidade jurídica integral.
+
+## Correção na 3.10.36
+
+Se o classificador ficar indisponível e houver contexto elegível, o fluxo de chat consulta o modelo principal com os turnos já enviados. Uma falha técnica deixa de virar automaticamente um pedido de detalhes. A busca explícita segue o caminho de pesquisa e uma decisão explícita de pedir esclarecimento continua válida. O teste reproduz falha dos dois classificadores e verifica a resposta, o uso do contexto e a ausência de chamada ao buscador.
+
+No novo servidor, quatro pedidos com dados fictícios passaram. A pergunta do caderno retornou turquesa em 1,02 s sem busca. O seguimento sobre Átila manteve o assunto na pesquisa. O assistente respondeu sobre a pasta em espanhol e inglês. Os tempos variaram de 1,02 s a 8,71 s. A falha dos dois classificadores foi forçada no teste automatizado.
+
+### Pendências verificadas
+
+- O limite de contexto e o filtro por vídeo ainda descartam ou encurtam turnos em certas conversas. Os pedidos enviados enquanto a resposta anterior está pendente recebem o assunto da pergunta anterior, mas ainda não têm o texto da resposta.
+- A configuração simplificada preserva a automação já salva. Uma instalação com as duas opções antigas desativadas depende da verificação manual e não tem um controle equivalente exposto nessa tela.
+- As tarefas sem espera e os blocos catch vazios registrados acima ainda exigem testes de navegação, notificação e upload. Os avisos por si só não demonstram uma falha em produção.
+- A documentação identifica as obrigações pendentes de redistribuição de dependências, permissões da plataforma, identificação do controlador e retenção. Os textos descrevem o estado e as responsabilidades. A aprovação e a comprovação documental dessas obrigações permanecem pendentes.

@@ -845,10 +845,14 @@ export default {
       return json({reply:{pt:"Sobre qual assunto você quer que eu pesquise?",en:"What topic should I search for?",es:"¿Sobre qué tema quieres que busque?"}[outputLanguage],webSearchUsed:false});
     }
     let interpretedSearch=false;
+    let useConversationOnly=false;
     const word=isolatedWord(text);
     if(mode==="chat"&&!videoId&&!show&&!greeting&&!input.publicMetrics&&!plan.news&&needsContextInterpretation(text,word,historyTurns)){
       const intent=await interpretShortMessage(env.GEMINI_API_KEY,text,historyTurns,input.currentVideo,outputLanguage);
-      if(intent?.action==="clarify"||!intent&&!plan.subject){
+      // A failed classifier is a service failure. Let the main model use the
+      // existing turns for a contextual question without sending it to search.
+      useConversationOnly=!intent&&!plan.research&&!plan.engine&&historyTurns.length>0;
+      if(intent?.action==="clarify"||(!intent&&!plan.subject&&!useConversationOnly)){
         const reply=intent?.text||{
           pt:"Pode me dar mais detalhes sobre o que você quer saber?",
           en:"Could you tell me a little more about what you want to know?",
@@ -892,8 +896,9 @@ export default {
     const factual=!greeting && !localTopic && /^(?:quem (?:foi|e |ganhou|venceu)|o que (?:e |foi )|quando (?:foi|ocorreu)|qual (?:foi|e )|who (?:is|was|won)|what (?:is|was)|quien (?:es|fue)|que es |cuando fue )/.test(fold(text));
     const openMetrics=input.publicMetrics===true && context.includes("Public statistics for the open video.");
     const lookupVerb=/^(?:agora |now |ahora )?(?:find|look up|research|investigate|encontre|investigue|averigue|consulte|procura|busca|verifique|verifica|averigua|buscame|encuentra)\b/.test(fold(text));
-    const searchChat=mode==="chat" && !videoId && !site && !appHelp && (explicitWeb || lookupVerb || focus.host || (!openMetrics && (!localTopic || wantsNews) && (needSources || factual || input.publicMetrics===true)));
+    const searchChat=!useConversationOnly && mode==="chat" && !videoId && !site && !appHelp && (explicitWeb || lookupVerb || focus.host || (!openMetrics && (!localTopic || wantsNews) && (needSources || factual || input.publicMetrics===true)));
     if(mode==="chat" && !videoId && !searchChat && !site) delete body.tools;
+    if(useConversationOnly)body.system_instruction+=" Answer using the supplied conversation. If it does not resolve the reference, ask a brief, specific clarifying question.";
     if(appHelp)body.system_instruction+=" This is a question about controls inside the app. Use the supplied UI labels, not instructions about a search engine.";
 
     const style = (clock?.instruction || " UTC date "+new Date().toISOString().slice(0,10)+".")+
