@@ -844,6 +844,7 @@ export default {
     if(mode==="chat"&&plan.needsSubject){
       return json({reply:{pt:"Sobre qual assunto você quer que eu pesquise?",en:"What topic should I search for?",es:"¿Sobre qué tema quieres que busque?"}[outputLanguage],webSearchUsed:false});
     }
+    const requestsLookup=/\b(?:pesquis\w*|busqu\w*|busca\w*|procure|investig\w*|search|look up|browse|na rede|na net|na web|https?)\b/i.test(fold(text));
     let interpretedSearch=false;
     let useConversationOnly=false;
     const word=isolatedWord(text);
@@ -851,7 +852,7 @@ export default {
       const intent=await interpretShortMessage(env.GEMINI_API_KEY,text,historyTurns,input.currentVideo,outputLanguage);
       // A failed classifier is a service failure. Let the main model use the
       // existing turns for a contextual question without sending it to search.
-      useConversationOnly=!intent&&!plan.research&&!plan.engine&&historyTurns.length>0;
+      useConversationOnly=!intent&&!requestsLookup&&!plan.research&&!plan.engine&&historyTurns.length>0;
       if(intent?.action==="clarify"||(!intent&&!plan.subject&&!useConversationOnly)){
         const reply=intent?.text||{
           pt:"Pode me dar mais detalhes sobre o que você quer saber?",
