@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.10.40 · 17/12/2026
+
+Atualizador ativo na compilação padrão. O app solicita autorização temporária antes de baixar. Migração única das versões antigas pelo código-fonte.
+
 ## 3.10.39 · 17 de dezembro de 2026
 
 - Os novos logins usam a mesma lista de duas permissões. As sessões de versões anteriores continuam legíveis. [Guia de verificação](docs/GOOGLE-CLOUD.md).

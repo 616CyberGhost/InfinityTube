@@ -7,6 +7,7 @@ const [version, installer, keyFile, wrangler] = process.argv.slice(2);
 if (!/^\d+\.\d+\.\d+$/.test(version||"") || !installer || !keyFile || !wrangler) {
   throw new Error("Uso: node publish-release.mjs VERSÃO INSTALADOR CHAVE_PRIVADA WRANGLER_JS");
 }
+const stageOnly=process.argv.includes("--stage-only");
 const workerHost = process.env.INFINITYTUBE_PUBLISH_URL;
 const endpoint=(await readFile("../Tools/update-feed-url.local.txt","utf8").catch(error=>{
   if(error.code!=="ENOENT")throw error;
@@ -98,8 +99,8 @@ if(process.argv.includes("--prepare")){
 try {
   // Deploy the version and digest together so edge instances cannot mix two releases.
   const digest=createHash("sha256").update(token).digest("hex");
-  cloudflare(["deploy","--var","RELEASE_VERSION:"+version,"--var","PUBLISH_DIGEST:"+digest]);
-  console.log("Before",JSON.stringify(await publish("/manifest?action=inventory")));
+  cloudflare(["deploy","--var","RELEASE_VERSION:"+version,"--var","PUBLISH_DIGEST:"+digest,"--var","STAGE_ONLY:"+(stageOnly?"1":"0")]);
+  if(!stageOnly)console.log("Before",JSON.stringify(await publish("/manifest?action=inventory")));
   try{
     ({id:uploadId} = await publish("/installer?action=init"));
   }catch(error){
@@ -138,18 +139,29 @@ try {
     await publish(query+"&action=complete",JSON.stringify(parts),"application/json");
     uploadId = null;
   }
-  const download = await fetch(downloadUrl,{cache:"no-store",signal:AbortSignal.timeout(300000)});
-  if (download.status !== 200 || Number(download.headers.get("content-length")) !== size || await sha256(download.body)!==sha) {
-    throw new Error("O binário remoto não corresponde ao instalador local.");
+  if(stageOnly){
+    const verifyStored=async(kind,expected)=>{
+      const result=await fetch(workerHost+"/"+kind+"?action=check",{method:"POST",headers,signal:AbortSignal.timeout(300000)});
+      if(!result.ok || await sha256(result.body)!==expected)throw new Error("Objeto diferente: "+kind);
+    };
+    await verifyStored("installer",sha);
+    await publish("/manifest?action=put",envelope,"application/json");
+    await verifyStored("manifest",createHash("sha256").update(envelope).digest("hex"));
+    console.log("Cópia conferida em staging/"+version+"/. O canal ativo foi preservado.");
+  }else{
+    const download = await fetch(workerHost+"/installer?action=check",{method:"POST",headers,cache:"no-store",signal:AbortSignal.timeout(300000)});
+    if (download.status !== 200 || await sha256(download.body)!==sha) {
+      throw new Error("O binário remoto não corresponde ao instalador local.");
+    }
+    await publish("/manifest?action=put",envelope,"application/json");
+    const feed = await fetch(new URL("/api/update",downloadUrl),{cache:"no-store",signal:AbortSignal.timeout(30000)});
+    if(!feed.ok)throw new Error("Manifesto indisponível.");
+    const remote=await feed.json();
+    if(remote.Payload!==payload||!verify("sha256",Buffer.from(remote.Payload),publicKey,Buffer.from(remote.Signature,"base64"))){
+      throw new Error("O manifesto do canal público não passou na validação.");
+    }
+    console.log(JSON.stringify({verified:true,url:downloadUrl,sha256:sha,bytes:size}));
   }
-  await publish("/manifest?action=put",envelope,"application/json");
-  const feed = await fetch(new URL("/api/update",downloadUrl),{cache:"no-store",signal:AbortSignal.timeout(30000)});
-  if(!feed.ok)throw new Error("Manifesto indisponível.");
-  const remote=await feed.json();
-  if(remote.Payload!==payload||!verify("sha256",Buffer.from(remote.Payload),publicKey,Buffer.from(remote.Signature,"base64"))){
-    throw new Error("O manifesto do canal público não passou na validação.");
-  }
-  console.log(JSON.stringify({verified:true,url:downloadUrl,sha256:sha,bytes:size}));
 } finally {
   if(uploadId)await publish("/installer?id="+encodeURIComponent(uploadId)+"&action=abort").catch(()=>{});
   try{cloudflare(["delete","--force"]);}

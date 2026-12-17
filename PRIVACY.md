@@ -1,6 +1,6 @@
 # Privacidade e dados
 
-Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.39. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
+Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.40. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
 
 ## Neste computador
 

@@ -2,9 +2,10 @@
  [Parameter(Mandatory=$true)][string]$Version,
  [Parameter(Mandatory=$true)][string]$Installer,
  [Parameter(Mandatory=$true)][string]$SigningKey,
- [string]$WranglerScript,[switch]$PrepareOnly
+ [string]$WranglerScript,[switch]$PrepareOnly,[switch]$StageOnly
 )
 $ErrorActionPreference='Stop'
+if($StageOnly -and $PrepareOnly){throw 'Escolha apenas uma das opções.'}
 $package=Get-Item -LiteralPath $Installer
 if($package.Name -ne 'InfinityTube-Setup.exe'){throw 'O instalador deve se chamar InfinityTube-Setup.exe.'}
 if($package.VersionInfo.ProductVersion -ne $Version){throw 'A versão do arquivo não corresponde ao manifesto.'}
@@ -19,6 +20,7 @@ $wrangler=if($PrepareOnly){'unused'}else{(Get-Item -LiteralPath $WranglerScript)
 Push-Location -LiteralPath $PSScriptRoot
 try{
  $options=@()
+ if($StageOnly){$options+='--stage-only'}
  if($PrepareOnly){$options+='--prepare'}
 
  & node publish-release.mjs $Version $package.FullName $signer $wrangler @options

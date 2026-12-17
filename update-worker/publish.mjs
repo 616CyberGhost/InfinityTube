@@ -2,9 +2,11 @@ const maxPart = 16 * 1024 * 1024;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const key = url.pathname==="/installer" && /^\d+\.\d+\.\d+$/.test(env.RELEASE_VERSION||"")
-      ? env.RELEASE_VERSION+"/InfinityTube-Setup.exe"
-      : url.pathname==="/manifest" ? "latest.json" : undefined;
+    const version=env.RELEASE_VERSION;
+    if(!["1","0"].includes(env.STAGE_ONLY)||!/^\d+\.\d+\.\d+$/.test(version))return new Response(null,{status:404});
+    const prefix=env.STAGE_ONLY==="1"?"staging/"+version+"/":"";
+    const key = url.pathname==="/installer" ? (prefix||version+"/")+"InfinityTube-Setup.exe"
+      : url.pathname==="/manifest" ? prefix+"latest.json" : undefined;
     const match=/^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization")||"");
     if(!key || request.method!=="POST" || !match || !env.PUBLISH_DIGEST)return new Response(null,{status:404});
     const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(match[1]));
@@ -12,7 +14,11 @@ export default {
       return new Response(null, {status: 404});
     }
     const action = url.searchParams.get("action");
-    if(url.pathname==="/manifest" && action==="inventory"){
+    if(action==="check"){
+      const item=await env.RELEASES.get(key);
+      return item ? new Response(item.body,{headers:{"Cache-Control":"no-store"}}) : new Response(null,{status:404});
+    }
+    if(!prefix && url.pathname==="/manifest" && action==="inventory"){
       const page=await env.RELEASES.list({limit:1000});
       return Response.json({objects:page.objects.map(({key,size,etag})=>({key,size,etag})),truncated:page.truncated});
     }

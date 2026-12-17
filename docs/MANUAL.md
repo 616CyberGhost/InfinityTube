@@ -1,6 +1,6 @@
 # Manual do InfinityTube
 
-**3.10.39** · Windows x64 · 17 de dezembro de 2026
+**3.10.40** · Windows x64 · 17 de dezembro de 2026
 
 Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). Os dois guias usam os nomes da interface em português. As imagens mostram os controles do aplicativo em ambiente de demonstração, com exemplos fictícios e sem conta conectada. A aparência varia conforme o tema, o tamanho da janela e o conteúdo.
 
@@ -463,7 +463,7 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-Na distribuição do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
+Desde a 3.10.40, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Na compilação padrão e na do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 

@@ -1,6 +1,6 @@
 # Segurança
 
-A versão atual é a 3.10.39. Relate problemas em privado pela opção **Report a vulnerability** na aba Security do GitHub. Se indisponível, peça um canal privado ao mantenedor sem revelar detalhes sensíveis em público.
+A versão atual é a 3.10.40. Relate problemas em privado pela opção **Report a vulnerability** na aba Security do GitHub. Se indisponível, peça um canal privado ao mantenedor sem revelar detalhes sensíveis em público.
 
 Informe versão, plataforma, impacto e reprodução mínima com dados fictícios. Nunca inclua tokens, cookies, dados de contas, arquivos de configuração locais ou credenciais.
 

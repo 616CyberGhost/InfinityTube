@@ -1,6 +1,6 @@
 # Compilar o InfinityTube no Windows
 
-**3.10.39** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
+**3.10.40** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
 
 Quem recebeu o aplicativo do mantenedor já tem o registro de computador configurado. Use o login pelo navegador. Os passos abaixo são para quem vai compilar o programa.
 
@@ -11,13 +11,13 @@ Quem recebeu o aplicativo do mantenedor já tem o registro de computador configu
 | Quero criar uma cópia local, experimentar o código ou configurar um novo projeto no Google Cloud. | [Versão independente em Markdown](INDEPENDENTE.md) · [PDF](compilar-independente.pdf) |
 | Mantenho o InfinityTube e tenho o registro autorizado do projeto. | [Perfil do mantenedor em Markdown](PROJETO.md) · [PDF](compilar-projeto.pdf) |
 
-Os dois perfis usam o mesmo código-fonte. O registro de computador, as chaves de servidor e a chave de assinatura ficam fora do Git. Uma conta autorizada a usar o app não dá acesso a esses arquivos.
+Os perfis usam o mesmo código-fonte. O registro de computador, as chaves de servidor e a chave de assinatura ficam fora do Git. Uma conta autorizada a usar o app não dá acesso a esses arquivos.
 
 ## Início rápido
 
 Use Windows x64, PowerShell 7, .NET Framework 4.8 com o compilador Framework64 e WebView2 Runtime. Reserve alguns GB. A primeira preparação obtém dependências pela internet. Para executar os testes de servidores, instale também Node.js com fetch e Web Crypto. O projeto foi testado com a versão 26.15.0.
 
-Na raiz de uma cópia nova, execute os comandos abaixo para a versão independente.
+Na raiz de uma cópia nova, execute os comandos abaixo para entrar no canal de atualizações do projeto. Use **-Independente** para ficar fora dele.
 
 ~~~powershell
 ./compilar.ps1
@@ -37,7 +37,7 @@ O login nessa compilação é opcional e requer um registro de desktop. Consulte
 
 - Confira os relatórios dos testes do cliente e do instalador na pasta de saída. Um teste simulado do atualizador ou do assistente não comprova o funcionamento do serviço externo.
 - Se a verificação de uma dependência falhar, confira a procedência do arquivo antes de atualizar qualquer hash. Em uma nova tentativa, escolha uma saída vazia.
-- O pacote do mantenedor consulta o canal de atualização. A versão independente requer recompilação por padrão. Para revisar os escopos no catálogo público, use **./verificar-escopos.ps1**. Veja [Google Cloud](GOOGLE-CLOUD.md) e [PDF](google-cloud.pdf).
+- O pacote do mantenedor consulta o canal de atualização. O comando padrão também ativa esse canal. O perfil -Independente ou um registro OAuth próprio exige recompilação por padrão. Para revisar os escopos no catálogo público, use **./verificar-escopos.ps1**. Veja [Google Cloud](GOOGLE-CLOUD.md) e [PDF](google-cloud.pdf).
 - Antes de distribuir, leia os [avisos de componentes](../THIRD-PARTY.md), a [revisão de políticas](POLICIES.md) e o [guia de publicação](../update-worker/README.md).
 
 ## Atualizar os documentos

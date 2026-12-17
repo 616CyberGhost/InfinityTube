@@ -1,6 +1,6 @@
 # Revisão de políticas e distribuição
 
-Referência da versão 3.10.39, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
+Referência da versão 3.10.40, 17 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
 
 | Tema | Decisão antes de distribuir |
 | --- | --- |
@@ -10,7 +10,7 @@ Referência da versão 3.10.39, 17 de dezembro de 2026. Esta é uma lista de dec
 | Métricas e IA | Distinguir estimativas, dados da API e conteúdo gerado. Revisar os limites para dados derivados, armazenamento e envio ao provedor de IA. Garantir transparência e direitos de uso antes de transmitir informações ou legendas. |
 | Nome e marca | Preservar autoria e independência. Avaliar o nome e a arte em conjunto conforme as [diretrizes de marca](https://developers.google.com/youtube/terms/branding-guidelines). Não presumir que um aviso ou o uso de um termo isolado resolve o risco de associação. |
 | Privacidade | Identificar controlador, canal de contato, finalidade, base legal, retenção, exclusão e transferências. Validar revogação, eliminação e prazos da API. Revisar a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e os [termos de dados do Google](https://developers.google.com/terms/api-services-user-data-policy). |
-| Binários | Reunir avisos, licenças e fontes correspondentes às versões distribuídas, inclusive componentes transitivos e scripts exigidos pela [GPLv3 seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6). Ver [inventário](../THIRD-PARTY.md). Repositório privado não torna privada a rota pública de download. |
+| Binários | Reunir avisos, licenças e fontes correspondentes às versões distribuídas, inclusive componentes transitivos e scripts exigidos pela [GPLv3 seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6). Ver [inventário](../THIRD-PARTY.md). O protocolo aberto de download não garante exclusividade de cliente. |
 
 ## Bases jurídicas brasileiras
 

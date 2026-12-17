@@ -1,6 +1,6 @@
 # Compilar uma versão independente
 
-**3.10.39** · Windows x64 · Perfil independente
+**3.10.40** · Windows x64 · Perfil independente
 
 [Guia em PDF](compilar-independente.pdf) · [Versão do mantenedor](PROJETO.md) · [Manual](MANUAL.md)
 
@@ -14,7 +14,7 @@ Comece por uma cópia limpa dos [fontes do InfinityTube](https://github.com/616C
 3. Abra o PowerShell 7 na pasta que contém compilar.ps1. Revise os scripts e os avisos de [componentes externos](../THIRD-PARTY.md).
 
 ~~~powershell
-./compilar.ps1 -Testar
+./compilar.ps1 -Independente -Testar
 ./abrir.ps1
 ~~~
 
@@ -23,7 +23,7 @@ O script obtém e verifica dependências, compila o programa e produz o instalad
 
 ### Repetir em outra pasta
 ~~~powershell
-./compilar.ps1 -Saida ./dist/revisao -Testar
+./compilar.ps1 -Independente -Saida ./dist/revisao -Testar
 ./abrir.ps1 -Pasta ./dist/revisao/InfinityTube
 ~~~
 
@@ -58,7 +58,7 @@ Para uma cópia compilada sem registro integrado, execute o comando abaixo a cad
 
 ### Para um pacote com o seu registro
 ~~~powershell
-./compilar.ps1 -Saida ./dist/propria -OAuth "C:/privado/desktop.json" -Testar
+./compilar.ps1 -Independente -Saida ./dist/propria -OAuth "C:/privado/desktop.json" -Testar
 ./abrir.ps1 -Pasta ./dist/propria/InfinityTube
 ~~~
 
@@ -73,7 +73,7 @@ O instalador fica em **dist/propria/InfinityTube-Setup.exe**. Um cliente desktop
 
 ## 04. Configurar serviços e distribuir
 
-O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do mantenedor não é oferecido automaticamente a essas cópias.
+Para receber pacotes oficiais use ./compilar.ps1 sem parâmetros. As atualizações substituem alterações próprias. O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do mantenedor não é oferecido automaticamente a essas cópias.
 
 ### Isolar uma versão modificada
 Para atualizar, selecione a nova versão dos fontes e repita a compilação em outra pasta. Guarde o registro OAuth e as configurações locais fora do Git. Para desativar também a IA online, crie o arquivo vazio abaixo antes de compilar.

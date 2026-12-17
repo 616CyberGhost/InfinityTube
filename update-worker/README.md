@@ -1,10 +1,10 @@
 # Canal de atualizações
 
-O Worker de leitura atende GET e HEAD. O bucket permanece privado, mas as rotas de leitura são públicas. O aplicativo valida o manifesto com RSA e SHA-256 e compara o hash do instalador antes de executá-lo. O canal entrega o **instalador completo**.
+O Worker de leitura atende GET e HEAD. Configure TICKET_KEY como segredo aleatório de 32 bytes no Worker de leitura. O manifesto é público. A versão 3.10.40 solicita um passe HMAC válido por 90 segundos, vinculado à versão e ao IP. O link sozinho retorna 403. O protocolo é aberto e outros clientes podem implementá-lo. O passe não permite publicar. Clientes anteriores precisam migrar uma vez por compilação. O aplicativo valida o manifesto com RSA e SHA-256 e compara o hash do instalador antes de executá-lo. O canal entrega o **instalador completo**.
 
 ## Configurar um canal de distribuição próprio
 
-Estes passos são para operadores de canais. Quem usa a build do mantenedor recebe as atualizações pelo bucket oficial. A partir da 3.10.39, a compilação independente deixa o canal vazio por padrão e é atualizada recompilando os fontes. A configuração de um canal próprio é opcional.
+Estes passos são para operadores de canais. Quem usa a build do mantenedor recebe as atualizações pelo bucket oficial. A partir da 3.10.40, ./compilar.ps1 habilita o canal. A opção -Independente deixa o canal vazio por padrão e é atualizada recompilando os fontes. A configuração de um canal próprio é opcional.
 
 1. Crie um bucket R2 privado. Em `wrangler.jsonc` defina nome do Worker e bucket do binding RELEASES. Publique o Worker de leitura com Wrangler autenticado. Não ative listagem pública.
 2. Defina o endereço final em `Tools/update-feed-url.local.txt`, por exemplo `https://updates.example.org/api/update`. O instalador deve vir da mesma origem HTTPS, sem redirecionamento.
@@ -16,17 +16,27 @@ Estes passos são para operadores de canais. Quem usa a build do mantenedor rece
 Incremente a versão x.y.z em AssemblyInfo.cs. Compile uma saída limpa. Teste o pacote. Copie [o modelo de notas](notes/3.10.34.json) para `update-worker/notes/x.y.z.json`. Use a data ISO do lançamento e textos de 1 a 3.000 caracteres em pt, en e es. Gere o manifesto da versão na raiz do checkout, por exemplo com estes parâmetros para uma próxima versão hipotética.
 
 ~~~powershell
-./update-worker/publish-r2-release.ps1 -Version 3.10.38 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
+./update-worker/publish-r2-release.ps1 -Version 3.10.40 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
 ~~~
 
 Este comando precisa consultar o canal para conferir a versão. O arquivo `latest.json` é gerado ao lado do instalador. Se precisar alterar uma nota, gere o arquivo novamente. Editar o JSON final invalida a assinatura.
 
 | Ordem | Objeto no R2 | Conferência |
 | --- | --- | --- |
-| 1 | `3.10.38/InfinityTube-Setup.exe` | Baixe pela rota /api/download/3.10.38/InfinityTube-Setup.exe e compare SHA-256 |
+| 1 | `3.10.40/InfinityTube-Setup.exe` | Confira o SHA-256 pelo publicador temporário antes de ativar |
 | 2 | `latest.json` na raiz | GET /api/update deve retornar o manifesto gerado |
 
 Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $env:INFINITYTUBE_WRANGLER_JS`, apontando para o arquivo bin/wrangler.js do Wrangler autenticado. O publicador envia partes de 16 MiB, confere o download integral e só então muda o manifesto. Use um publicador por vez. Não reaproveite um número para outro binário. Limpe versões antigas apenas depois da validação. Ao baixar uma versão antiga já removida, confira atualizações outra vez.
+
+## Guardar uma candidata sem liberá-la
+
+Use o mesmo publicador temporário com **-StageOnly** para gravar os dois arquivos em **staging/x.y.z/** e verificar os bytes com SHA-256. Essa operação exige o Wrangler e o endereço do publicador. Ela não altera o manifesto ativo. Não combine com **-PrepareOnly**, que gera o manifesto localmente.
+
+~~~powershell
+./update-worker/publish-r2-release.ps1 -Version 3.10.40 -Installer ./dist/projeto/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -WranglerScript $env:INFINITYTUBE_WRANGLER_JS -StageOnly
+~~~
+
+O leitor do aplicativo não aceita o prefixo staging. Mantenha o bucket sem domínio público ou outra rota de leitura direta. Depois do teste, uma publicação sem **-StageOnly** envia o pacote para a rota de distribuição e exige um passe temporário para download. O passe é emitido sem login. O GitHub privado e a assinatura do manifesto não restringem essa rota. Para entregar exclusivamente a instalações autorizadas é necessário autenticar essas instalações no servidor.
 
 ## O que o usuário vê
 

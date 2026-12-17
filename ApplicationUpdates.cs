@@ -292,6 +292,23 @@ namespace YouTubeClient {
     catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}
    });
   }
+  public static async Task<HttpResponseMessage> OpenUpdatePackage(HttpClient http,string feed,AppUpdateManifest manifest){
+   if(!SignedAppUpdate.MatchesDownloadRoute(feed,manifest.Version,manifest.DownloadUrl))throw new InvalidDataException();
+   using(var check=new HttpRequestMessage(HttpMethod.Get,feed)){
+    check.Headers.Add("X-InfinityTube-Update-Format","ticket-v1");
+    using(var res=await http.SendAsync(check)){
+     res.EnsureSuccessStatusCode();
+     var active=SignedAppUpdate.Parse(await res.Content.ReadAsStringAsync());
+     if(active.Version!=manifest.Version||active.DownloadUrl!=manifest.DownloadUrl||!String.Equals(active.Sha256,manifest.Sha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
+     var ticket=res.Headers.GetValues("X-InfinityTube-Ticket").Single();
+     if(!Regex.IsMatch(ticket,@"^[0-9]{10}[.][a-f0-9]{64}$"))throw new InvalidDataException();
+     using(var get=new HttpRequestMessage(HttpMethod.Get,manifest.DownloadUrl)){
+      get.Headers.Add("X-InfinityTube-Ticket",ticket);
+      return await http.SendAsync(get,HttpCompletionOption.ResponseHeadersRead);
+     }
+    }
+   }
+  }
   async Task DownloadUpdate(){
    if(availableUpdate==null||downloadingUpdate||checkingUpdate||UpdateReady())return;
    var manifest=availableUpdate;string target=UpdatePath(manifest),partial=target+".partial";
@@ -301,7 +318,7 @@ namespace YouTubeClient {
    bool verified=false;
    try{
     Directory.CreateDirectory(Path.GetDirectoryName(target));
-    using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromMinutes(30)})using(var response=await http.GetAsync(manifest.DownloadUrl,HttpCompletionOption.ResponseHeadersRead)){
+    using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromMinutes(30),MaxResponseContentBufferSize=65536})using(var response=await OpenUpdatePackage(http,UpdateFeed(),manifest)){
     response.EnsureSuccessStatusCode();if(response.RequestMessage.RequestUri.Scheme!="https")throw new InvalidDataException();long? expected=response.Content.Headers.ContentLength;if(expected>1500000000)throw new InvalidDataException();updateProgress.IsIndeterminate=!expected.HasValue;
     using(var source=await response.Content.ReadAsStreamAsync())using(var output=File.Create(partial)){var buffer=new byte[81920];long total=0;int count;while((count=await source.ReadAsync(buffer,0,buffer.Length))>0){total+=count;if(total>1500000000)throw new InvalidDataException();await output.WriteAsync(buffer,0,count);if(expected.HasValue)updateProgress.Value=100.0*total/Math.Max(1,expected.Value);}if(expected.HasValue&&total!=expected.Value)throw new InvalidDataException();}
    }

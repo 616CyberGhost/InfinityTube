@@ -1,9 +1,11 @@
 ﻿param(
  [string]$Saida = (Join-Path $PSScriptRoot 'dist'),
  [switch]$CanalDoProjeto, [string]$OAuth,
- [switch]$Testar
+ [switch]$Independente, [switch]$Testar
 )
 $ErrorActionPreference = 'Stop'
+if($Independente -and $CanalDoProjeto){throw 'Escolha apenas um canal.'}
+if(!$Independente -and !$OAuth){$CanalDoProjeto=$true}
 $destino = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Saida)
 if ($OAuth) { $OAuth = (Resolve-Path -LiteralPath $OAuth).Path }
 Push-Location -LiteralPath $PSScriptRoot

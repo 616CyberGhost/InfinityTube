@@ -16,6 +16,8 @@ try {
  ./update-worker/test-setup-update.ps1
  node ./update-worker/test-migration.mjs
  if($LASTEXITCODE){throw 'Worker de atualizações'}
+ node ./update-worker/test-stage.mjs
+ if($LASTEXITCODE){throw 'Isolamento de versões candidatas'}
  foreach($test in Get-ChildItem ./ai-proxy -File -Filter '*.mjs'){
   node $test.FullName
   if($LASTEXITCODE){throw $test.Name}
