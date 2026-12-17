@@ -1,0 +1,27 @@
+using System;using System.Windows;using System.Windows.Controls;using System.Windows.Controls.Primitives;
+namespace YouTubeClient {public partial class Shell {
+ ContextMenu playbackMenu;DateTime? sleepAt;
+ void PlayerSettings(){if(playbackMenu!=null)playbackMenu.IsOpen=false;playbackMenu=new ContextMenu{PlacementTarget=E<Button>("WatchSettingsButton"),Placement=PlacementMode.Top,MinWidth=310,Background=new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(245,35,35,35)),Foreground=System.Windows.Media.Brushes.White};
+  AddToggle("Volume estável",prefs.StableVolume,v=>SetAudioEffect(true,v));AddToggle("Intensificador de vozes",prefs.VoiceEnhancer,v=>SetAudioEffect(false,v));playbackMenu.Items.Add(new Separator());
+  AddChoice("Qualidade",E<ComboBox>("WatchQuality"));AddChoice("Velocidade da reprodução",E<ComboBox>("WatchSpeed"));var captionChoices=E<ComboBox>("WatchCaptions");if(captionChoices.Items.Count>0)AddChoice("Legendas/CC",captionChoices);AddChoice("Capítulos",E<ComboBox>("WatchChapters"));
+  var sleep=new MenuItem{Header="Timer de suspensão",Padding=new Thickness(12,9,12,9)};foreach(int minutes in new[]{0,15,30,45,60}){int value=minutes;var item=new MenuItem{Header=minutes==0?"Desativado":minutes+" minutos",IsCheckable=true,IsChecked=minutes==0&&!sleepAt.HasValue};item.Click+=(s,e)=>{sleepAt=value==0?(DateTime?)null:DateTime.UtcNow.AddMinutes(value);};sleep.Items.Add(item);}playbackMenu.Items.Add(sleep);
+  AddToggle("Reprodução automática",E<CheckBox>("AutoplayVideo").IsChecked==true,v=>E<CheckBox>("AutoplayVideo").IsChecked=v);AddToggle("Repetir vídeo",repeatMode==2,v=>{repeatMode=v?2:0;repeatVideo=v;singleReplayDone=false;if(player!=null)player.Loop(v);UpdateRepeatMode();});AddKeyboardShortcuts();StyleMenu(playbackMenu,true);playbackMenu.IsOpen=true;ShowPlayerControls();}
+ void AddKeyboardShortcuts(){playbackMenu.Items.Add(new Separator());var menu=new MenuItem{Header=prefs.InterfaceLanguage==1?"Keyboard shortcuts":prefs.InterfaceLanguage==2?"Atajos de teclado":"Atalhos do teclado",Padding=new Thickness(12,9,12,9)};string[][] lines=new string[][]{
+  new[]{"K / Espaço — Reproduzir ou pausar","K / Space — Play or pause","K / Espacio — Reproducir o pausar"},
+  new[]{"Shift+P / Shift+N — Vídeo anterior / próximo","Shift+P / Shift+N — Previous / next video","Shift+P / Shift+N — Vídeo anterior / siguiente"},
+  new[]{"J / L — Voltar / avançar 10 segundos","J / L — Seek back / forward 10 seconds","J / L — Retroceder / avanzar 10 segundos"},
+  new[]{"Esquerda / Direita — Buscar 5 segundos","Left / Right — Seek 5 seconds","Izquierda / Derecha — Buscar 5 segundos"},
+  new[]{"Cima / Baixo — Volume ±5%","Up / Down — Volume ±5%","Arriba / Abajo — Volumen ±5%"},
+  new[]{"M — Silenciar; C — Legendas","M — Mute; C — Captions","M — Silenciar; C — Subtítulos"},
+  new[]{"V — Próxima velocidade; R — Repetição","V — Next playback speed; R — Repeat mode","V — Siguiente velocidad; R — Repetición"},
+  new[]{"S — Configurações; A — Assistente; T — Transmitir","S — Player settings; A — Assistant; T — Cast","S — Ajustes; A — Asistente; T — Transmitir"},
+  new[]{"B — Lista de capítulos; [ / ] — Capítulo anterior / próximo","B — Chapter list; [ / ] — Previous / next chapter","B — Lista de capítulos; [ / ] — Capítulo anterior / siguiente"},
+  new[]{"Home / End — Início / fim do vídeo; 0–9 — Avançar em passos de 10%","Home / End — Start / end of video; 0–9 — Seek by 10% steps","Home / End — Inicio / fin; 0–9 — Saltar en pasos del 10%"},
+  new[]{"I — Miniplayer; Shift+I / Esc — Voltar; Esc — Sair da tela cheia do vídeo","I — Mini player; Shift+I / Esc — Return; Esc — Exit video full screen","I — Minirreproductor; Shift+I / Esc — Volver; Esc — Salir de pantalla completa"},
+  new[]{"F / F11 — Tela cheia do vídeo; F10 — Janela/tela cheia do app; Ctrl+L — Buscar","F / F11 — Video full screen; F10 — App window/full screen; Ctrl+L — Search","F / F11 — Pantalla completa del vídeo; F10 — Ventana/pantalla completa; Ctrl+L — Buscar"}
+ };foreach(var row in lines)menu.Items.Add(new MenuItem{Header=row[Math.Max(0,Math.Min(2,prefs.InterfaceLanguage))],IsEnabled=false,Padding=new Thickness(12,6,12,6)});playbackMenu.Items.Add(menu);}
+ void SetAudioEffect(bool volume,bool enabled){bool oldVolume=prefs.StableVolume,oldVoice=prefs.VoiceEnhancer;if(volume)prefs.StableVolume=enabled;else prefs.VoiceEnhancer=enabled;if(player!=null&&!player.AudioEffects(prefs.StableVolume,prefs.VoiceEnhancer)){prefs.StableVolume=oldVolume;prefs.VoiceEnhancer=oldVoice;if(player!=null)player.AudioEffects(oldVolume,oldVoice);Toast("O player não conseguiu aplicar esse filtro de áudio.");return;}Persist();}
+ void AddToggle(string label,bool value,Action<bool> changed){var item=new MenuItem{Header=label,IsCheckable=true,IsChecked=value,Padding=new Thickness(12,9,12,9)};item.Click+=(s,e)=>changed(item.IsChecked);playbackMenu.Items.Add(item);}
+ void AddChoice(string label,ComboBox choices){var menu=new MenuItem{Header=label,IsEnabled=choices.Items.Count>0,Padding=new Thickness(12,9,12,9)};for(int i=0;i<choices.Items.Count;i++){int index=i;var combo=choices.Items[i] as ComboBoxItem;var item=new MenuItem{Header=combo==null?choices.Items[i].ToString():combo.Content,IsCheckable=true,IsChecked=choices.SelectedIndex==i};item.Click+=(s,e)=>choices.SelectedIndex=index;menu.Items.Add(item);}playbackMenu.Items.Add(menu);}
+ void SleepTick(){if(sleepAt.HasValue&&DateTime.UtcNow>=sleepAt.Value){sleepAt=null;if(player!=null)player.Pause(true);Status("Reprodução pausada pelo timer.");}}
+}}

@@ -1,0 +1,346 @@
+﻿using System;
+using System.Diagnostics;
+using System.IO;
+using System.Globalization;
+using System.Linq;
+using System.Net.Http;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
+
+namespace YouTubeClient {
+ public sealed class AppUpdateEnvelope {public string Payload{get;set;}public string Signature{get;set;}}
+ public static class SignedAppUpdate {
+  const string PublicKeyXml="<RSAKeyValue><Modulus>rfGQa37BtDWV+k68FSWjiCOHluMdphR18WC441c7zx/2GAotnxX6KyxrxeLYKazozO5uxEWBwOCN2nCHy+MElNia5UBXt3LLq7dFGCRiexVYVvjGV/0le6ivGZsWas2tVR6TvyiL7zII732Ams5Dl8jvRAqXcC+fU0Babcu98DRSJFM/XwFngA2EZbjA0GXr0savF9tgRFzRvVh64Ds6GED1DWZCt6Rz49hZ2s6l556dcSB1XQtpfBama6wd8B0StqKtSvxCxSQoj0tg9DscDfEoU+19/EIerqVnRSelKncxrfbKf4dYd0pzYodZaYYCxp1aIt2EV4tZPNwrYNO6dYnXsI84vLvzx2JLNGTepi6QIEyzOv6SYkF1VOketRcPT8P1mGN4XzHHOEL+V4Y0yGOA4+cf8icXXeb585UeY5ivzf+x+Dn5ALxVGIono0pw3N+mGhYuVfMiYB+rq3rsISdtFtrATdUB/9q3yORpIeQzChYQetFdTOTh1fqZvpzb</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+  public static bool MatchesDownloadRoute(string feed,string version,string download){Uri source,target;if(!Uri.TryCreate(feed,UriKind.Absolute,out source)||!Uri.TryCreate(download,UriKind.Absolute,out target)||source.Scheme!="https"||target.Scheme!="https"||!String.IsNullOrEmpty(target.UserInfo)||!String.IsNullOrEmpty(target.Query)||!String.IsNullOrEmpty(target.Fragment))return false;return source.Authority.Equals(target.Authority,StringComparison.OrdinalIgnoreCase)&&target.AbsolutePath=="/api/download/"+Uri.EscapeDataString(version??"")+"/InfinityTube-Setup.exe";}  public static AppUpdateManifest Parse(string json){return ParseWithKey(json,PublicKeyXml);}
+  internal static AppUpdateManifest ParseWithKey(string json,string publicKey){var serializer=new JavaScriptSerializer{MaxJsonLength=65536};var envelope=serializer.Deserialize<AppUpdateEnvelope>(json);if(envelope==null||String.IsNullOrEmpty(envelope.Payload)||String.IsNullOrEmpty(envelope.Signature)||envelope.Payload.Length>32768)throw new InvalidDataException();using(var rsa=new RSACryptoServiceProvider()){rsa.FromXmlString(publicKey);if(!rsa.VerifyData(System.Text.Encoding.UTF8.GetBytes(envelope.Payload),"SHA256",Convert.FromBase64String(envelope.Signature)))throw new InvalidDataException();}return serializer.Deserialize<AppUpdateManifest>(envelope.Payload);}
+ } public sealed class AppUpdateManifest {public string Version {get;set;}public string DownloadUrl {get;set;}public string Sha256 {get;set;}public string Notes {get;set;}
+  public string ReleaseDate {get;set;}
+  public string NotesPt {get;set;}
+  public string NotesEn {get;set;}
+  public string NotesEs {get;set;}
+ }
+ public partial class Shell {
+  AppUpdateManifest availableUpdate;Button updateHeader,checkUpdateButton,downloadUpdateButton;Border updateDot,updateCard;TextBlock updateStatus;ProgressBar updateProgress;bool checkingUpdate,downloadingUpdate;string downloadedUpdate;readonly DispatcherTimer updateTimer=new DispatcherTimer{Interval=TimeSpan.FromHours(6)};
+  string UpdateFeed(){try{string url=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Tools","update-feed-url.txt")).Trim();Uri uri;return Uri.TryCreate(url,UriKind.Absolute,out uri)&&uri.Scheme=="https"&&String.IsNullOrEmpty(uri.UserInfo)?url:null;}catch{return null;}}
+  void WireUpdates(){
+   var settings=E<FrameworkElement>("LocalFilesSettings").Parent as StackPanel;if(settings==null)return;
+   var panel=new StackPanel{Margin=new Thickness(0,30,0,0),Background=Brushes.Transparent};panel.Children.Add(new TextBlock{Text="Atualizações",FontSize=20,FontWeight=FontWeights.SemiBold});
+   panel.Children.Add(new TextBlock{Text="InfinityTube "+Assembly.GetExecutingAssembly().GetName().Version.ToString(3),Margin=new Thickness(0,8,0,12)});
+   var autoCheck=new CheckBox{Content="Verificar atualizações automaticamente",IsChecked=prefs.AutoCheckUpdates,Margin=new Thickness(0,6,0,8)};
+   var autoDownload=new CheckBox{Content="Baixar atualizações automaticamente",IsChecked=prefs.AutoDownloadUpdates,Margin=new Thickness(0,0,0,12)};panel.Children.Add(autoCheck);panel.Children.Add(autoDownload);
+   autoCheck.SetResourceReference(Control.ForegroundProperty,"Fg");autoDownload.SetResourceReference(Control.ForegroundProperty,"Fg");autoCheck.Click+=(s,e)=>{prefs.AutoCheckUpdates=autoCheck.IsChecked==true;Persist();};autoDownload.Click+=async(s,e)=>{
+    prefs.AutoDownloadUpdates=autoDownload.IsChecked==true;Persist();
+    if(prefs.AutoDownloadUpdates)await CheckForUpdates(true);
+   };
+   var buttons=new WrapPanel();checkUpdateButton=new Button{Content="Verificar agora",Margin=new Thickness(0,0,10,8)};downloadUpdateButton=new Button{Content="Baixar atualização",Visibility=Visibility.Collapsed,Margin=new Thickness(0,0,0,8)};buttons.Children.Add(checkUpdateButton);buttons.Children.Add(downloadUpdateButton);panel.Children.Add(buttons);
+   updateProgress=new ProgressBar{Minimum=0,Maximum=100,Height=5,Visibility=Visibility.Collapsed,Margin=new Thickness(0,6,0,8)};panel.Children.Add(updateProgress);
+   updateStatus=new TextBlock{Text="",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,12)};updateStatus.SetResourceReference(TextBlock.ForegroundProperty,"Muted");panel.Children.Add(updateStatus);
+   WireComponentVersions(panel);settings.Children.Add(panel);
+   // Keep the local-file section last, as requested.
+   var local=E<UIElement>("LocalFilesSettings");settings.Children.Remove(local);settings.Children.Add(local);
+   var icon=new Grid{Width=32,Height=24,IsHitTestVisible=false};
+   icon.Children.Add(new TextBlock{Text="\uE863",FontFamily=Navigation.Icons,FontSize=23,
+    HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center});
+   updateDot=new Border{Width=10,Height=10,CornerRadius=new CornerRadius(5),
+    Background=new SolidColorBrush(Color.FromRgb(242,35,61)),BorderThickness=new Thickness(1),
+    HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Top,Visibility=Visibility.Collapsed};
+   updateDot.SetResourceReference(Border.BorderBrushProperty,"Bg");
+   icon.Children.Add(updateDot);
+   updateHeader=new Button{Content=icon,Width=36,Height=26,Margin=new Thickness(2,0,0,0),
+    ToolTip="Atualizações",Style=(Style)window.Resources["Round"]};
+   var title=(StackPanel)E<Button>("ThemeButton").Parent;
+   title.Children.Insert(title.Children.IndexOf(E<Button>("ThemeButton"))+1,updateHeader);
+   checkUpdateButton.Click+=async(s,e)=>await CheckForUpdates(false);
+   downloadUpdateButton.Click+=async(s,e)=>{
+    if(UpdateReady())ShowReleaseNotes();
+    else await DownloadUpdate();
+   };
+   updateHeader.Click+=async(s,e)=>{
+    if(checkingUpdate||installingUpdate)return;
+    if(availableUpdate==null){await CheckForUpdates(false);if(availableUpdate==null)return;}
+    ShowReleaseNotes();
+   };
+   updateTimer.Tick+=async(s,e)=>{if(prefs.AutoCheckUpdates||prefs.AutoDownloadUpdates)await CheckForUpdates(true);};
+   window.Loaded+=async(s,e)=>{updateTimer.Start();if(prefs.AutoCheckUpdates||prefs.AutoDownloadUpdates)await CheckForUpdates(true);};
+   window.Closed+=(s,e)=>{updateTimer.Stop();updateHintTimer.Stop();};
+  }
+  void UpdateCheckButton(Button button,string label,bool busy){if(button==null)return;if(!busy){button.Content=label;return;}var row=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};var icon=new TextBlock{Text="\uE863",FontFamily=Navigation.Icons,FontSize=17,Margin=new Thickness(0,0,8,0),RenderTransform=new RotateTransform(),RenderTransformOrigin=new Point(.5,.5)};icon.SetResourceReference(TextBlock.ForegroundProperty,"Accent");icon.RenderTransform.BeginAnimation(RotateTransform.AngleProperty,new DoubleAnimation(0,360,TimeSpan.FromMilliseconds(850)){RepeatBehavior=RepeatBehavior.Forever});row.Children.Add(icon);row.Children.Add(new TextBlock{Text=label,VerticalAlignment=VerticalAlignment.Center});button.Content=row;}
+  readonly DispatcherTimer updateHintTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(8)};
+  bool updateIntroDone,updateHintPending,updateHintShown,installingUpdate;
+  Button releaseAction;
+  TextBlock releaseStatus;
+  bool UpdateReady(){return availableUpdate!=null&&!String.IsNullOrEmpty(downloadedUpdate)&&File.Exists(downloadedUpdate);}
+  string UpdateText(string pt,string en,string es){return OwnVideoText(pt,en,es);}
+  string UpdateLabel(string pt){return Localization.Translate(pt,prefs.InterfaceLanguage);}
+  void UpdateMessage(string text,bool notify){
+   updateStatus.Text=text;
+   if(availableUpdate!=null){
+    string tip=UpdateText("Ver novidades","See what’s new","Ver novedades");
+    if(downloadingUpdate||checkingUpdate)tip=text;
+    updateHeader.ToolTip=tip+" · "+availableUpdate.Version;
+   }else updateHeader.ToolTip=UpdateLabel("Atualizações");
+   System.Windows.Automation.AutomationProperties.SetName(updateHeader,(string)updateHeader.ToolTip);
+   RefreshReleaseAction();
+   if(notify){
+    if(availableUpdate==null||installingUpdate)Toast(text);
+    else ShowUpdateHint();
+   }
+  }
+  async Task CheckForUpdates(bool quiet){
+   if(checkingUpdate||downloadingUpdate||releaseDialog!=null)return;
+   string feed=UpdateFeed();
+   if(feed==null){if(!quiet)UpdateMessage(UpdateText("Canal de atualização indisponível.","Update channel unavailable.","Canal de actualización no disponible."),true);return;}
+   checkingUpdate=true;
+   checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=false;
+   UpdateCheckButton(checkUpdateButton,UpdateLabel("Verificando…"),true);
+   updateStatus.Text=UpdateLabel("Verificando atualizações…");
+   try{using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromSeconds(25),MaxResponseContentBufferSize=65536}){
+    http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent","InfinityTube/"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
+    http.DefaultRequestHeaders.TryAddWithoutValidation("X-InfinityTube-Update-Format","signed-v1");string json=await http.GetStringAsync(feed);var manifest=SignedAppUpdate.Parse(json);Version latest;Uri uri;
+    if(manifest==null||!SignedAppUpdate.MatchesDownloadRoute(feed,manifest.Version,manifest.DownloadUrl)||!Regex.IsMatch(manifest.Version??"","\\A\\d+\\.\\d+\\.\\d+\\z")||!Version.TryParse(manifest.Version,out latest)||!Uri.TryCreate(manifest.DownloadUrl,UriKind.Absolute,out uri)||uri.Scheme!="https"||!String.IsNullOrEmpty(uri.UserInfo)||!uri.AbsolutePath.EndsWith(".exe",StringComparison.OrdinalIgnoreCase)||!Regex.IsMatch(manifest.Sha256??"","\\A[0-9a-fA-F]{64}\\z"))throw new InvalidDataException();
+    updateTimer.Interval=TimeSpan.FromHours(6);
+    Version running=new Version(Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
+    if(latest<running)throw new InvalidDataException();
+    if(latest==running){
+     availableUpdate=null;downloadedUpdate=null;
+     updateDot.Visibility=downloadUpdateButton.Visibility=Visibility.Collapsed;
+     HideUpdateHint();
+     UpdateMessage(UpdateLabel("O InfinityTube está atualizado."),!quiet);return;
+    }
+    bool first=availableUpdate==null||availableUpdate.Version!=manifest.Version||
+      !String.Equals(availableUpdate.Sha256,manifest.Sha256,StringComparison.OrdinalIgnoreCase);
+    availableUpdate=manifest;
+    updateDot.Visibility=Visibility.Visible;
+    if(first)downloadedUpdate=null;
+    string target=UpdatePath(manifest);
+    if(File.Exists(target)){
+     updateStatus.Text=UpdateText("Verificando o pacote…","Verifying the package…","Verificando el paquete…");
+     downloadedUpdate=await ValidPackage(target,manifest)?target:null;
+    }
+    downloadUpdateButton.Visibility=Visibility.Visible;
+    downloadUpdateButton.Content=UpdateLabel("Baixar atualização");
+    checkingUpdate=false;
+    if(UpdateReady())ReadyMessage(first||!quiet);
+    else if(prefs.AutoDownloadUpdates)await DownloadUpdate();
+    else UpdateMessage(UpdateText("Baixe agora e instale quando quiser.","Download now and install when you like.","Descarga ahora e instala cuando quieras."),first||!quiet);
+   }}catch{if(quiet)updateTimer.Interval=TimeSpan.FromMinutes(15);checkingUpdate=false;UpdateMessage(UpdateLabel("Não foi possível verificar atualizações. Confira sua conexão e tente novamente."),!quiet);}
+   finally{checkingUpdate=false;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=true;UpdateCheckButton(checkUpdateButton,UpdateLabel("Verificar agora"),false);}
+  }
+  void ReadyMessage(bool notify){
+   downloadUpdateButton.Visibility=Visibility.Visible;
+   downloadUpdateButton.Content=UpdateLabel("Instalar atualização");
+   UpdateMessage(UpdateText("Download verificado. O app será reiniciado ao instalar.",
+    "Download verified. The app will restart when you install.",
+    "Descarga verificada. La aplicación se reiniciará al instalar."),notify);
+  }
+  Window releaseDialog;
+  void ShowReleaseNotes(){
+   if(availableUpdate==null||releaseDialog!=null||!window.IsVisible||installingUpdate)return;
+   HideUpdateHint();updateHintShown=true;
+   var dialog=BuildReleaseDialog(availableUpdate);
+   releaseDialog=dialog;
+   dialog.Closed+=(s,e)=>{releaseDialog=null;releaseAction=null;releaseStatus=null;};
+   InAppPanels.Show(window,dialog);
+  }
+  Window BuildReleaseDialog(AppUpdateManifest release){
+   var title=UpdateText("Novidades","What’s new","Novedades");
+   var dialog=new Window{Title=title,Width=490};
+   var panel=new StackPanel{Margin=new Thickness(26,0,26,24)};
+   var top=new StackPanel{Orientation=Orientation.Horizontal};
+   var mark=new Border{Width=42,Height=42,CornerRadius=new CornerRadius(21),
+    Background=new LinearGradientBrush(Color.FromRgb(175,48,248),Color.FromRgb(104,54,224),55),
+    Child=new TextBlock{Text="\uE863",FontFamily=Navigation.Icons,FontSize=25,Foreground=Brushes.White,
+      HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center}};
+   top.Children.Add(mark);
+   var labels=new StackPanel{Margin=new Thickness(14,0,0,0)};
+   labels.Children.Add(new TextBlock{Text=title,FontSize=22,FontWeight=FontWeights.SemiBold});
+   var culture=CultureInfo.GetCultureInfo(UpdateText("pt-BR","en-US","es-ES"));
+   DateTime date;
+   string version="InfinityTube "+release.Version;
+   if(DateTime.TryParseExact(release.ReleaseDate,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out date))
+    version+="   ·   "+date.ToString("d",culture);
+   var meta=new TextBlock{Text=version,FontSize=13,Margin=new Thickness(0,3,0,0)};
+   meta.SetResourceReference(TextBlock.ForegroundProperty,"Muted");labels.Children.Add(meta);
+   top.Children.Add(labels);panel.Children.Add(top);
+   var text=UpdateText(release.NotesPt,release.NotesEn,release.NotesEs);
+   if(String.IsNullOrWhiteSpace(text))text=UpdateText("Pequenas correções de bugs.","Minor bug fixes.","Pequeñas correcciones de errores.");
+   var notes=new TextBlock{Text=text.Trim(),TextWrapping=TextWrapping.Wrap,FontSize=15,LineHeight=23,Margin=new Thickness(15,12,15,12)};
+   Localization.PreserveUserContent(notes);
+   var box=new Border{CornerRadius=new CornerRadius(12),Margin=new Thickness(0,22,0,22),
+    Child=new ScrollViewer{MaxHeight=215,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=notes}};
+   box.SetResourceReference(Border.BackgroundProperty,"Bg");panel.Children.Add(box);
+   var row=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
+   var dismiss=new Button{Content=UpdateText("Dispensar","Dismiss","Descartar"),Margin=new Thickness(0,0,10,0)};
+   dismiss.SetResourceReference(Control.BackgroundProperty,"Bg");
+   releaseStatus=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,-6,0,18),FontSize=13};
+   releaseStatus.SetResourceReference(TextBlock.ForegroundProperty,"Muted");panel.Children.Add(releaseStatus);
+   var action=new Button{
+    MinWidth=102,HorizontalContentAlignment=HorizontalAlignment.Center,FontWeight=FontWeights.SemiBold,
+    Background=new SolidColorBrush(Color.FromRgb(123,52,225)),Foreground=Brushes.White};
+   action.Resources["Hover"]=new SolidColorBrush(Color.FromRgb(103,40,202));
+   row.Children.Add(dismiss);row.Children.Add(action);panel.Children.Add(row);dialog.Content=panel;
+   dismiss.Click+=(s,e)=>dialog.Close();
+   releaseAction=action;RefreshReleaseAction();
+   action.Click+=async(s,e)=>{
+    if(availableUpdate!=release||checkingUpdate||downloadingUpdate)return;
+    if(!UpdateReady()){await DownloadUpdate();return;}
+    dialog.Close();
+    await InstallDownloadedUpdate(release,downloadedUpdate);
+   };
+   return dialog;
+  }
+  string ReleaseActionText(){
+   if(downloadingUpdate)return UpdateText("Baixando…","Downloading…","Descargando…");
+   return UpdateReady()?UpdateText("Instalar","Install","Instalar"):UpdateText("Baixar","Download","Descargar");
+  }
+  void RefreshReleaseAction(){
+   if(releaseAction==null)return;
+   releaseAction.Content=ReleaseActionText();
+   releaseAction.IsEnabled=!downloadingUpdate;
+   releaseStatus.Text=updateStatus.Text;
+  }
+  void RevealStartupUpdate(){updateIntroDone=true;if(updateHintPending)ShowUpdateHint();}
+  void HideUpdateHint(){
+   updateHintPending=false;updateHintTimer.Stop();
+   if(updateCard!=null){E<Grid>("Root").Children.Remove(updateCard);updateCard=null;
+    hintAction=null;hintHeading=hintDescription=hintSymbol=null;
+   }
+  }
+  void CloseUpdateHint(object sender,EventArgs args){HideUpdateHint();}
+  TextBlock hintHeading,hintDescription,hintSymbol;
+  Button hintAction;
+  void RefreshUpdateHint(){
+   hintHeading.Text=UpdateReady()?UpdateText("Atualização pronta","Update ready","Actualización lista"):
+    UpdateText("Atualização disponível","Update available","Actualización disponible");
+   hintDescription.Text="InfinityTube "+availableUpdate.Version;
+   hintSymbol.Text=UpdateReady()?"\uE5CA":"\uE863";
+   hintAction.Content=ReleaseActionText();hintAction.IsEnabled=!downloadingUpdate;
+  }
+  void ShowUpdateHint(){
+   if(availableUpdate==null||releaseDialog!=null)return;
+   if(!updateIntroDone){updateHintPending=true;return;}
+   if(updateHintShown&&updateCard==null)return;
+   bool initial=!updateHintShown;
+   updateHintPending=false;updateHintShown=true;
+   if(!initial){RefreshUpdateHint();return;}
+   var root=E<Grid>("Root");
+   var body=new Grid();
+   body.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
+   body.ColumnDefinitions.Add(new ColumnDefinition());
+   body.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
+   var symbol=new Border{Width=36,Height=36,CornerRadius=new CornerRadius(18),VerticalAlignment=VerticalAlignment.Top,
+    Background=new LinearGradientBrush(Color.FromRgb(175,48,248),Color.FromRgb(104,54,224),55),
+    Child=new TextBlock{Text=UpdateReady()?"\uE5CA":"\uE863",FontFamily=Navigation.Icons,FontSize=22,
+     Foreground=Brushes.White,VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Center}};
+   body.Children.Add(symbol);
+   var copy=new StackPanel{Margin=new Thickness(12,0,6,0)};
+   hintSymbol=(TextBlock)symbol.Child;
+   hintHeading=new TextBlock{FontSize=16,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap};
+   hintHeading.SetResourceReference(TextBlock.ForegroundProperty,"Fg");
+   copy.Children.Add(hintHeading);
+   hintDescription=new TextBlock{FontSize=13,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,2,0,12)};
+   hintDescription.SetResourceReference(TextBlock.ForegroundProperty,"Muted");copy.Children.Add(hintDescription);
+   var actions=new StackPanel{Orientation=Orientation.Horizontal};
+   hintAction=new Button{Padding=new Thickness(16,6,16,6),FontSize=13,FontWeight=FontWeights.SemiBold,
+    Background=new SolidColorBrush(Color.FromRgb(123,52,225)),Foreground=Brushes.White};
+   hintAction.Resources["Hover"]=new SolidColorBrush(Color.FromRgb(103,40,202));
+   hintAction.Click+=async(s,e)=>{
+    if(downloadingUpdate||checkingUpdate||availableUpdate==null)return;
+    if(!UpdateReady()){await DownloadUpdate();return;}
+    HideUpdateHint();
+    await InstallDownloadedUpdate(availableUpdate,downloadedUpdate);
+   };
+   var details=new Button{Content=UpdateText("Novidades","What’s new","Novedades"),FontSize=13,Padding=new Thickness(12,6,12,6),
+    Margin=new Thickness(6,0,0,0),Background=Brushes.Transparent};
+   details.Click+=(s,e)=>ShowReleaseNotes();
+   actions.Children.Add(hintAction);actions.Children.Add(details);copy.Children.Add(actions);
+   RefreshUpdateHint();
+   Grid.SetColumn(copy,1);body.Children.Add(copy);
+   var close=new Button{Style=(Style)window.Resources["Round"],FontFamily=Navigation.Icons,FontSize=17,Content="\uE5CD",
+    Width=26,Height=26,VerticalAlignment=VerticalAlignment.Top,ToolTip=UpdateLabel("Fechar"),Focusable=false};
+   close.Click+=(s,e)=>HideUpdateHint();Grid.SetColumn(close,2);body.Children.Add(close);
+   var slide=new TranslateTransform();
+   updateCard=new Border{Width=360,HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Top,
+    Margin=new Thickness(16,112,22,16),Padding=new Thickness(16,15,12,15),CornerRadius=new CornerRadius(16),BorderThickness=new Thickness(1),
+    Child=body,RenderTransform=slide,Effect=new System.Windows.Media.Effects.DropShadowEffect{Opacity=.24,BlurRadius=18,ShadowDepth=4,Direction=270}};
+   updateCard.SetResourceReference(Border.BackgroundProperty,"Surface");
+   updateCard.SetResourceReference(Border.BorderBrushProperty,"Line");
+   Grid.SetRowSpan(updateCard,Math.Max(1,root.RowDefinitions.Count));
+   Grid.SetColumnSpan(updateCard,Math.Max(1,root.ColumnDefinitions.Count));
+   Panel.SetZIndex(updateCard,510);root.Children.Add(updateCard);
+   slide.BeginAnimation(TranslateTransform.YProperty,new DoubleAnimation(-9,0,TimeSpan.FromMilliseconds(200)){EasingFunction=new CubicEase{EasingMode=EasingMode.EaseOut}});
+   updateCard.BeginAnimation(UIElement.OpacityProperty,new DoubleAnimation(0,1,TimeSpan.FromMilliseconds(180)));
+   updateHintTimer.Tick-=CloseUpdateHint;updateHintTimer.Tick+=CloseUpdateHint;updateHintTimer.Start();
+  }
+  static string UpdatePath(AppUpdateManifest manifest){
+   return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"InfinityTube","Updates","InfinityTube-"+new Version(manifest.Version)+"-Setup.exe");
+  }
+  static Task<bool> ValidPackage(string path,AppUpdateManifest manifest){
+   return Task.Run(()=>{
+    try{using(var input=File.OpenRead(path))using(var sha=SHA256.Create())
+     return String.Equals(BitConverter.ToString(sha.ComputeHash(input)).Replace("-",""),manifest.Sha256,StringComparison.OrdinalIgnoreCase);}
+    catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}
+   });
+  }
+  async Task DownloadUpdate(){
+   if(availableUpdate==null||downloadingUpdate||checkingUpdate||UpdateReady())return;
+   downloadUpdateButton.Visibility=Visibility.Visible;
+   var manifest=availableUpdate;string target=UpdatePath(manifest),partial=target+".partial";
+   downloadUpdateButton.Content=UpdateLabel("Baixar atualização");
+   downloadedUpdate=null;downloadingUpdate=true;downloadUpdateButton.IsEnabled=checkUpdateButton.IsEnabled=false;
+   updateProgress.Value=0;updateProgress.Visibility=Visibility.Visible;
+   UpdateMessage(UpdateText("Baixando em segundo plano. Você escolhe quando instalar.","Downloading in the background. You choose when to install.","Descargando en segundo plano. Tú decides cuándo instalar."),updateCard!=null);
+   bool verified=false;
+   try{
+    Directory.CreateDirectory(Path.GetDirectoryName(target));
+    using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromMinutes(30)})using(var response=await http.GetAsync(manifest.DownloadUrl,HttpCompletionOption.ResponseHeadersRead)){
+    response.EnsureSuccessStatusCode();if(response.RequestMessage.RequestUri.Scheme!="https")throw new InvalidDataException();long? expected=response.Content.Headers.ContentLength;if(expected>1500000000)throw new InvalidDataException();updateProgress.IsIndeterminate=!expected.HasValue;
+    using(var source=await response.Content.ReadAsStreamAsync())using(var output=File.Create(partial)){var buffer=new byte[81920];long total=0;int count;while((count=await source.ReadAsync(buffer,0,buffer.Length))>0){total+=count;if(total>1500000000)throw new InvalidDataException();await output.WriteAsync(buffer,0,count);if(expected.HasValue)updateProgress.Value=100.0*total/Math.Max(1,expected.Value);}if(expected.HasValue&&total!=expected.Value)throw new InvalidDataException();}
+   }
+    if(!await ValidPackage(partial,manifest))throw new InvalidDataException();
+    if(File.Exists(target))File.Replace(partial,target,null);else File.Move(partial,target);
+    downloadedUpdate=target;verified=true;
+   }catch{try{if(File.Exists(partial))File.Delete(partial);}catch{}}
+   finally{
+    downloadingUpdate=false;downloadUpdateButton.IsEnabled=checkUpdateButton.IsEnabled=true;
+    updateProgress.IsIndeterminate=false;updateProgress.Visibility=Visibility.Collapsed;
+   }
+   if(verified)ReadyMessage(true);
+   else {if(prefs.AutoDownloadUpdates)updateTimer.Interval=TimeSpan.FromMinutes(15);UpdateMessage(UpdateText("Falha ao baixar ou verificar. Clique no ícone para tentar de novo.","Download or verification failed. Click the icon to retry.","Error de descarga o verificación. Pulsa el icono para reintentar."),true);}
+  }
+  async Task InstallDownloadedUpdate(AppUpdateManifest manifest,string path){
+   if(downloadingUpdate||checkingUpdate||!UpdateReady())return;
+   if(jobs.Values.Any(j=>j.Active)){Toast(UpdateText("Espere os downloads terminarem antes de instalar a atualização.","Wait for downloads to finish before installing.","Espera a que terminen las descargas antes de instalar."));return;}
+   var current=Assembly.GetExecutingAssembly().Location;
+   var destination=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","InfinityTube","InfinityTube.exe");
+   bool installed=String.Equals(Path.GetFullPath(current),Path.GetFullPath(destination),StringComparison.OrdinalIgnoreCase);
+   installingUpdate=downloadingUpdate=true;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=false;
+   try{
+    using(var packageLock=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
+    if(!await ValidPackage(path,manifest)){
+     downloadedUpdate=null;downloadUpdateButton.Content=UpdateLabel("Baixar atualização");downloadUpdateButton.Visibility=Visibility.Visible;
+     throw new InvalidDataException();
+    }
+    if(availableUpdate!=manifest||!window.IsVisible)return;
+    if(jobs.Values.Any(j=>j.Active)){Toast(UpdateText("Espere os downloads terminarem antes de instalar a atualização.","Wait for downloads to finish before installing.","Espera a que terminen las descargas antes de instalar."));return;}
+    using(var currentProcess=Process.GetCurrentProcess()){
+     var args=installed?"--update-confirmed "+currentProcess.Id+" "+manifest.Version:"";
+     var started=Process.Start(new ProcessStartInfo(path,args){UseShellExecute=true});
+     if(started==null)throw new IOException();
+     started.Dispose();
+    }
+    }
+    if(installed)window.Close();
+   }catch{UpdateMessage(UpdateText("Não foi possível abrir ou verificar o instalador. Tente novamente.","Could not open or verify the installer. Try again.","No se pudo abrir o verificar el instalador. Inténtalo de nuevo."),true);}
+   finally{installingUpdate=downloadingUpdate=false;checkUpdateButton.IsEnabled=downloadUpdateButton.IsEnabled=true;}
+  }
+ }
+}

@@ -1,0 +1,19 @@
+# Arquitetura
+
+| Área | Arquivos de entrada | Responsabilidade |
+| --- | --- | --- |
+| Janela | Main.xaml, App.cs, Navigation.cs, Localization.cs | Estrutura WPF, navegação, tema, idioma e preferências |
+| Descoberta | HomeDiscovery.cs, SearchSuggestions.cs, SearchFilters.cs | Recomendações, pesquisas locais, sugestões e filtros |
+| Conta | OAuthClient.cs, AccountService.cs, AccountActions.cs | Login, renovação e ações autorizadas |
+| Histórico | AccountHistory.cs, AccountPlaybackHistory.cs, PlaybackMemory.cs | Separação entre reprodução local e estado da conta |
+| Reprodução | NativeBackend.cs, NativePlayer.cs, PlayerOverlay.cs, MiniPlayer.cs | Processo de mídia, controles e janela compacta |
+| Biblioteca e canal | PlaylistPicker.cs, ChannelView.cs, SubscriptionViews.cs, UploadDialog.cs | Listas, canal, inscrições, criação e envio |
+| Interação | CommentsView.cs, NotificationsView.cs, VoteTotals.cs | Comentários, avisos e métricas estimadas |
+| Assistente | LocalAssistant.cs, AssistantProxy.cs, ai-proxy/src/index.js | Ajuda local, conversa, pesquisa e síntese online |
+| Distribuição | ApplicationUpdates.cs, Setup.cs, update-worker/ | Manifesto, download, verificação, troca e retorno após falha |
+
+O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. O aplicativo pode operar com as URLs dos Workers em branco, com as respectivas funções online indisponíveis.
+
+## Limites de alteração
+
+Teste mudanças de interface com os dois temas e três idiomas. Faça alterações de reprodução, conta e implantação em revisões independentes. A atividade local não comprova sincronização remota. Testes de conta devem usar perfil autorizado e conferência independente, sem armazenar identificadores reais em arquivos de teste. Para o fluxo de dados, consulte [privacidade](../PRIVACY.md).

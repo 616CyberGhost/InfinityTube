@@ -1,0 +1,39 @@
+Native playback components — pinned build, 2026-12-17
+
+yt-dlp 2026.12.12, Windows x64 executable
+Binary: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe
+SHA256: 4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6
+Verified against: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/SHA2-256SUMS
+Project source: https://github.com/yt-dlp/yt-dlp/tree/2026.12.12
+Corresponding source archive: https://github.com/yt-dlp/yt-dlp/archive/refs/tags/2026.12.12.tar.gz
+Project license: Unlicense. The PyInstaller executable bundles additional
+components and the combined executable is GPLv3+, as documented in:
+https://github.com/yt-dlp/yt-dlp#licensing
+Included license files: yt-dlp-Unlicense.txt, yt-dlp-ThirdParty.txt, GPL-3.0.txt.
+Third-party notice source:
+https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.12.12/THIRD_PARTY_LICENSES.txt
+
+QuickJS-ng 0.18.0, Windows x64 qjs executable
+Binary: https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/qjs-windows-x86_64.exe
+SHA256: ff03398d74ea6e6bd3a8e58058f7003225abcac229d7d57775b7aaae812a49c7
+Verified against the asset digest returned by the GitHub release API:
+https://api.github.com/repos/quickjs-ng/quickjs/releases/tags/v0.18.0
+Source: https://github.com/quickjs-ng/quickjs/tree/v0.18.0
+Source archive: https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.18.0.tar.gz
+License: MIT, included in QuickJS-ng-MIT.txt.
+The executable is renamed qjs.exe in the installation.
+
+libmpv 0.42.0, Windows x64 LGPL stable release
+First-party GitHub release asset:
+https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip
+ZIP SHA256: 8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce
+Verified against the asset digest returned by:
+https://api.github.com/repos/mpv-player/mpv/releases/tags/git-release
+libmpv-2.dll SHA256: 94fb87247732c59915cd59808bc582e843a71c22214b7b6c1e5563aa8149cef4
+mpv source: https://github.com/mpv-player/mpv/tree/v0.42.0
+See Licenses/mpv-LGPL.txt and the upstream source tree.
+The mpv installation page identifies these GitHub CI builds as first party:
+https://mpv.io/installation/
+The above digest is required when reproducing this exact package; do not
+silently substitute a new binary.
+

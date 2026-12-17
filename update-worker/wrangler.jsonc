@@ -1,0 +1,9 @@
+{
+  "name": "your-update-worker",
+  "main": "index.mjs",
+  "compatibility_date": "2026-10-26",
+  "workers_dev": true,
+  "r2_buckets": [
+    { "binding": "RELEASES", "bucket_name": "your-release-bucket" }
+  ]
+}

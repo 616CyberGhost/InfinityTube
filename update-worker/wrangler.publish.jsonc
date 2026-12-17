@@ -1,0 +1,10 @@
+{
+  "name": "your-temporary-publisher",
+  "main": "publish.mjs",
+  "compatibility_date": "2026-10-26",
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [
+    { "binding": "RELEASES", "bucket_name": "your-release-bucket" }
+  ]
+}
