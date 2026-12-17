@@ -4,22 +4,28 @@ Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de e
 
 **Versão de referência 3.10.37** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.35.md) · [Guia do usuário](LEIA-ME.md)
 
-## Como começar
+## Usar a build oficial
+
+Abra a build fornecida pelo mantenedor. Para acessar a conta, clique em **Entrar** e autorize no navegador com sua conta Google. Para atualizar, abra **Configurações → Verificar atualizações** ou use o aviso no cabeçalho. O atualizador também verifica ao abrir. O [guia do usuário](LEIA-ME.md) explica esse fluxo.
+
+## Compilar sua própria versão
 
 Em um checkout novo, abra o PowerShell 7 na raiz. Use Windows x64 com .NET Framework 4.8 e WebView2 Runtime. É preciso acesso à internet para obter as dependências.
 
 ~~~powershell
-./prepare-deps.ps1
-./build.ps1
-./test.ps1
+./compilar.ps1
+./abrir.ps1
 ~~~
 
-Execute `dist/InfinityTube/InfinityTube.exe` para experimentar a compilação local. As integrações de conta, IA e distribuição precisam de configuração própria. Os artefatos compilados ficam fora deste repositório. Consulte o [guia de compilação](docs/BUILD.md) antes de distribuir uma cópia.
+O script baixa as dependências verificadas e gera o aplicativo e o instalador em dist. Use `./compilar.ps1 -Testar` para rodar a suíte automatizada. A compilação vem com o endereço do assistente e o canal oficial de atualização, que lê o bucket do InfinityTube. Serviços online dependem de acesso à rede.
+
+O login Google é opcional. Para habilitá-lo na sua compilação, use o JSON de um cliente OAuth do tipo **App para computador** e execute `./abrir.ps1 -OAuth "caminho/do/client_secret.json"`. A distribuição do mantenedor já vem registrada. O GitHub hospeda as fontes e os guias. Consulte o [passo a passo](docs/BUILD.md).
 
 ## Onde encontrar cada parte
 
 | Objetivo | Documento |
 | --- | --- |
+| Aprender a usar o aplicativo | [Cartilha ilustrada em PDF](docs/cartilha-infinitytube.pdf) · [Manual completo](docs/MANUAL.md) |
 | Entender o cliente e os serviços | [Arquitetura](docs/ARCHITECTURE.md) |
 | Configurar o assistente | [Servidor de IA](ai-proxy/README.md) |
 | Publicar instalador e manifesto no Cloudflare R2 | [Atualizações](update-worker/README.md) |

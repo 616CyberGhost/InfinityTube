@@ -8,7 +8,10 @@ if (!/^\d+\.\d+\.\d+$/.test(version||"") || !installer || !keyFile || !wrangler)
   throw new Error("Uso: node publish-release.mjs VERSÃO INSTALADOR CHAVE_PRIVADA WRANGLER_JS");
 }
 const workerHost = process.env.INFINITYTUBE_PUBLISH_URL;
-const endpoint=(await readFile("../Tools/update-feed-url.local.txt","utf8")).trim();
+const endpoint=(await readFile("../Tools/update-feed-url.local.txt","utf8").catch(error=>{
+  if(error.code!=="ENOENT")throw error;
+  return readFile("../Tools/update-feed-url.txt","utf8");
+})).trim();
 const channel=new URL(endpoint);
 if(channel.protocol!=="https:" || channel.username || channel.password || channel.href!==channel.origin+"/api/update")throw Error("Canal HTTPS inválido.");
 if(!process.argv.includes("--prepare") && (!workerHost || new URL(workerHost).protocol!=="https:" || new URL(workerHost).origin!==workerHost || workerHost===channel.origin))throw Error("Use um Worker temporário separado.");

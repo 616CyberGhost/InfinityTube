@@ -12,7 +12,7 @@
 | Assistente | LocalAssistant.cs, AssistantProxy.cs, ai-proxy/src/index.js | Ajuda local, conversa, pesquisa e síntese online |
 | Distribuição | ApplicationUpdates.cs, Setup.cs, update-worker/ | Manifesto, download, verificação, troca e retorno após falha |
 
-O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. O aplicativo pode operar com as URLs dos Workers em branco, com as respectivas funções online indisponíveis.
+O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. A configuração padrão usa os endereços públicos dos serviços do InfinityTube. Uma substituição local vazia desativa o respectivo serviço.
 
 ## Limites de alteração
 

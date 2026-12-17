@@ -2,7 +2,9 @@
 
 O Worker de leitura atende GET e HEAD. O bucket permanece privado, mas as rotas de leitura são públicas. O aplicativo valida o manifesto com RSA e SHA-256 e compara o hash do instalador antes de executá-lo. O canal entrega o **instalador completo**.
 
-## Configurar uma distribuição própria uma vez
+## Configurar um canal de distribuição próprio
+
+Estes passos são para operadores de canais. Quem usa a build do mantenedor recebe as atualizações pelo bucket oficial. Quem compila o repositório recebe o mesmo endereço no pacote padrão.
 
 1. Crie um bucket R2 privado. Em `wrangler.jsonc` defina nome do Worker e bucket do binding RELEASES. Publique o Worker de leitura com Wrangler autenticado. Não ative listagem pública.
 2. Defina o endereço final em `Tools/update-feed-url.local.txt`, por exemplo `https://updates.example.org/api/update`. O instalador deve vir da mesma origem HTTPS, sem redirecionamento.
@@ -14,14 +16,14 @@ O Worker de leitura atende GET e HEAD. O bucket permanece privado, mas as rotas 
 Incremente a versão x.y.z em AssemblyInfo.cs e App.cs. Compile uma saída limpa. Teste o pacote. Copie [o modelo de notas](notes/3.10.34.json) para `update-worker/notes/x.y.z.json`. Use a data ISO do lançamento e textos de 1 a 3.000 caracteres em pt, en e es. Gere o manifesto da versão na raiz do checkout, por exemplo com estes parâmetros para uma próxima versão hipotética.
 
 ~~~powershell
-./update-worker/publish-r2-release.ps1 -Version 3.10.35 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
+./update-worker/publish-r2-release.ps1 -Version 3.10.38 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
 ~~~
 
 Este comando precisa consultar o canal para conferir a versão. O arquivo `latest.json` é gerado ao lado do instalador. Se precisar alterar uma nota, gere o arquivo novamente. Editar o JSON final invalida a assinatura.
 
 | Ordem | Objeto no R2 | Conferência |
 | --- | --- | --- |
-| 1 | `3.10.35/InfinityTube-Setup.exe` | Baixe pela rota /api/download/3.10.35/InfinityTube-Setup.exe e compare SHA-256 |
+| 1 | `3.10.38/InfinityTube-Setup.exe` | Baixe pela rota /api/download/3.10.38/InfinityTube-Setup.exe e compare SHA-256 |
 | 2 | `latest.json` na raiz | GET /api/update deve retornar o manifesto gerado |
 
 Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $env:INFINITYTUBE_WRANGLER_JS`, apontando para o arquivo bin/wrangler.js do Wrangler autenticado. O publicador envia partes de 16 MiB, confere o download integral e só então muda o manifesto. Use um publicador por vez. Não reaproveite um número para outro binário. Limpe versões antigas apenas depois da validação. Ao baixar uma versão antiga já removida, confira atualizações outra vez.

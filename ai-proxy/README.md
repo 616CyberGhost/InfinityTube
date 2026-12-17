@@ -2,6 +2,8 @@
 
 O Worker recebe POST JSON do cliente e usa Gemini para interpretar perguntas, contexto da conversa, dados do vídeo, resumos e descrições. A função de pesquisa consulta fontes públicas conforme a tarefa. O cliente também tem ajuda local. A [política de dados](../PRIVACY.md) descreve os envios.
 
+A compilação padrão aponta para o serviço do InfinityTube. Os passos abaixo são para uma implantação que precisa de um servidor próprio.
+
 ## Ambiente próprio
 
 Escolha um nome em wrangler.jsonc. Na pasta ai-proxy, use o Wrangler da sua conta. Forneça o valor somente no prompt protegido da ferramenta.
