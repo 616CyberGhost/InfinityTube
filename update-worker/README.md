@@ -13,7 +13,7 @@ Estes passos são para operadores de canais. Quem usa a build do mantenedor rece
 
 ## Para cada lançamento
 
-Incremente a versão x.y.z em AssemblyInfo.cs e App.cs. Compile uma saída limpa. Teste o pacote. Copie [o modelo de notas](notes/3.10.34.json) para `update-worker/notes/x.y.z.json`. Use a data ISO do lançamento e textos de 1 a 3.000 caracteres em pt, en e es. Gere o manifesto da versão na raiz do checkout, por exemplo com estes parâmetros para uma próxima versão hipotética.
+Incremente a versão x.y.z em AssemblyInfo.cs. Compile uma saída limpa. Teste o pacote. Copie [o modelo de notas](notes/3.10.34.json) para `update-worker/notes/x.y.z.json`. Use a data ISO do lançamento e textos de 1 a 3.000 caracteres em pt, en e es. Gere o manifesto da versão na raiz do checkout, por exemplo com estes parâmetros para uma próxima versão hipotética.
 
 ~~~powershell
 ./update-worker/publish-r2-release.ps1 -Version 3.10.38 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
@@ -30,6 +30,6 @@ Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $
 
 ## O que o usuário vê
 
-Desde a 3.10.37, o app consulta na abertura e a cada seis horas, inclusive com as configurações antigas desativadas. A preferência salva de download automático continua valendo. Uma falha em segundo plano reduz o intervalo para 15 minutos. O aviso aparece uma vez por abertura. O ponto vermelho continua disponível. Baixar não autoriza instalar. Ao confirmar a instalação, o app instalado é fechado, atualizado e reaberto. A cópia portátil abre o assistente interativo. Em Configurações, use **Verificar atualizações**. O download e a instalação são acionados pelo aviso ou pelo ícone no cabeçalho.
+Desde a 3.10.37, o app consulta na abertura e a cada seis horas, inclusive com as configurações antigas desativadas. A preferência salva de download automático continua valendo. Uma falha em segundo plano reduz o intervalo para 15 minutos. O aviso aparece por oito segundos, no máximo uma vez por execução. Um pacote da versão oferecida já em cache e validado pelo hash aparece como **Atualização pronta** na abertura. Se ainda for necessário obter o pacote, aparece **Atualização disponível**. O ponto vermelho continua disponível. Baixar não autoriza instalar. Ao confirmar a instalação, o app instalado é fechado, atualizado e reaberto. A cópia portátil abre o assistente interativo. Em Configurações, use **Atualizações → Verificar agora**. O download e a instalação são acionados pelo aviso ou pelo ícone no cabeçalho.
 
 O Worker retorna 503 se faltar o instalador referenciado ou se o manifesto apontar para outra origem. A assinatura é conferida no cliente. Um canal desativado, bloqueio de rede ou uma versão antiga sem URL configurada exige intervenção local. Não há telemetria de instalações individuais.

@@ -1,6 +1,6 @@
 # Privacidade e dados
 
-Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.37. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
+Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3.10.38. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
 
 ## Neste computador
 
@@ -8,6 +8,8 @@ Revisão de 17 de dezembro de 2026. Este arquivo descreve o código da versão 3
 - O login usa OAuth no navegador do sistema. Há proteção pelo Windows para dados de sessão. Ela não abrange todos os arquivos do aplicativo. Componentes de reprodução podem usar arquivos temporários de sessão e subprocessos. Páginas integradas podem manter armazenamento próprio.
 - Histórico local e histórico da conta são controles distintos. A reprodução pode registrar atividade na conta quando habilitada. Limpar dados locais não apaga informações no Google.
 - Arquivos que você salva permanecem na pasta escolhida. A desinstalação preserva dados pessoais. Com o app fechado, o diretório de dados principal é %LOCALAPPDATA%\YouTubePersonal\Data. Faça backup antes de remover dados. Também verifique arquivos salvos, caches do navegador integrado e %LOCALAPPDATA%\InfinityTube\Updates.
+
+O arquivo desktop.dpapi na pasta de compilação do mantenedor representa o registro da aplicação. Os dados de login de usuários não fazem parte desse arquivo nem dos guias do programa.
 
 ## Serviços externos
 

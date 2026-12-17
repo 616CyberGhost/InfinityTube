@@ -2,24 +2,22 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 3.10.37** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.35.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 3.10.38** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.38.md) · [Guia do usuário](LEIA-ME.md)
 
-## Usar a build oficial
+## Usar o programa do mantenedor
 
-Abra a build fornecida pelo mantenedor. Para acessar a conta, clique em **Entrar** e autorize no navegador com sua conta Google. Para atualizar, abra **Configurações → Verificar atualizações** ou use o aviso no cabeçalho. O atualizador também verifica ao abrir. O [guia do usuário](LEIA-ME.md) explica esse fluxo.
+Quem recebe a distribuição do InfinityTube pode escolher **Fazer login com o Google** e autorizar a própria conta no navegador. O registro do aplicativo já vem configurado. O Google pode restringir contas em teste ou solicitar novo consentimento. O [manual ilustrado](docs/cartilha-infinitytube.pdf) explica o primeiro acesso e o aviso único de atualização na abertura. Para consultar manualmente, escolha **Configurações → Atualizações → Verificar agora**.
 
-## Compilar sua própria versão
+## Compilar a partir dos fontes
 
-Em um checkout novo, abra o PowerShell 7 na raiz. Use Windows x64 com .NET Framework 4.8 e WebView2 Runtime. É preciso acesso à internet para obter as dependências.
+O GitHub público contém os fontes, recursos, scripts e guias. Os dois perfis usam o mesmo código. Os instaladores oficiais são arquivados em privado. O canal de atualização tem uma rota pública de leitura.
 
-~~~powershell
-./compilar.ps1
-./abrir.ps1
-~~~
+| Perfil | Como começar | Guia |
+| --- | --- | --- |
+| Independente | No Windows x64, abra o PowerShell 7 na raiz e rode `./compilar.ps1`. Para abrir, use `./abrir.ps1`. O login requer um registro de desktop. | [Markdown](docs/INDEPENDENTE.md) · [PDF](docs/compilar-independente.pdf) |
+| Mantenedor autorizado | Na máquina preparada, rode `./compilar-projeto.ps1 -Testar`. O registro do projeto fica fora do Git. | [Markdown](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
 
-O script baixa as dependências verificadas e gera o aplicativo e o instalador em dist. Use `./compilar.ps1 -Testar` para rodar a suíte automatizada. A compilação vem com o endereço do assistente e o canal oficial de atualização, que lê o bucket do InfinityTube. Serviços online dependem de acesso à rede.
-
-O login Google é opcional. Para habilitá-lo na sua compilação, use o JSON de um cliente OAuth do tipo **App para computador** e execute `./abrir.ps1 -OAuth "caminho/do/client_secret.json"`. A distribuição do mantenedor já vem registrada. O GitHub hospeda as fontes e os guias. Consulte o [passo a passo](docs/BUILD.md).
+Os [pré-requisitos e instruções de compilação](docs/BUILD.md) incluem .NET Framework 4.8 e WebView2 Runtime. O assistente e o atualizador usam os endereços do InfinityTube por padrão. Uma cópia modificada pode optar por serviços próprios.
 
 ## Onde encontrar cada parte
 

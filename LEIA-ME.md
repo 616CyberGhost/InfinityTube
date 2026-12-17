@@ -6,11 +6,11 @@ Projeto independente de portfólio. Use somente serviços, contas e conteúdo pa
 
 ## Entrar na build oficial
 
-Abra a build fornecida pelo mantenedor e selecione **Entrar** no menu da conta. Autorize com a sua conta Google no navegador. O registro OAuth dessa distribuição já faz parte da configuração do mantenedor. Quem compila a própria versão encontra os passos opcionais de login no [guia de compilação](docs/BUILD.md).
+Abra a build fornecida pelo mantenedor e selecione **Fazer login com o Google** no menu da conta. Autorize com a sua conta Google no navegador. O registro OAuth dessa distribuição já faz parte da configuração do mantenedor. Quem compila a própria versão encontra os passos opcionais de login no [guia de compilação](https://github.com/616CyberGhost/InfinityTube/blob/main/docs/BUILD.md).
 
 ## Atualização
 
-Em Configurações, use **Verificar atualizações**. O instalador completo inclui os componentes do aplicativo. A verificação automática ocorre na abertura e a cada seis horas, independentemente da configuração anterior. A preferência de download já salva continua valendo. O ponto vermelho indica uma versão mais recente. Abra o ícone para ver as novidades. Baixar não instala. Depois de conferir o pacote, use Instalar para atualizar e reiniciar. Dispensar mantém o aviso no ícone. O instalador interativo é usado em cópias portáteis.
+Use **Configurações → Atualizações → Verificar agora**. Se houver uma versão nova, o aviso aparece por oito segundos, no máximo uma vez a cada abertura. **Atualização pronta** indica que o pacote já foi baixado e validado, inclusive quando o arquivo veio de uma execução anterior. **Atualização disponível** indica que ainda falta baixar ou validar o pacote. O instalador completo inclui os componentes do aplicativo. A verificação automática ocorre na abertura e a cada seis horas, independentemente da configuração anterior. A preferência de download já salva continua valendo. O ponto vermelho indica uma versão mais recente. Abra o ícone para ver as novidades. Baixar não instala. Depois de conferir o pacote, use Instalar para atualizar e reiniciar. Dispensar mantém o aviso no ícone. O instalador interativo é usado em cópias portáteis.
 
 ## Dados
 

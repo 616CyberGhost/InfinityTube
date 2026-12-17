@@ -3,9 +3,9 @@
 [assembly: AssemblyProduct("InfinityTube")]
 [assembly: AssemblyDescription("InfinityTube para Windows")]
 [assembly: AssemblyCompany("InfinityTube")]
-[assembly: AssemblyVersion("3.10.37")]
-[assembly: AssemblyFileVersion("3.10.37")]
-[assembly: AssemblyInformationalVersion("3.10.37")]
+[assembly: AssemblyVersion("3.10.38")]
+[assembly: AssemblyFileVersion("3.10.38")]
+[assembly: AssemblyInformationalVersion("3.10.38")]
 
 
 

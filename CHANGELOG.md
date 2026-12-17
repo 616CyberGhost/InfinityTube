@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 3.10.38 · 17 de dezembro de 2026
+
+- O manual e a cartilha ilustrada acompanham a instalação. Os guias de compilação separam o perfil autorizado e o independente.
+- A compilação pode receber o registro de computador em ambiente privado. A versão do cliente e do teste de atualização usa a informação do assembly.
+- Novo teste cobre a reabertura com instalador verificado em cache, o aviso único e o ponto vermelho. O usuário continua decidindo quando instalar.
+
 ## 3.10.37 · 17 de dezembro de 2026
 
 - O app volta a verificar atualizações automaticamente ao abrir e a cada seis horas, inclusive se a verificação anterior estava desligada.

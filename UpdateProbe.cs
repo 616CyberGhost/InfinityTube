@@ -43,7 +43,7 @@ class UpdateProbe {
    testTimer.Start();
    testWindow.Close();
    Check(!testTimer.IsEnabled,"timer stops when the window closes");
-   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version="3.10.37",ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
+   prefs.InterfaceLanguage=0;var manifest=new AppUpdateManifest{Version=typeof(Shell).Assembly.GetName().Version.ToString(3),ReleaseDate="2026-12-17",NotesPt="Pequenas correções de bugs.",NotesEn="Minor bug fixes.",NotesEs="Pequeñas correcciones de errores.",Sha256=new string('0',64)};
    Set("availableUpdate",manifest);dot.Visibility=Visibility.Visible;
    Call("UpdateMessage","Baixando em segundo plano. Você escolhe quando instalar.",true);
    Check(Get("updateCard")==null,"delay until intro finishes");
@@ -55,6 +55,21 @@ class UpdateProbe {
    Check(firstCard==Get("updateCard")&&((TextBlock)Get("hintHeading")).Text=="Atualização pronta","same card turns ready");
    Call("HideUpdateHint");Call("ReadyMessage",true);
    Check(Get("updateCard")==null,"no repeat until restart");
+   var previous=shell;
+   shell=new Shell();
+   try{
+    ((Preferences)Get("prefs")).InterfaceLanguage=0;
+    Set("availableUpdate",manifest);
+    Set("downloadedUpdate",Assembly.GetExecutingAssembly().Location);
+    Call("ReadyMessage",true);
+    Check(Get("updateCard")==null,"cached package waits for intro");
+    Call("RevealStartupUpdate");
+    Check(Get("updateCard")!=null&&((TextBlock)Get("hintHeading")).Text=="Atualização pronta"
+     &&(string)((Button)Get("hintAction")).Content=="Instalar","first hint after restart is ready");
+    Check(((DispatcherTimer)Get("updateHintTimer")).Interval==TimeSpan.FromSeconds(8),"hint duration");
+    Call("HideUpdateHint");Call("ReadyMessage",true);
+    Check(Get("updateCard")==null,"cached package does not notify twice");
+   }finally{shell=previous;}
    foreach(bool light in new[]{false,true}){
     prefs.Light=light;Call("Theme");
     foreach(int language in new[]{0,1,2}){

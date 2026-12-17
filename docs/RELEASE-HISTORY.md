@@ -4,6 +4,7 @@ Data de referência 17 de dezembro de 2026. A tabela cobre a linha de distribui�
 
 | Versão | Alteração principal | Distribuição |
 | --- | --- | --- |
+| [3.10.38](https://github.com/616CyberGhost/InfinityTube/tree/v3.10.38) | Manual, dois perfis de compilação e teste do aviso de pacote pronto. | Fontes e guias públicos. Instalador arquivado em privado. |
 | 3.10.37 | Verificação automática mesmo com a preferência antiga desativada. | Canal de atualização e release privada. |
 | 3.10.36 | Recuperação do contexto do assistente quando a etapa de interpretação falha. | Instalador arquivado no repositório privado. |
 | 3.10.35 | Configurações com um botão de atualização e componentes no pacote completo. | Instalador arquivado no repositório privado. |

@@ -1,4 +1,4 @@
-﻿param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'))
+﻿param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'), [string]$OAuth)
 $ErrorActionPreference = 'Stop'
 $BuildRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildRoot)
 $DepsRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DepsRoot)
@@ -20,8 +20,34 @@ $webview = Join-Path $ComponentsRoot 'webview2'
 $refs += '/reference:' + (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Core.dll')
 $refs += '/reference:' + (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Wpf.dll')
 $sources = @('PremiereUI.cs','BrandCursors.cs','CreatorCards.cs','MusicRecovery.cs','AccountPlaybackHistory.cs','CardRemoval.cs','MiniPlayer.cs','MonitorLayout.cs','LoadingIndicators.cs','DownloadVisuals.cs','DownloadModes.cs','ResponsiveVideoPanel.cs','SubtitlePolicy.cs','UiPolishFixes.cs','PlaybackTraffic.cs','ContentAccessException.cs','AssistantFaq.cs','AssistantProxy.cs','Localization.cs','LocalizationReview.cs','SubtitleCache.cs','SearchSuggestions.cs','ChannelPhotos.cs','PlaybackSession.cs','AutomaticPaging.cs','SpeechRefinement.cs','CardAvatars.cs','WatchPolish.cs','TvSession.cs','ImageAssets.cs','SubscriptionNotifications.cs','OfficialPlayer.cs','AppAlerts.cs','OwnComments.cs','CardMetadata.cs','NotificationsView.cs','VoteTotals.cs','LocalText.cs','LocalAssistant.cs','CommentTranslator.cs','DownloadsPage.cs','DownloadMuxer.cs','EmojiPicker.cs','PlaybackMemory.cs','DescriptionView.cs','MenuAppearance.cs','OfflineSpeech.cs','InAppPanels.cs','DesktopFeatures.cs','HeaderTools.cs','CastDevices.cs','App.cs','ProfileMenu.cs','SubscriptionViews.cs','FeedMetadata.cs','VoiceSearch.cs','EmbeddedServices.cs','ApplicationUpdates.cs','AccountHistory.cs','AccountSignals.cs','ShareDialog.cs','ScreenRefresh.cs','WatchLayout.cs','CommentsView.cs','CommentReplies.cs','CommentActions.cs','WindowMode.cs','PlayerSettings.cs','UploadFilePicker.cs','UploadDialog.cs','UploadProcessingUI.cs','PlayerOverlay.cs','SocialIcons.cs','NativeActionsUI.cs','CacheStore.cs','AccountActions.cs','NativeBackend.cs','NativePlayer.cs','AccountService.cs','AccountViews.cs','VideoData.cs','InternalBrowse.cs','InternalViews.cs','HomeDiscovery.cs','PlaylistPicker.cs','WatchFeatures.cs','ChannelView.cs','AssemblyInfo.cs','SearchFilters.cs','OAuthClient.cs','Navigation.cs','FilterPanel.cs','FeatureTests.cs') | ForEach-Object { Join-Path $PSScriptRoot $_ }
-& $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$appDir\InfinityTube.exe" @refs @sources
-if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
+$registration = $null
+try {
+ if ($OAuth) {
+  try {
+   if ([IO.Path]::GetExtension($OAuth) -eq '.dpapi') {
+    $encrypted=[IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $OAuth).Path)
+    $raw=[Security.Cryptography.ProtectedData]::Unprotect($encrypted,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)
+    try { $json=[Text.Encoding]::UTF8.GetString($raw) } finally { [Array]::Clear($raw,0,$raw.Length) }
+   } else { $json = Get-Content -LiteralPath $OAuth -Raw -Encoding UTF8 }
+   $desktop = ($json | ConvertFrom-Json -ErrorAction Stop).installed
+  }
+  catch { throw 'Não foi possível ler o JSON de registro OAuth.' }
+  if ($desktop.client_id -isnot [string] -or $desktop.client_id -cnotmatch '\A[A-Za-z0-9-]+\.apps\.googleusercontent\.com\z' -or
+      $desktop.client_secret -isnot [string] -or $desktop.client_secret -cnotmatch '\A[A-Za-z0-9._~-]+\z') {
+   throw 'Use o JSON de um cliente OAuth para computador. Clientes web e tokens pessoais não são aceitos.'
+  }
+  $registration = [IO.Path]::Combine([IO.Path]::GetTempPath(), "InfinityTube-$([guid]::NewGuid()).cs")
+  $code = 'namespace YouTubeClient { public static partial class OAuthClient { public const string ClientId="' +
+          $desktop.client_id + '"; public const string ClientSecret="' + $desktop.client_secret + '"; } }'
+  [IO.File]::WriteAllText($registration, $code)
+  $sources += $registration
+  $refs += '/define:DESKTOP_REGISTRATION'
+ }
+ & $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$appDir\InfinityTube.exe" @refs @sources
+ if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
+} finally {
+ if ($registration -and (Test-Path -LiteralPath $registration)) { Remove-Item -LiteralPath $registration -Force }
+}
 Copy-Item "$PSScriptRoot\Main.xaml", "$PSScriptRoot\InfinityTube.exe.config" $appDir -Force
 Copy-Item (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Core.dll'), (Join-Path $webview 'lib\net462\Microsoft.Web.WebView2.Wpf.dll'), (Join-Path $webview 'runtimes\win-x64\native\WebView2Loader.dll') $appDir -Force
 Copy-Item (Join-Path $webview 'LICENSE.txt') (Join-Path $appDir 'Licenses\WebView2.txt') -Force
@@ -67,6 +93,10 @@ Copy-Item (Join-Path $ComponentsRoot 'whisper/LICENSE.txt') (Join-Path $appDir '
 Copy-Item (Join-Path $PSScriptRoot 'notices/*.txt') (Join-Path $appDir 'Licenses') -Force
 Copy-Item (Join-Path $ComponentsRoot 'ffmpeg/README.txt') (Join-Path $appDir 'Licenses/FFmpeg-build.txt') -Force
 Copy-Item (Join-Path $ComponentsRoot 'vosk/LICENSE.txt') (Join-Path $appDir 'Licenses/Vosk-Apache.txt') -Force
+$guide = Join-Path $appDir 'docs'
+New-Item -Type Directory -Path $guide -Force | Out-Null
+Copy-Item -LiteralPath "$PSScriptRoot/docs/img" -Destination $guide -Recurse
+Copy-Item -LiteralPath "$PSScriptRoot/docs/MANUAL.md","$PSScriptRoot/docs/cartilha-infinitytube.pdf" -Destination $guide
 $inventory = Get-ChildItem -Path $appDir -File -Recurse | Where-Object { $_.Extension -in '.exe','.dll','.bin','.zip','.ttf' } | ForEach-Object {
     [ordered]@{ file=$_.FullName.Substring($appDir.Length+1).Replace('\','/'); bytes=$_.Length; sha256=(Get-FileHash -LiteralPath $_.FullName).Hash }
 }
