@@ -1,6 +1,6 @@
 # Revisão de políticas e distribuição
 
-Referência da versão 4.0.1, 18 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
+Referência da versão 4.0.2, 18 de dezembro de 2026. Esta é uma lista de decisões de engenharia e pendências para o operador. A finalidade acadêmica e a licença MIT não substituem as autorizações de serviços e titulares.
 
 | Tema | Decisão antes de distribuir |
 | --- | --- |
@@ -24,7 +24,7 @@ Referência da versão 4.0.1, 18 de dezembro de 2026. Esta é uma lista de decis
 O repositório separa credenciais, dados de usuários e artefatos. Não foi demonstrada autorização especial para métodos internos, extração de mídia ou redistribuição de todo o conjunto nativo. A documentação não atesta conformidade. Antes de ampliar a distribuição, valide os itens acima com os responsáveis por cada serviço e com assessoria especializada.
 
 
-## Registro de decisões antes de distribuir a 4.0.1
+## Registro de decisões antes de distribuir a 4.0.2
 
 - Para cada finalidade, documente base de tratamento, necessidade, retenção, canal de exercício de direitos e operadores. Inclua identificadores de atualização, conteúdo do chat e transferências internacionais na avaliação dos arts. 6, 7, 9, 18, 33 e 46 da LGPD. A autorização OAuth não cobre automaticamente outros tratamentos.
 - Preserve a licença de cada dependência e disponibilize o código correspondente quando exigido, inclusive ao entregar atualizações privadas. Separe os direitos sobre código, marcas e conteúdo. Acesso gratuito e uso acadêmico não regularizam sozinhos a distribuição.

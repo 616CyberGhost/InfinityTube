@@ -4,6 +4,7 @@ Data de referência 18 de dezembro de 2026. A tabela cobre a linha de distribui�
 
 | Versão | Alteração principal |
 | --- | --- |
+| 4.0.2 | Separação entre distribuição oficial e compilações locais. |
 | 4.0.1 | Clique duplo no player e PiP. |
 | 4.0.0 | Acesso local sem login, convites de login por ação e atualizações no aplicativo. |
 | 3.10.40 | Canal padrão pelo app, download temporário e publicação separada. |

@@ -11,7 +11,7 @@ Para manter uma cópia pessoal, você pode recompilar a cada versão com **./com
 
 ~~~powershell
 $env:INFINITYTUBE_PRINT_BUILD_HASH = '1'
-$hash = ./build.ps1 -CanalDoProjeto -BuildRoot ./dist/identificacao
+$hash = ./build.ps1 -BuildRoot ./dist/identificacao
 Remove-Item Env:INFINITYTUBE_PRINT_BUILD_HASH
 node update-worker/sign-channel.mjs $hash $env:INFINITYTUBE_SIGNING_KEY Tools/channel.local.txt
 ./compilar.ps1 -Independente -Saida ./dist/minha-edicao -Testar

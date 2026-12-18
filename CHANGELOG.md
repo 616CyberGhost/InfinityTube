@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 4.0.2 · 18/12/2026
+
+A edição oficial usa um canal exclusivo. A transição requer instalação manual. Compilações locais usam somente um serviço próprio ou recompilação.
+
 ## 4.0.1 · 18/12/2026
 
 Clique simples e duplo alternam a reprodução uma vez no player e no PiP. O gesto mantém o modo de exibição.

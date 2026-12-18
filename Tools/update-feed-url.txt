@@ -1,1 +1,0 @@
-https://infinitytube-updates.infinitytube-app.workers.dev/api/update

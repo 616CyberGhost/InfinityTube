@@ -1,4 +1,4 @@
-﻿param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'), [switch]$CanalDoProjeto, [string]$OAuth)
+param([string]$BuildRoot = (Join-Path $PSScriptRoot 'dist'), [string]$DepsRoot = (Join-Path $PSScriptRoot 'deps/native'), [switch]$SkipPackage, [string]$ComponentsRoot=(Join-Path $PSScriptRoot 'deps'), [string]$OAuth)
 $ErrorActionPreference = 'Stop'
 $BuildRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildRoot)
 $DepsRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DepsRoot)
@@ -46,22 +46,16 @@ function Set-InfinityTubeSignature([string]$Target) {
   throw 'Assinatura ou carimbo de tempo inválido.'
  }
 }
-# Only the reviewed source set can use the signed project channel through this build script.
-$channel = Join-Path $PSScriptRoot 'Tools/channel.txt'
-if($CanalDoProjeto -and !$OAuth -and $env:INFINITYTUBE_PRINT_BUILD_HASH -ne '1'){
- throw 'A distribuição do projeto exige o registro de compilação autorizado.'
-}
-if ($CanalDoProjeto -or (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")) {
+$channel = Join-Path $PSScriptRoot 'Tools/channel.local.txt'
+if (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt") {
  $files = @($sources) + @("$PSScriptRoot/Main.xaml","$PSScriptRoot/InfinityTube.exe.config","$PSScriptRoot/Setup.cs","$PSScriptRoot/Plugins/native-account/yt_dlp_plugins/extractor/native_account.py")
  $hashes = foreach($file in $files){
   $normalized=[IO.File]::ReadAllText($file).Replace("`r`n","`n")
   [Convert]::ToBase64String([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($normalized)))
  }
  $fingerprint=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::ASCII.GetBytes(($hashes -join '|')))).ToLowerInvariant()
- if(!$CanalDoProjeto){$channel=Join-Path $PSScriptRoot 'Tools/channel.local.txt'}
  if($env:INFINITYTUBE_PRINT_BUILD_HASH -eq '1'){Write-Output $fingerprint;return}
- if($CanalDoProjeto -and (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")){throw 'Use -Independente com um canal próprio.'}
- if($CanalDoProjeto -or (Get-Content "$PSScriptRoot/Tools/update-feed-url.local.txt" -Raw).Trim()){
+ if(([string](Get-Content "$PSScriptRoot/Tools/update-feed-url.local.txt" -Raw)).Trim()){
   if(!(Test-Path $channel) -or !(Get-Content $channel -Raw).StartsWith($fingerprint+':')){throw 'Fontes fora da edição assinada. Compile com ./compilar.ps1 -Independente ou assine seu canal.'}
   Copy-Item $channel "$appDir/Tools/channel.txt"
   $refs += "/resource:$channel,InfinityTube.Channel"
@@ -89,7 +83,6 @@ try {
   [IO.File]::WriteAllText($registration, $code)
   $sources += $registration
   $refs += '/define:DESKTOP_REGISTRATION'
-  if($CanalDoProjeto){$refs += '/define:SIGNED_PROJECT_PACKAGE'}
  }
  & $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$appDir\InfinityTube.exe" @refs @sources
  if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
@@ -103,11 +96,11 @@ Copy-Item $icon (Join-Path $appDir 'InfinityTube.ico') -Force
 Copy-Item (Join-Path $DepsRoot 'mpv\libmpv-2.dll'), (Join-Path $DepsRoot 'yt-dlp.exe'), (Join-Path $DepsRoot 'qjs.exe') (Join-Path $appDir 'Tools') -Force
 foreach($name in 'assistant-proxy-url','update-feed-url'){
  $custom=Join-Path $PSScriptRoot "Tools/$name.local.txt"
- if($name -eq 'update-feed-url' -and !$CanalDoProjeto -and (Test-Path -LiteralPath $custom)){
+ if($name -eq 'update-feed-url' -and (Test-Path -LiteralPath $custom)){
   $configuredUrl = Get-Content -LiteralPath $custom -Raw
   if($configuredUrl -match 'infinitytube-updates[.]infinitytube-app[.]workers[.]dev'){throw 'Configure um serviço de atualização próprio.'}
  }
- if($name -eq 'update-feed-url' -and !$CanalDoProjeto -and !(Test-Path -LiteralPath $custom)){
+ if($name -eq 'update-feed-url' -and !(Test-Path -LiteralPath $custom)){
   # A personal build must not silently switch to the maintainer's distribution.
   [IO.File]::WriteAllText((Join-Path $appDir 'Tools/update-feed-url.txt'),'')
   continue
@@ -155,11 +148,6 @@ New-Item -Type Directory -Path $guide -Force | Out-Null
 Copy-Item -LiteralPath "$PSScriptRoot/docs/img" -Destination $guide -Recurse
 Copy-Item -LiteralPath "$PSScriptRoot/docs/MANUAL.md","$PSScriptRoot/docs/cartilha-infinitytube.pdf" -Destination $guide
 Set-InfinityTubeSignature (Join-Path $appDir 'InfinityTube.exe')
-if($OAuth -and $CanalDoProjeto){
- if(!$env:INFINITYTUBE_SIGNING_KEY){throw 'Defina INFINITYTUBE_SIGNING_KEY para assinar o cliente do mantenedor.'}
- & node "$PSScriptRoot/update-worker/sign-client.mjs" $appDir
- if($LASTEXITCODE){throw 'Falha na assinatura da edição.'}
-}
 $inventory = Get-ChildItem -Path $appDir -File -Recurse | Where-Object { $_.Extension -in '.exe','.dll','.bin','.zip','.ttf' } | ForEach-Object {
     [ordered]@{ file=$_.FullName.Substring($appDir.Length+1).Replace('\','/'); bytes=$_.Length; sha256=(Get-FileHash -LiteralPath $_.FullName).Hash }
 }

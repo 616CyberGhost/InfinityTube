@@ -1,8 +1,8 @@
 # Compilar uma versão independente
 
-**4.0.1** · Windows x64 · Perfil independente
+**4.0.2** · Windows x64 · Perfil independente
 
-[Guia em PDF](compilar-independente.pdf) · [Edição de referência](PROJETO.md) · [Manual](MANUAL.md)
+[Guia em PDF](compilar-independente.pdf) · [Compilação local](PROJETO.md) · [Manual](MANUAL.md)
 
 ## 01. Primeira compilação
 

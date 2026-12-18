@@ -2,15 +2,17 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 4.0.1** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-4.0.1.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 4.0.2** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-4.0.2.md) · [Guia do usuário](LEIA-ME.md)
 
 ## Comece aqui
+
+Ambos os comandos geram cópias independentes. Para atualizar, recompile os fontes ou configure um [serviço próprio](update-worker/README.md). O canal oficial é exclusivo da distribuição oficial.
 
 Escolha como pretende usar o código. Abra o PowerShell 7.4 ou mais recente na raiz do projeto em um computador Windows x64.
 
 | Objetivo | Comando | Instruções |
 | --- | --- | --- |
-| Compilar a edição de referência | `./compilar.ps1 -Testar` | [Guia](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
+| Compilar a cópia local | `./compilar.ps1 -Testar` | [Guia](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
 | Modificar o programa e manter a própria versão | `./compilar.ps1 -Independente -Testar` | [Guia](docs/INDEPENDENTE.md) · [PDF](docs/compilar-independente.pdf) |
 
 Abra com `./abrir.ps1`. A pesquisa pública e as funções locais dispensam login. Para usar uma conta Google sem incorporar credenciais à compilação, abra a cópia com seu registro de desktop conforme o [guia de configuração](docs/INDEPENDENTE.md). Consulte os [pré-requisitos](docs/BUILD.md) antes de compilar.

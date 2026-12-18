@@ -1,6 +1,6 @@
 # Verificar o acesso à conta Google
 
-**4.0.1** · Preparação do responsável pela distribuição
+**4.0.2** · Preparação do responsável pela distribuição
 
 [Guia em PDF](google-cloud.pdf) · [Compilar o projeto](PROJETO.md) · [Cliente independente](INDEPENDENTE.md)
 
@@ -8,7 +8,7 @@
 
 O usuário final da distribuição do projeto entra com a própria conta. A configuração abaixo cabe ao responsável pelo cliente de computador. Uma cópia independente precisa do registro do seu próprio projeto para oferecer login.
 
-### Permissões da versão 4.0.1
+### Permissões da versão 4.0.2
 - **https://www.googleapis.com/auth/youtube** permite gerenciar a conta. O InfinityTube verifica esse escopo ao habilitar o histórico da conta. Essa é uma condição do código. A API pública não documenta a inclusão de reproduções no histórico. Validar com o provedor se essa integração é permitida antes de oferecê-la.
 - **https://www.googleapis.com/auth/youtube.force-ssl** é usada nas ações autenticadas, inclusive em comentários e respostas. O [método de criação de comentários](https://developers.google.com/youtube/v3/docs/comments/insert) requer essa permissão. Ela também é aceita para [enviar vídeos](https://developers.google.com/youtube/v3/docs/videos/insert) e [definir miniaturas](https://developers.google.com/youtube/v3/docs/thumbnails/set).
 

@@ -1,12 +1,12 @@
-# Compilar a edição de referência
+# Compilar a cópia local
 
-**4.0.1** · Windows x64
+**4.0.2** · Windows x64
 
 [PDF](compilar-projeto.pdf) · [Versão independente](INDEPENDENTE.md) · [Manual](MANUAL.md)
 
 ## 01. Preparar o computador
 
-Esta opção compila o código público. O atualizador fica desativado por padrão. Para personalizar o código, siga o guia da versão independente.
+Esta opção compila o código público. Esta cópia não tem acesso às atualizações oficiais. Para personalizar o código, siga o guia da versão independente.
 
 ### Requisitos
 

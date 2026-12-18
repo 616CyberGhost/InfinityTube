@@ -12,11 +12,11 @@
 | Assistente | LocalAssistant.cs, AssistantProxy.cs, ai-proxy/src/index.js | Ajuda local, conversa, pesquisa e síntese online |
 | Distribuição | ApplicationUpdates.cs, Setup.cs, update-worker/ | Manifesto, download, verificação, troca e retorno após falha |
 
-O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. O comando compilar.ps1 usa o mesmo canal por padrão. A opção -Independente usa o assistente e deixa o canal de atualização vazio por padrão. Uma substituição local vazia desativa o respectivo serviço.
+O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. As compilações públicas usam um serviço de atualização próprio quando configurado. Caso contrário, a atualização é feita por recompilação.
 
 ## Perfis de compilação
 
-Os dois perfis compilam a mesma árvore. O script compilar.ps1 aceita um registro de desktop opcional. O script compilar-projeto.ps1 exige o registro local previamente protegido pelo Windows e os endereços de referência. Sem registro integrado, abrir.ps1 pode fornecer a configuração ao processo. Veja os [guias de compilação](BUILD.md). A versão do produto em AssemblyInfo.cs alimenta o cliente e o instalador.
+Os dois perfis compilam a mesma árvore. O script compilar.ps1 aceita um registro de desktop opcional. Sem registro integrado, abrir.ps1 pode fornecer a configuração ao processo. Veja os [guias de compilação](BUILD.md). A versão do produto em AssemblyInfo.cs alimenta o cliente e o instalador.
 
 ## Limites de alteração
 

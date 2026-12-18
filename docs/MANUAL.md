@@ -1,6 +1,6 @@
 # Manual do InfinityTube
 
-**4.0.1** · Windows x64 · 18 de dezembro de 2026
+**4.0.2** · Windows x64 · 18 de dezembro de 2026
 
 Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). Os dois guias usam os nomes da interface em português. As imagens mostram os controles do aplicativo em ambiente de demonstração, com exemplos fictícios e sem conta conectada. A aparência varia conforme o tema, o tamanho da janela e o conteúdo.
 
@@ -464,7 +464,7 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-Se você usa uma compilação dos fontes públicos, atualize por recompilação ou pelo serviço configurado para essa distribuição. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do projeto, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
+A edição oficial 4.0.2 verifica as atualizações ao abrir e a cada seis horas. Clique em **Instalar** para aplicar uma atualização. A passagem de edições anteriores para a 4.0.2 requer instalação manual. Quem compila o código público atualiza por recompilação ou configura seu próprio serviço.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 
@@ -476,7 +476,7 @@ Se você usa uma compilação dos fontes públicos, atualize por recompilação 
 ### Ver as notas e instalar
 Abra as setas circulares ou **Novidades**. Confira a versão, a data e as mudanças. **Dispensar** fecha a janela. **Instalar** valida de novo o arquivo. Finalize os downloads ativos antes de instalar. Na cópia instalada, o app fecha, atualiza e reabre. Uma cópia portátil abre o instalador interativo.
 
-> **Verificação manual.** Em Configurações → Atualizações, use **Verificar agora**. Em uma versão anterior à 3.10.37 com verificação desligada, faça essa consulta uma vez para iniciar a migração.
+> **Verificação manual.** Em Configurações → Atualizações, use **Verificar agora**.
 
 ## 27. Verificar a atualização
 
