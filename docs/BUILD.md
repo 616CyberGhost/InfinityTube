@@ -1,6 +1,6 @@
 # Compilar o InfinityTube no Windows
 
-**3.10.40** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
+**4.0.0** · [Manual do aplicativo](MANUAL.md) · [Cartilha ilustrada](cartilha-infinitytube.pdf)
 
 Quem recebeu o aplicativo do mantenedor já tem o registro de computador configurado. Use o login pelo navegador. Os passos abaixo são para quem vai compilar o programa.
 
@@ -54,3 +54,8 @@ Confira o índice, a legibilidade das imagens e os links antes de compilar. O in
 ## Assinatura opcional no Windows
 
 Para assinar uma distribuição, instale o SignTool do Windows SDK x64. Configure INFINITYTUBE_SIGN_THUMBPRINT com a impressão digital de um certificado de assinatura de código válido do repositório pessoal do Windows, com chave privada disponível. Defina INFINITYTUBE_TIMESTAMP_URL com o endereço HTTPS RFC 3161 da autoridade de carimbo de tempo. Compile uma nova saída. O script assina o cliente, o desinstalador e o pacote final e exige validação das assinaturas. Sem impressão digital configurada, o pacote é gerado sem Authenticode. Confira o resultado com Get-AuthenticodeSignature antes de assinar o manifesto. [Documentação do SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool).
+
+
+## Canal da edição 4.0.0
+
+A compilação padrão exige os fontes originais da mesma tag, incluindo Tools/channel.txt. Não edite os arquivos antes de compilar. A primeira atualização gera uma chave no perfil do Windows, sem convite. A verificação automática começa na abertura. Para um fork, use -Independente e [configure sua distribuição](../update-worker/README.md). A migração dos clientes 3.x requer uma instalação inicial da 4.0.0.

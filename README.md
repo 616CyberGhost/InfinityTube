@@ -2,7 +2,7 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 3.10.40** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-3.10.40.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 4.0.0** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-4.0.0.md) · [Guia do usuário](LEIA-ME.md)
 
 ## Usar o programa do mantenedor
 
@@ -10,7 +10,7 @@ Quem recebe a distribuição do InfinityTube pode escolher **Fazer login com o G
 
 ## Compilar a partir dos fontes
 
-O GitHub público contém os fontes, recursos, scripts e guias. Os perfis usam o mesmo código. Os instaladores oficiais são arquivados em privado. O manifesto é público. Abrir o link do pacote diretamente retorna 403. O protocolo aberto pode ser reproduzido por outros clientes.
+O GitHub público contém os fontes, recursos, scripts e guias. Os perfis usam o mesmo código. Os instaladores oficiais são arquivados em privado. O manifesto é público. Abrir o link do pacote diretamente retorna 403. O servidor exige uma assinatura do canal e uma prova por instalação. Esses controles não atestam qual processo executou o protocolo.
 
 | Perfil | Como começar | Guia |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ O GitHub público contém os fontes, recursos, scripts e guias. Os perfis usam o
 | Independente | No Windows x64, abra o PowerShell 7 na raiz e rode `./compilar.ps1 -Independente`. Para abrir, use `./abrir.ps1`. O login requer um registro de desktop. | [Markdown](docs/INDEPENDENTE.md) · [PDF](docs/compilar-independente.pdf) |
 | Mantenedor autorizado | Na máquina preparada, rode `./compilar-projeto.ps1 -Testar`. O registro do projeto fica fora do Git. | [Markdown](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
 
-Os [pré-requisitos e instruções de compilação](docs/BUILD.md) incluem .NET Framework 4.8 e WebView2 Runtime. O assistente vem configurado. A distribuição do mantenedor consulta atualizações pelo app. Desde a 3.10.40, **./compilar.ps1** habilita o atualizador oficial sem exigir registro do Google. Para migrar de versões anteriores, compile e instale a nova versão uma vez. Use **./compilar.ps1 -Independente** para manter alterações próprias fora desse canal.
+Os [pré-requisitos e instruções de compilação](docs/BUILD.md) incluem .NET Framework 4.8 e WebView2 Runtime. O assistente vem configurado. A distribuição do mantenedor consulta atualizações pelo app. Desde a 4.0.0, **./compilar.ps1** habilita o atualizador oficial sem exigir registro do Google. Para migrar de versões anteriores, compile e instale a nova versão uma vez. Use **./compilar.ps1 -Independente** para manter alterações próprias fora desse canal.
 
 ## Onde encontrar cada parte
 

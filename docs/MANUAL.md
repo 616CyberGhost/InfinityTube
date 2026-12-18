@@ -1,6 +1,6 @@
 # Manual do InfinityTube
 
-**3.10.40** · Windows x64 · 17 de dezembro de 2026
+**4.0.0** · Windows x64 · 18 de dezembro de 2026
 
 Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). Os dois guias usam os nomes da interface em português. As imagens mostram os controles do aplicativo em ambiente de demonstração, com exemplos fictícios e sem conta conectada. A aparência varia conforme o tema, o tamanho da janela e o conteúdo.
 
@@ -46,7 +46,7 @@ O instalador do mantenedor inclui o aplicativo, os componentes de reprodução, 
 ### Primeira abertura
 1. No Windows x64, feche outras cópias do InfinityTube. Execute o instalador recebido do mantenedor. Confira o destino e escolha se deseja criar um atalho na área de trabalho.
 2. Clique em **Instalar** e aguarde a conclusão. Deixe **Abrir InfinityTube ao concluir** marcado para iniciar imediatamente e clique em **Concluir**.
-3. A abertura leva ao **Início**. Se o convite de login aparecer, escolha **Fazer login com o Google** ou **Continuar sem conta**. É possível entrar depois.
+3. A abertura leva ao **Início**. A busca pública, a reprodução disponível, os favoritos locais e os downloads permitidos funcionam sem login. Ações de conta abrem um convite que pode ser fechado.
 
 ### O que precisa estar instalado
 Use o .NET Framework 4.8. As páginas integradas também precisam do WebView2 Runtime. Disponha de espaço para o programa, os arquivos temporários e os vídeos que pretende salvar.
@@ -463,7 +463,7 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-Desde a 3.10.40, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Na compilação padrão e na do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
+Desde a 4.0.0, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 4.0.0 · 18/12/2026
+
+- Ações de conta abrem o painel de login. O início continua livre para uso local.
+- Atualização sem aprovação manual, com prova por instalação e assinatura de edição. Versões independentes precisam do próprio canal.
+
 ## 3.10.40 · 17/12/2026
 
 Atualizador ativo na compilação padrão. O app solicita autorização temporária antes de baixar. Migração única das versões antigas pelo código-fonte.

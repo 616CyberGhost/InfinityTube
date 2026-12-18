@@ -53,14 +53,14 @@ namespace YouTubeClient {
   }
   void AccountError(int stamp,Exception error){if(stamp==generation){E<TextBlock>("AccountStatus").Text="Não foi possível carregar esta seção. Tente novamente.";Status("");}}
   async void ShowAccount(){
-   if(!account.HasSession){Login();return;}int stamp=BeginAccount("Você","YouButton",ShowAccount);E<FrameworkElement>("AccountTabs").Visibility=Visibility.Visible;
+   if(!account.HasSession){OfferStartupLogin();return;}int stamp=BeginAccount("Você","YouButton",ShowAccount);E<FrameworkElement>("AccountTabs").Visibility=Visibility.Visible;
    try{var lists=await account.GetPlaylistsAsync();if(stamp!=generation)return;E<ItemsControl>("AccountPlaylists").ItemsSource=lists;
     var liked=await account.GetLikedVideosAsync();if(stamp!=generation)return;E<ItemsControl>("AccountItems").ItemsSource=liked.Take(24).ToList();
     E<TextBlock>("AccountStatus").Text=account.DisplayName+" • "+lists.Count+" playlists • "+liked.Count+" vídeos com Gostei";
    }catch(Exception ex){AccountError(stamp,ex);}
   }
   async void Subscriptions(){
-   if(!account.HasSession){Login();return;}int stamp=BeginAccount("Inscrições","SubscriptionsButton",Subscriptions);
+   if(!account.HasSession){OfferStartupLogin();return;}int stamp=BeginAccount("Inscrições","SubscriptionsButton",Subscriptions);
    try{var channels=await SubscribedChannels();if(stamp!=generation)return;subscriptionsHeading.Visibility=Visibility.Visible;
     E<TextBlock>("AccountStatus").Text=channels.Count+" canais • carregando vídeos recentes…";
     var videos=await account.GetSubscriptionVideosAsync(channels);try{await account.EnrichFeedAsync(videos,channels);}catch{ /* Optional metadata must not hide the feed. */ }if(stamp!=generation)return;
@@ -69,18 +69,18 @@ namespace YouTubeClient {
    }catch(Exception ex){AccountError(stamp,ex);}
   }
   async void Playlist(AccountPlaylist playlist){
-   if(!account.HasSession){Login();return;}int stamp=BeginAccount(playlist.Title,"MyPlaylistsButton",()=>Playlist(playlist));
+   if(!account.HasSession){OfferStartupLogin();return;}int stamp=BeginAccount(playlist.Title,"MyPlaylistsButton",()=>Playlist(playlist));
    try{var videos=await account.GetPlaylistVideosAsync(playlist.Id);if(stamp!=generation)return;foreach(var entry in videos)entry.RemovalKind="playlist";E<ItemsControl>("AccountItems").ItemsSource=videos;
     E<TextBlock>("AccountStatus").Text=videos.Count+" vídeos • "+playlist.Channel+" "+account.LastNotice;
    }catch(Exception ex){AccountError(stamp,ex);}
   }
   async void LikedVideos(){if(advancedAccount!=null&&advancedAccount.HasSession){InternalLibrary("VLLL","Vídeos com Gostei");return;}
-   if(!account.HasSession){Login();return;}int stamp=BeginAccount("Vídeos com Gostei","LikesButton",LikedVideos);
+   if(!account.HasSession){OfferStartupLogin();return;}int stamp=BeginAccount("Vídeos com Gostei","LikesButton",LikedVideos);
    try{var videos=await account.GetLikedVideosAsync();if(stamp!=generation)return;foreach(var entry in videos)entry.RemovalKind="liked";E<ItemsControl>("AccountItems").ItemsSource=videos;E<TextBlock>("AccountStatus").Text=videos.Count+" vídeos da sua conta "+account.LastNotice;
    }catch(Exception ex){AccountError(stamp,ex);}
   }
   async void Playlists(){
-   if(!account.HasSession){Login();return;}
+   if(!account.HasSession){OfferStartupLogin();return;}
    int stamp=BeginAccount("Playlists","MyPlaylistsButton",Playlists);
    try{
     var lists=await account.GetPlaylistsAsync();
@@ -179,7 +179,7 @@ namespace YouTubeClient {
    return done.Task;
   }
   async void OwnVideos(){
-   if(!account.HasSession){Login();return;}int stamp=BeginAccount("Seus vídeos","MyVideosButton",OwnVideos);
+   if(!account.HasSession){OfferStartupLogin();return;}int stamp=BeginAccount("Seus vídeos","MyVideosButton",OwnVideos);
    try{var videos=await account.GetOwnVideosAsync();if(stamp!=generation)return;videos=videos.Where(v=>prefs.DeletedOwnVideos==null||!prefs.DeletedOwnVideos.Contains(v.Id)).ToList();foreach(var entry in videos)entry.RemovalKind="ownvideo";E<ItemsControl>("AccountItems").ItemsSource=videos;SetOwnVideoClearControls(true,false);E<TextBlock>("AccountStatus").Text=videos.Count==0?"Seu canal não possui vídeos disponíveis.":videos.Count+" vídeos enviados pela sua conta "+account.LastNotice;
    }catch(Exception ex){AccountError(stamp,ex);}
   }

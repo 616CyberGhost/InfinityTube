@@ -46,6 +46,23 @@ function Set-InfinityTubeSignature([string]$Target) {
   throw 'Assinatura ou carimbo de tempo inválido.'
  }
 }
+# Only the reviewed source set can use the signed project channel through this build script.
+$channel = Join-Path $PSScriptRoot 'Tools/channel.txt'
+if ($CanalDoProjeto -or (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")) {
+ $files = @($sources) + @("$PSScriptRoot/Main.xaml","$PSScriptRoot/InfinityTube.exe.config","$PSScriptRoot/Setup.cs","$PSScriptRoot/Plugins/native-account/yt_dlp_plugins/extractor/native_account.py")
+ $hashes = foreach($file in $files){
+  $normalized=[IO.File]::ReadAllText($file).Replace("`r`n","`n")
+  [Convert]::ToBase64String([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($normalized)))
+ }
+ $fingerprint=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::ASCII.GetBytes(($hashes -join '|')))).ToLowerInvariant()
+ if(!$CanalDoProjeto){$channel=Join-Path $PSScriptRoot 'Tools/channel.local.txt'}
+ if($env:INFINITYTUBE_PRINT_BUILD_HASH -eq '1'){Write-Output $fingerprint;return}
+ if($CanalDoProjeto -and (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")){throw 'Use -Independente com um canal próprio.'}
+ if($CanalDoProjeto -or (Get-Content "$PSScriptRoot/Tools/update-feed-url.local.txt" -Raw).Trim()){
+  if(!(Test-Path $channel) -or !(Get-Content $channel -Raw).StartsWith($fingerprint+':')){throw 'Fontes fora da edição assinada. Compile com ./compilar.ps1 -Independente ou assine seu canal.'}
+  Copy-Item $channel "$appDir/Tools/channel.txt"
+ }
+}
 $registration = $null
 try {
  if ($OAuth) {

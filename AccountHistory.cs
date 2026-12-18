@@ -79,7 +79,7 @@ namespace YouTubeClient {
   }
   async void OpenHistoryControls(){
    if(historyControlBusy)return;
-   if(!account.HasSession){Login();return;}
+   if(!account.HasSession){OfferStartupLogin();return;}
    if(HistoryAccount==null||!HistoryAccount.HasSession){Toast("Entre novamente na conta para consultar o histórico do Google.");return;}
    historyControlBusy=true;bool change=remoteHistoryPaused.HasValue;bool returnHome=section=="internal"&&internalId=="default";string refreshId=returnHome?"default":"FEhistory",refreshTitle=returnHome?"Início":"Histórico";int stamp=generation;PaintHistoryControl(remoteHistoryPaused,true);
    try{

@@ -110,7 +110,14 @@ namespace YouTubeClient {
    updateStatus.Text=UpdateLabel("Verificando atualizações…");
    try{using(var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=TimeSpan.FromSeconds(25),MaxResponseContentBufferSize=65536}){
     http.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent","InfinityTube/"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
-    http.DefaultRequestHeaders.TryAddWithoutValidation("X-InfinityTube-Update-Format","signed-v1");string json=await http.GetStringAsync(feed);var manifest=SignedAppUpdate.Parse(json);Version latest;Uri uri;
+    string json;
+    using(var req=new HttpRequestMessage(HttpMethod.Get,feed)){
+     req.Headers.Add("X-InfinityTube-Update-Format","ticket-v1");SignUpdateRequest(req,feed);
+     using(var response=await http.SendAsync(req)){
+      if((int)response.StatusCode==403){UpdateMessage(UpdateText("Confira a edição do app e a hora do Windows.","Check your app edition and Windows clock.","Comprueba la edición y la hora de Windows."),!quiet);return;}
+      response.EnsureSuccessStatusCode();json=await response.Content.ReadAsStringAsync();
+     }
+    }var manifest=SignedAppUpdate.Parse(json);Version latest;Uri uri;
     if(manifest==null||!SignedAppUpdate.MatchesDownloadRoute(feed,manifest.Version,manifest.DownloadUrl)||!Regex.IsMatch(manifest.Version??"","\\A\\d+\\.\\d+\\.\\d+\\z")||!Version.TryParse(manifest.Version,out latest)||!Uri.TryCreate(manifest.DownloadUrl,UriKind.Absolute,out uri)||uri.Scheme!="https"||!String.IsNullOrEmpty(uri.UserInfo)||!uri.AbsolutePath.EndsWith(".exe",StringComparison.OrdinalIgnoreCase)||!Regex.IsMatch(manifest.Sha256??"","\\A[0-9a-fA-F]{64}\\z"))throw new InvalidDataException();
     updateTimer.Interval=TimeSpan.FromHours(6);
     Version running=new Version(Assembly.GetExecutingAssembly().GetName().Version.ToString(3));
@@ -292,9 +299,36 @@ namespace YouTubeClient {
     catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}
    });
   }
+  static string ChannelHash(string value){
+   using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(value))).Replace("-","").ToLowerInvariant();
+  }
+  static RSACryptoServiceProvider DeviceKey(string feed){
+   var opts=new CspParameters(24){KeyContainerName="InfinityTube.Update."+ChannelHash(new Uri(feed).Authority),Flags=CspProviderFlags.UseNonExportableKey};
+   return new RSACryptoServiceProvider(2048,opts);
+  }
+  static void SignUpdateRequest(HttpRequestMessage message,string feed){
+   var grant=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Tools","channel.txt")).Trim();
+   if(!Regex.IsMatch(grant,@"^[0-9a-f]{64}:[A-Za-z0-9+/=]{300,800}$"))throw new InvalidDataException();
+   string time=DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture),nonce=Guid.NewGuid().ToString("N");
+   var uri=message.RequestUri;
+   if(uri.Scheme!="https"||uri.Authority!=new Uri(feed).Authority)throw new InvalidDataException();
+
+   using(var rsa=DeviceKey(feed)){
+    var modulus=Convert.ToBase64String(rsa.ExportParameters(false).Modulus).TrimEnd('=').Replace('+','-').Replace('/','_');
+    var id=ChannelHash(modulus);
+    var data=String.Join("|",uri.GetLeftPart(UriPartial.Authority),"GET",uri.AbsolutePath,id,time,nonce,grant);
+    message.Headers.Add("X-Channel",grant);
+    message.Headers.Add("X-Device",id);
+    message.Headers.Add("X-Time",time);
+    message.Headers.Add("X-Nonce",nonce);
+    message.Headers.Add("X-Key",modulus);
+    message.Headers.Add("X-Proof",Convert.ToBase64String(rsa.SignData(System.Text.Encoding.UTF8.GetBytes(data),"SHA256")));
+   }
+  }
   public static async Task<HttpResponseMessage> OpenUpdatePackage(HttpClient http,string feed,AppUpdateManifest manifest){
    if(!SignedAppUpdate.MatchesDownloadRoute(feed,manifest.Version,manifest.DownloadUrl))throw new InvalidDataException();
    using(var check=new HttpRequestMessage(HttpMethod.Get,feed)){
+    SignUpdateRequest(check,feed);
     check.Headers.Add("X-InfinityTube-Update-Format","ticket-v1");
     using(var res=await http.SendAsync(check)){
      res.EnsureSuccessStatusCode();
@@ -303,6 +337,7 @@ namespace YouTubeClient {
      var ticket=res.Headers.GetValues("X-InfinityTube-Ticket").Single();
      if(!Regex.IsMatch(ticket,@"^[0-9]{10}[.][a-f0-9]{64}$"))throw new InvalidDataException();
      using(var get=new HttpRequestMessage(HttpMethod.Get,manifest.DownloadUrl)){
+      SignUpdateRequest(get,feed);
       get.Headers.Add("X-InfinityTube-Ticket",ticket);
       return await http.SendAsync(get,HttpCompletionOption.ResponseHeadersRead);
      }

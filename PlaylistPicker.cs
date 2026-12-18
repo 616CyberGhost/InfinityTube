@@ -530,7 +530,7 @@ namespace YouTubeClient {
     if(menu.IsOpen&&parent.IsSubmenuOpen)parent.Focus();
    };
    create.Click+=(s,e)=>{
-    if(!account.HasSession){Login();return;}
+    if(!account.HasSession){OfferStartupLogin();return;}
     if(actionBusy||!PlayerVideoMatches(video,profile))return;
     dismissDelete();create.Visibility=Visibility.Collapsed;editor.Visibility=Visibility.Visible;
     title.Focus();
