@@ -7,3 +7,11 @@
 5. Abra um pull request indicando origem e licença de qualquer recurso novo. Contribua apenas com material que possa licenciar sob os termos do projeto.
 
 Para problemas sensíveis, use o [canal de segurança](SECURITY.md).
+
+## Relatos de segurança
+
+Use **Security → Report a vulnerability** no GitHub, quando disponível. Se a opção estiver ausente, solicite um canal privado sem divulgar a falha. Informe versão, ambiente, impacto e reprodução mínima com dados fictícios. Exclua cookies, tokens, arquivos de sessão e dados de contas do relato.
+
+## Testes de interface
+
+Confira os dois temas e os três idiomas. Separe alterações de reprodução, autenticação e distribuição. Para ações de conta, use um perfil de teste autorizado e confirme o resultado no serviço externo.

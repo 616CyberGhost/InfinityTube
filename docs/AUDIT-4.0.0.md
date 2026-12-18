@@ -1,6 +1,6 @@
 # Revisão 4.0.0
 
-Consulte o [registro de versões](RELEASE-HISTORY.md), as [mudanças](../CHANGELOG.md), os [testes de compilação](BUILD.md) e as [limitações de distribuição](POLICIES.md). Para comunicar um problema de segurança, use o [canal privado](../SECURITY.md).
+[Versões](RELEASE-HISTORY.md) · [Mudanças](../CHANGELOG.md) · [Compilação](BUILD.md) · [Políticas](POLICIES.md) · [Segurança](../SECURITY.md)
 
 ## Observações desta revisão
 
@@ -8,4 +8,4 @@ Consulte o [registro de versões](RELEASE-HISTORY.md), as [mudanças](../CHANGEL
 
 - A inicialização abre o início. A janela de login aparece ao solicitar operações de conta. O histórico local permanece disponível. A alteração em AccountHistory.cs encaminha a tentativa sem sessão para esse painel, sem alterar a gravação.
 
-Não houve validação de login em contas de terceiros, aprovação de escopos pelo Google, revisão jurídica conclusiva, teste de invasão ou garantia de ausência de falhas. Leia as [pendências de distribuição](POLICIES.md).
+Não houve validação de login em contas de terceiros, aprovação de escopos pelo Google, revisão jurídica conclusiva, teste de invasão ou garantia de ausência de falhas. [Políticas de distribuição](POLICIES.md).

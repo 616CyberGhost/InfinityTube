@@ -1,7 +1,11 @@
-# Segurança
+# Segurança do InfinityTube
 
-A versão atual é a 4.0.2. Relate problemas em privado pela opção **Report a vulnerability** na aba Security do GitHub. Se indisponível, peça um canal privado ao mantenedor sem revelar detalhes sensíveis em público.
+## Versão 4.0.2
 
-Informe versão, plataforma, impacto e reprodução mínima com dados fictícios. Nunca inclua tokens, cookies, dados de contas, arquivos de configuração locais ou credenciais.
+O instalador oficial passa por verificação de integridade no aplicativo antes da instalação. A instalação exige confirmação do usuário. As compilações públicas usam um serviço de atualização próprio ou recompilação. A distribuição oficial não concede permissões de publicação aos clientes.
 
-Para sua distribuição, mantenha as credenciais fora do Git, proteja as chaves de publicação e valide a origem dos pacotes. Se houver suspeita de exposição, interrompa a distribuição afetada e revise as credenciais. Consulte [Privacidade](PRIVACY.md).
+O login ocorre no navegador do sistema. Os dados de sessão pertencem ao perfil do Windows. As condições de armazenamento e os limites da proteção local constam no [aviso de privacidade](PRIVACY.md).
+
+## Comunicação de falhas
+
+Relatórios de segurança podem conter informações sensíveis. O [guia de contribuição](CONTRIBUTING.md#relatos-de-segurança) descreve o canal de comunicação e os dados necessários para reproduzir a falha.

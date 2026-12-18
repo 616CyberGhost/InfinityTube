@@ -1,6 +1,6 @@
 # Créditos e procedência
 
-O código autoral está sob MIT. Marcas e materiais externos mantêm os próprios termos. A distribuição compilada contém avisos em Licenses, inclusive a lista de hashes dos componentes em components.json. No código, consulte notices e os scripts de preparação.
+O código autoral está sob MIT. Marcas e materiais externos mantêm os próprios termos. A distribuição compilada contém avisos em Licenses, inclusive a lista de hashes dos componentes em components.json. A pasta notices e os scripts de preparação registram a procedência dos componentes.
 
 | Componente | Origem e condições |
 | --- | --- |
@@ -18,4 +18,10 @@ O código autoral está sob MIT. Marcas e materiais externos mantêm os próprio
 
 Os nomes de terceiros servem à identificação. O pacote usa a arte InfinityTube do projeto. A licença do código não concede exclusividade sobre nomes, ícones nem logotipos.
 
-Antes de redistribuir binários, verificar direitos dos recursos, dependências transitivas e fornecer fontes correspondentes, scripts de construção e avisos conforme cada licença. Um link genérico para o upstream não garante esse cumprimento. Manter a possibilidade de substituição da biblioteca dinâmica compatível. Ver [GPLv3, seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6) e [LGPLv3](https://www.gnu.org/licenses/lgpl-3.0.html).
+## Condições de redistribuição
+
+A [GPLv3, seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6) estabelece formas de disponibilizar o código correspondente quando há distribuição de programas em formato executável. Esse código abrange os scripts de compilação e instalação exigidos pela licença. O inventário de hashes identifica arquivos e não substitui o fornecimento dos fontes.
+
+O arquivo mpv-LGPL.txt da versão 4.0.2 contém a [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). A seção 6 trata da combinação com outros programas, das condições de modificação e da substituição por biblioteca compatível. O aplicativo carrega libmpv como biblioteca dinâmica.
+
+As referências acima identificam origens e licenças declaradas. O inventário não comprova a disponibilidade de todas as fontes correspondentes nem a cobertura de dependências transitivas.

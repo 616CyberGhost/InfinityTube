@@ -1,37 +1,41 @@
-# Privacidade e dados
+# Privacidade no InfinityTube
 
-Revisão de 18 de dezembro de 2026. Este arquivo descreve o código da versão 4.0.2. Cada operador precisa identificar o responsável, canal de atendimento, finalidade, base legal, prazos e fornecedores de sua implantação antes de oferecê-la a terceiros.
+Versão 4.0.2 · 18 de dezembro de 2026
 
-## Neste computador
+## 1. Dados no computador
 
-- Preferências, buscas recentes, favoritos, histórico local, recomendações e caches ficam no perfil do Windows. A pesquisa recente do app é local. Consultas de pesquisa e sugestões podem ir ao serviço para obter resultados.
-- O login usa OAuth no navegador do sistema. Há proteção pelo Windows para dados de sessão. Ela não abrange todos os arquivos do aplicativo. Componentes de reprodução podem usar arquivos temporários de sessão e subprocessos. Páginas integradas podem manter armazenamento próprio.
-- Histórico local e histórico da conta são controles distintos. A reprodução pode registrar atividade na conta quando habilitada. Limpar dados locais não apaga informações no Google.
-- Arquivos que você salva permanecem na pasta escolhida. A desinstalação preserva dados pessoais. Com o app fechado, o diretório de dados principal é %LOCALAPPDATA%\YouTubePersonal\Data. Faça backup antes de remover dados. Também verifique arquivos salvos, caches do navegador integrado e %LOCALAPPDATA%\InfinityTube\Updates.
+O perfil do Windows guarda preferências, pesquisas recentes, favoritos, histórico local, recomendações e caches. A lista de buscas recentes é local. A consulta digitada pode ser transmitida para obter sugestões e resultados. O histórico de reprodução da conta é separado e pode registrar atividade quando habilitado.
 
-Novas autorizações solicitam os escopos youtube e youtube.force-ssl para a gestão da conta, do canal e das interações. O operador deve revisar o uso de interfaces internas antes de publicar o serviço.
+O diretório principal é `%LOCALAPPDATA%\YouTubePersonal\Data`. Pacotes de atualização ficam em `%LOCALAPPDATA%\InfinityTube\Updates`. Arquivos salvos ficam na pasta escolhida. A desinstalação preserva dados pessoais. O navegador integrado pode ter armazenamento próprio.
 
-O registro de um aplicativo identifica o cliente de software. Cada pessoa usa sua própria conta e concede acesso no navegador.
+## 2. Dados enviados aos serviços
 
-## Serviços externos
+| Recurso | Dados e finalidade | Destino |
+| --- | --- | --- |
+| Login e conta | Permissões de acesso, identificadores, inscrições, playlists, comentários e atividade de reprodução para executar ações na conta | [Google](https://policies.google.com/privacy) e [YouTube](https://www.youtube.com/t/terms) |
+| Pesquisa, reprodução e envio | Termos de pesquisa, identificadores, pedidos de mídia e legendas. Um upload inclui o vídeo, metadados e miniatura selecionada | Google e YouTube |
+| Assistente conectado | Mensagens, contexto anterior, idioma, data, fuso, informações do vídeo, métricas, descrição e legendas para respostas e resumos | Serviço do assistente, [Gemini](https://ai.google.dev/gemini-api/terms) e, para consultas públicas, buscadores e sites de notícias |
+| Tradução e estimativas | Texto de comentários para tradução e identificador de vídeo para estimativas de votos | Google Tradutor e [Return YouTube Dislike](https://returnyoutubedislike.com/) |
+| Atualizações oficiais | Identificadores pseudônimos de instalação e edição, dados de validação, horário e IP para verificar e entregar versões | [Cloudflare](https://www.cloudflare.com/privacypolicy/) |
 
-A navegação, autenticação, mídia, legendas e ações da conta podem enviar consultas, identificadores e conteúdo selecionado aos serviços do Google e do YouTube. Uploads podem enviar vídeo, título, miniatura e outros dados informados. O app usa serviços da API do YouTube. Consulte os [termos](https://www.youtube.com/t/terms) e a [privacidade do Google](https://policies.google.com/privacy).
+A conexão com serviços externos expõe dados de rede, como o IP. O reconhecimento de voz local é executado no computador. A compilação pública padrão não consulta o serviço oficial de atualização.
 
-O assistente online pode enviar ao serviço de processamento e ao provedor Gemini o texto do chat, contexto anterior, idioma, data, fuso, vídeo, métricas, descrição e legendas. Consultas públicas podem chegar a outros motores de busca e sites de notícias. Evite informações sensíveis. O processamento local de voz usa componentes de reconhecimento no computador. No canal oficial, o atualizador consulta o Cloudflare e pode baixar o instalador completo. Na cópia independente sem canal configurado essa consulta fica desativada. Serviços externos recebem dados de rede, como o IP, e podem manter registros segundo suas próprias políticas. Consulte a [Cloudflare](https://www.cloudflare.com/privacypolicy/) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms).
+## 3. Autorização e retenção
 
-Ao traduzir comentários, o texto pode chegar ao Google Tradutor. A consulta de estimativas de votos envia o identificador do vídeo ao [Return YouTube Dislike](https://returnyoutubedislike.com/). As estimativas podem divergir dos números do canal.
+O login usa OAuth no navegador do sistema. Cada pessoa autoriza sua conta. Os escopos solicitados em novas autorizações são `youtube` e `youtube.force-ssl`. A proteção de sessão do Windows não se estende a todos os arquivos do aplicativo. Componentes de reprodução podem utilizar arquivos temporários e subprocessos.
 
-O servidor do assistente pode guardar em cache por até 24 horas resumos e descrições de vídeos públicos gerados sem evidências adicionais. Há também cache temporário de consultas públicas. O prazo do cache não determina a retenção de registros de infraestrutura ou do provedor de processamento.
+O serviço do assistente pode manter resumos e descrições de vídeos públicos por até 24 horas quando gerados sem dados adicionais. Há cache temporário de consultas públicas. Os prazos dos provedores são independentes. Na modalidade gratuita do Gemini, conversas podem passar por revisão humana e contribuir para o aprimoramento do serviço, conforme a região e os termos aplicáveis.
 
-## Controles
+A atualização dispensa conta Google. O último registro de validação pode permanecer até exclusão administrativa. A expiração de uma solicitação não apaga automaticamente esse registro.
 
-Use os controles locais de histórico e pesquisa, saia da conta e, quando necessário, [revogue o acesso no Google](https://myaccount.google.com/permissions). Consulte a [Minha Atividade](https://myactivity.google.com/product/youtube) para dados da conta. Para solicitações sobre servidores de terceiros, procure o operador da instalação. Não publique dados pessoais, cookies, históricos ou tokens em issues. Uma cópia deste aviso por si só não comprova exclusão automática, cumprimento de prazos ou adequação à LGPD.
+## 4. Controles e direitos
 
-## Bases e direitos no Brasil
+Os controles locais apagam dados do computador. A [Minha Atividade](https://myactivity.google.com/product/youtube) reúne os controles de atividade da conta. A [revogação do acesso](https://myaccount.google.com/permissions) interrompe a autorização e não apaga arquivos locais nem mensagens já enviadas.
 
-Quando a LGPD se aplicar, o operador deve documentar a hipótese legal para cada finalidade. A execução de um serviço solicitado pode fundamentar o tratamento estritamente necessário quando atender ao art. 7º, V. Quando a base escolhida for consentimento, ele deve ser específico, demonstrável e revogável. Autorizar uma conta via OAuth é uma permissão técnica. A base legal depende da finalidade e da implantação. O operador também deve informar o contato, viabilizar os direitos do art. 18, avaliar transferências internacionais e adotar as medidas de segurança do art. 46. [Lei 13.709/2018](https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
+A [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/lei/l13709.htm) prevê finalidade, necessidade e transparência. A execução de contrato pode fundamentar operações estritamente necessárias nas condições do art. 7º, V. Quando o fundamento é consentimento, aplicam-se os requisitos do art. 8º. A autorização OAuth não define o fundamento jurídico de todas as operações.
 
+O art. 18 prevê confirmação, acesso, correção, informações sobre compartilhamento, revogação e eliminação nas hipóteses legais. Transferências internacionais seguem o art. 33 e as [regras da ANPD](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados). Os arts. 46 e 48 tratam da segurança e da comunicação de incidentes relevantes.
 
-## Canal de atualização
+A identificação civil do controlador, o canal privativo para titulares e a tabela completa de bases e prazos por finalidade não constam desta edição. O espaço público de relatos do GitHub não é um canal confidencial.
 
-A verificação automática usa um identificador pseudônimo por perfil do Windows, uma chave pública, a identificação da edição, o horário do pedido e o IP. A finalidade é validar solicitações e evitar repetições. Os dados de pedidos anteriores perdem validade em até 180 segundos e são substituídos no próximo acesso. O último registro pode permanecer até exclusão administrativa. A atualização dispensa login, e-mail, cookies e histórico de vídeos. Para separar os dados locais de diferentes pessoas, use perfis do Windows distintos.
+[Condições de uso](TERMS.md) · [Políticas de distribuição](docs/POLICIES.md)

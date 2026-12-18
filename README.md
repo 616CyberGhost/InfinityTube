@@ -6,7 +6,7 @@ Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de e
 
 ## Comece aqui
 
-Ambos os comandos geram cópias independentes. Para atualizar, recompile os fontes ou configure um [serviço próprio](update-worker/README.md). O canal oficial é exclusivo da distribuição oficial.
+O código público gera cópias independentes. Elas recebem atualizações por recompilação ou por um [serviço próprio](update-worker/README.md). O atualizador do projeto atende apenas à edição oficial.
 
 Escolha como pretende usar o código. Abra o PowerShell 7.4 ou mais recente na raiz do projeto em um computador Windows x64.
 
@@ -31,4 +31,4 @@ Abra com `./abrir.ps1`. A pesquisa pública e as funções locais dispensam logi
 
 ## Licença e independência
 
-O código original está disponível sob a [licença MIT](LICENSE.txt). Recursos de terceiros têm condições próprias. InfinityTube é um projeto independente. Os serviços externos são identificados nas condições de uso. A licença do código não autoriza o uso de serviços, conteúdo ou marcas de terceiros. Existem restrições relevantes para recursos de mídia e interfaces internas. Leia a revisão de políticas antes de ativar integrações ou distribuir binários.
+O código original está disponível sob a [licença MIT](LICENSE.txt). Recursos de terceiros têm condições próprias. InfinityTube é um projeto independente. Os serviços externos são identificados nas condições de uso. A licença do código não autoriza o uso de serviços, conteúdo ou marcas de terceiros. Existem restrições relevantes para recursos de mídia e interfaces internas. As [políticas de uso e distribuição](docs/POLICIES.md) detalham essas condições.
