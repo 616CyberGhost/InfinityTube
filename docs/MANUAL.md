@@ -1,6 +1,6 @@
 # Manual do InfinityTube
 
-**4.0.0** · Windows x64 · 18 de dezembro de 2026
+**4.0.1** · Windows x64 · 18 de dezembro de 2026
 
 Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). Os dois guias usam os nomes da interface em português. As imagens mostram os controles do aplicativo em ambiente de demonstração, com exemplos fictícios e sem conta conectada. A aparência varia conforme o tema, o tamanho da janela e o conteúdo.
 
@@ -164,6 +164,7 @@ Abra a miniatura ou o título de um vídeo. Mova o ponteiro sobre a imagem para 
 ![Barra do player em repouso, com tempo, som e ferramentas](img/player.png)
 
 ### Controlar a reprodução
+- **Clique simples ou duplo** na imagem para pausar ou continuar uma vez. Funciona também no miniplayer, sem sair dele. Use **F** para tela cheia.
 - **K ou Espaço** pausa e continua. Os botões centrais permitem voltar ou avançar 10 segundos e trocar de vídeo.
 - Arraste o indicador na barra para escolher um ponto. Os números de **0 a 9** levam de 0% a 90% da duração. Use Home para voltar ao começo.
 - Passe o ponteiro sobre o **alto-falante** para ajustar o volume. Clique nele para silenciar ou restaurar o som.
@@ -515,6 +516,7 @@ Para controlar a reprodução, clique fora dos campos de texto. Se uma janela es
 
 ### Navegar e assistir
 - **Ctrl + L** leva à busca. **Enter** confirma e **Esc** fecha as sugestões.
+- **Clique simples ou duplo** na imagem para pausar ou continuar uma vez. Funciona também no miniplayer, sem sair dele. Use **F** para tela cheia.
 - **K ou Espaço** reproduz ou pausa. **J / L** voltam ou avançam 10 segundos. **Seta esquerda / direita** desloca 5 segundos.
 - **Shift + P / Shift + N** seleciona o vídeo anterior ou o próximo.
 - **Home / End** vai ao começo ou fim. **0 a 9** salta para décimos da duração. Por exemplo, 5 leva à metade.

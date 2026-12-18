@@ -1,6 +1,6 @@
 # Canal de atualizações
 
-O Worker de leitura atende GET e HEAD. Configure TICKET_KEY como segredo aleatório de 32 bytes no Worker de leitura. O manifesto é público. A versão 4.0.0 solicita um passe HMAC válido por 90 segundos, vinculado à versão e ao IP. O link sozinho retorna 403. O protocolo é aberto e outros clientes podem implementá-lo. O passe não permite publicar. Clientes anteriores precisam migrar uma vez por compilação. O aplicativo valida o manifesto com RSA e SHA-256 e compara o hash do instalador antes de executá-lo. O canal entrega o **instalador completo**.
+O Worker de leitura atende GET e HEAD. Configure TICKET_KEY como segredo aleatório de 32 bytes no Worker de leitura. O manifesto é público. A versão 4.0.1 solicita um passe HMAC válido por 90 segundos, vinculado à versão e ao IP. O link sozinho retorna 403. O protocolo é aberto e outros clientes podem implementá-lo. O passe não permite publicar. Clientes anteriores precisam migrar uma vez por compilação. O aplicativo valida o manifesto com RSA e SHA-256 e compara o hash do instalador antes de executá-lo. O canal entrega o **instalador completo**.
 
 ## Configurar um canal de distribuição próprio
 
@@ -16,14 +16,14 @@ Estes passos são para operadores de canais. Quem usa a build do mantenedor rece
 Incremente a versão x.y.z em AssemblyInfo.cs. Compile uma saída limpa. Teste o pacote. Copie [o modelo de notas](notes/3.10.34.json) para `update-worker/notes/x.y.z.json`. Use a data ISO do lançamento e textos de 1 a 3.000 caracteres em pt, en e es. Gere o manifesto da versão na raiz do checkout, por exemplo com estes parâmetros para uma próxima versão hipotética.
 
 ~~~powershell
-./update-worker/publish-r2-release.ps1 -Version 4.0.0 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
+./update-worker/publish-r2-release.ps1 -Version 4.0.1 -Installer ./dist/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -PrepareOnly
 ~~~
 
 Este comando precisa consultar o canal para conferir a versão. O arquivo `latest.json` é gerado ao lado do instalador. Se precisar alterar uma nota, gere o arquivo novamente. Editar o JSON final invalida a assinatura.
 
 | Ordem | Objeto no R2 | Conferência |
 | --- | --- | --- |
-| 1 | `4.0.0/InfinityTube-Setup.exe` | Confira o SHA-256 pelo publicador temporário antes de ativar |
+| 1 | `4.0.1/InfinityTube-Setup.exe` | Confira o SHA-256 pelo publicador temporário antes de ativar |
 | 2 | `latest.json` na raiz | GET /api/update deve retornar o manifesto gerado |
 
 Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $env:INFINITYTUBE_WRANGLER_JS`, apontando para o arquivo bin/wrangler.js do Wrangler autenticado. O publicador envia partes de 16 MiB, confere o download integral e só então muda o manifesto. Use um publicador por vez. Não reaproveite um número para outro binário. Limpe versões antigas apenas depois da validação. Ao baixar uma versão antiga já removida, confira atualizações outra vez.
@@ -33,7 +33,7 @@ Para automatizar os dois envios, substitua `-PrepareOnly` por `-WranglerScript $
 Use o mesmo publicador temporário com **-StageOnly** para gravar os dois arquivos em **staging/x.y.z/** e verificar os bytes com SHA-256. Essa operação exige o Wrangler e o endereço do publicador. Ela não altera o manifesto ativo. Não combine com **-PrepareOnly**, que gera o manifesto localmente.
 
 ~~~powershell
-./update-worker/publish-r2-release.ps1 -Version 4.0.0 -Installer ./dist/projeto/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -WranglerScript $env:INFINITYTUBE_WRANGLER_JS -StageOnly
+./update-worker/publish-r2-release.ps1 -Version 4.0.1 -Installer ./dist/projeto/InfinityTube-Setup.exe -SigningKey $env:INFINITYTUBE_SIGNING_KEY -WranglerScript $env:INFINITYTUBE_WRANGLER_JS -StageOnly
 ~~~
 
 O leitor do aplicativo não aceita o prefixo staging. Mantenha o bucket sem domínio público ou outra rota de leitura direta. Depois do teste, uma publicação sem **-StageOnly** envia o pacote para a rota de distribuição e exige um passe temporário para download. O passe é emitido sem login. O GitHub privado e a assinatura do manifesto não restringem essa rota. Para entregar exclusivamente a instalações autorizadas é necessário autenticar essas instalações no servidor.
@@ -52,3 +52,7 @@ O Worker retorna 503 se faltar o instalador referenciado ou se o manifesto apont
 3. Configure o canal HTTPS próprio, TICKET_KEY e o bucket privado. A edição personalizada usa -Independente. Para cada alteração nos arquivos verificados, gere uma nova assinatura e compile em uma saída vazia.
 4. O cliente apresenta a assinatura pública dos fontes, uma chave RSA gerada no Windows e uma prova assinada por pedido. O servidor valida a edição e a prova antes de emitir o passe e antes de entregar o pacote. Um registro access/ por chave impede repetição por escrita condicional. Para bloquear uma chave substitua seu registro por {"revoked":true}. Uma chave nova produz outro identificador.
 5. O manifesto é público. O pacote não pode ser baixado por link simples. Copiar o protocolo e a assinatura pública continua possível. O mecanismo não substitui atestação de processo. Não ofereça downloads anônimos para clientes 3.x.
+
+## Testar o cliente 4.0.1
+
+Para a edição do mantenedor, defina INFINITYTUBE_SIGNING_KEY antes de rodar compilar-projeto.ps1. O build chama sign-client.mjs depois da assinatura opcional do Windows. A chave fica no computador de publicação. Distribua somente a assinatura Tools/client.sig com a edição do mantenedor. Não inclua esse arquivo no repositório público. Para testar a lógica de clique e a declaração da edição, compile SurfaceProbe.cs com o csc do Framework64 em uma pasta de teste contendo uma cópia de InfinityTube.exe e de Tools. Execute a partir dessa pasta. O teste não envia dados de conta.

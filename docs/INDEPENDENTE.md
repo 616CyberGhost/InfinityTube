@@ -1,6 +1,6 @@
 # Compilar uma versão independente
 
-**4.0.0** · Windows x64 · Perfil independente
+**4.0.1** · Windows x64 · Perfil independente
 
 [Guia em PDF](compilar-independente.pdf) · [Versão do mantenedor](PROJETO.md) · [Manual](MANUAL.md)
 

@@ -1,5 +1,7 @@
 # InfinityTube para Windows x64
 
+No player e no PiP, um clique simples ou duplo na imagem pausa ou retoma uma vez. Use F para alternar a tela cheia.
+
 Projeto independente de portfólio. Use somente serviços, contas e conteúdo para os quais tenha autorização. Leia PRIVACY.md, TERMS.md e THIRD-PARTY.md antes de conectar uma conta ou compartilhar o pacote.
 
 [Cartilha ilustrada em PDF](docs/cartilha-infinitytube.pdf) · [Manual completo](docs/MANUAL.md)

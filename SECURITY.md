@@ -1,6 +1,8 @@
 # Segurança
 
-A versão atual é a 4.0.0. Relate problemas em privado pela opção **Report a vulnerability** na aba Security do GitHub. Se indisponível, peça um canal privado ao mantenedor sem revelar detalhes sensíveis em público.
+A edição do mantenedor verifica Tools/client.sig antes de solicitar pacotes. A edição compilável verifica a declaração de canal incorporada. São verificações locais e não constituem atestação remota. A assinatura do cliente não substitui Authenticode.
+
+A versão atual é a 4.0.1. Relate problemas em privado pela opção **Report a vulnerability** na aba Security do GitHub. Se indisponível, peça um canal privado ao mantenedor sem revelar detalhes sensíveis em público.
 
 Informe versão, plataforma, impacto e reprodução mínima com dados fictícios. Nunca inclua tokens, cookies, dados de contas, arquivos de configuração locais ou credenciais.
 

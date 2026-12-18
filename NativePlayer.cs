@@ -61,6 +61,20 @@ namespace YouTubeClient {
    if(handler!=null)handler("Não foi possível reproduzir o vídeo.");
   }
   public void LoadLocal(string file){string path=Path.GetFullPath(file);string ext=Path.GetExtension(path).ToLowerInvariant();if(path.StartsWith(@"\\")||!File.Exists(path)||!(ext==".mp4"||ext==".webm"||ext==".mkv"||ext==".m4v"||ext==".mov"||ext==".3gp"||ext==".mp3"))throw new ArgumentException("Arquivo de vídeo inválido.");startupFailed=false;pendingSeek=null;compatibleUrl=null;pendingLocal=true;pendingUrl=path;pendingAudio=null;pendingUserAgent=null;endSignaled=false;mediaLoaded=false;pendingSubtitle=null;subtitleWanted=false;if(context!=IntPtr.Zero)StartPendingMedia();}
+  [DllImport("user32.dll")] static extern uint GetDoubleClickTime();
+  [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
+  [DllImport("user32.dll")] static extern uint GetMessagePos();
+  int lastX,lastY,lastTick;bool pendingPair;
+  internal bool FirstSurfaceClick(int count,int tick,int x,int y,uint interval,int width,int height){
+   bool second=count==2||(count<=1&&pendingPair&&unchecked((uint)(tick-lastTick))<=interval&&
+    Math.Abs(x-lastX)<=width/2&&Math.Abs(y-lastY)<=height/2);
+   pendingPair=!second;lastTick=tick;lastX=x;lastY=y;
+   return !second;
+  }
+  public void SurfaceClick(int count){
+   uint pos=GetMessagePos();
+   if(FirstSurfaceClick(count,Environment.TickCount,(short)pos,(short)(pos>>16),GetDoubleClickTime(),GetSystemMetrics(36),GetSystemMetrics(37)))TogglePause();
+  }
   public void TogglePause(){if(context!=IntPtr.Zero)Command("cycle","pause");}
   public void Speed(double value){if(value<0.25||value>4)return;pendingSpeed=value;if(context!=IntPtr.Zero){SetProperty(context,"demuxer-readahead-secs",(60*Math.Max(1,value)).ToString(CultureInfo.InvariantCulture));SetProperty(context,"cache-pause-wait",Math.Max(.5,value*.5).ToString(CultureInfo.InvariantCulture));SetProperty(context,"speed",value.ToString(CultureInfo.InvariantCulture));}}
   public static string AudioFilterGraph(bool normalize,bool voice){var filters=new System.Collections.Generic.List<string>();if(voice){filters.Add("aformat=channel_layouts=stereo");filters.Add("dialoguenhance=original=0:enhance=2:voice=4");filters.Add("pan=stereo|c0=c0+0.65*c2|c1=c1+0.65*c2");filters.Add("highpass=f=70");filters.Add("equalizer=f=2500:t=q:w=1.2:g=3");}if(normalize){filters.Add("dynaudnorm=f=150:g=5:p=0.90:m=4:r=0.18");filters.Add("acompressor=threshold=0.125:ratio=4:attack=10:release=200:makeup=1.5:detection=rms");}if(normalize||voice)filters.Add("alimiter=limit=0.95:level=false:attack=5:release=100");return filters.Count==0?"":"lavfi=["+String.Join(",",filters)+"]";} public bool AudioEffects(bool normalize,bool voice){string graph=AudioFilterGraph(normalize,voice);if(context!=IntPtr.Zero&&SetProperty(context,"af",graph)<0){SetProperty(context,"af",AudioFilterGraph(normalizeAudio,voiceAudio));return false;}normalizeAudio=normalize;voiceAudio=voice;return true;}
@@ -72,7 +86,7 @@ namespace YouTubeClient {
   public void SubtitlesOff(){subtitleWanted=false;pendingSubtitle=null;if(context!=IntPtr.Zero)SetProperty(context,"sid","no");}
   protected override IntPtr WndProc(IntPtr window,int message,IntPtr wParam,IntPtr lParam,ref bool handled){
    if(message==0x200){var pointer=PointerMoved;if(pointer!=null)pointer();}
-   if(message==0x202){TogglePause();handled=true;}
+   if(message==0x202){SurfaceClick(0);handled=true;}
    if(message==0x100||message==0x104){int key=wParam.ToInt32();if((key==0x79||key==0x7A||key==70||key==73||key==77||key==65||key==66||key==82||key==83||key==84||key==86||key==219||key==221)&&(lParam.ToInt64()&0x40000000)!=0){handled=true;return IntPtr.Zero;}if(key>=48&&key<=57||key==67||key==74||key==75||key==76||key==77||key==70||key==73||key==38||key==40||key==36||key==35||key==78||key==80||key==65||key==66||key==82||key==83||key==84||key==86||key==219||key==221||key>=96&&key<=105){var shortcut=ShortcutRequested;if(shortcut!=null)shortcut(key);handled=true;return IntPtr.Zero;}if(key==0x79){var mode=WindowModeRequested;if(mode!=null)mode();handled=true;}else if(key==0x7A){var full=FullscreenRequested;if(full!=null)full();handled=true;}else if(key==27){var escape=EscapeRequested;if(escape!=null)escape();handled=true;}else if(key==32){TogglePause();handled=true;}else if(key==37){Seek(PositionSeconds-5);handled=true;}else if(key==39){Seek(PositionSeconds+5);handled=true;}}
    if(externalParent!=IntPtr.Zero&&message==0x0046&&lParam!=IntPtr.Zero){MiniClientRect rect;if(GetClientRect(externalParent,out rect)){var pos=(ExternalPosition)Marshal.PtrToStructure(lParam,typeof(ExternalPosition));pos.X=pos.Y=0;pos.Width=Math.Max(1,rect.Right-rect.Left);pos.Height=Math.Max(1,rect.Bottom-rect.Top);pos.Flags&=~3u;Marshal.StructureToPtr(pos,lParam,false);}handled=true;return IntPtr.Zero;}
    return base.WndProc(window,message,wParam,lParam,ref handled);

@@ -1,6 +1,6 @@
 # Compilar a versão do projeto
 
-**4.0.0** · Windows x64 · Perfil do mantenedor
+**4.0.1** · Windows x64 · Perfil do mantenedor
 
 [Guia em PDF](compilar-projeto.pdf) · [Versão independente](INDEPENDENTE.md) · [Manual](MANUAL.md)
 
@@ -58,6 +58,9 @@ Compilar é uma operação local. O script de compilação não cria releases ne
 - **GitHub público** recebe o código revisado, os recursos necessários, scripts, licenças e documentação. Exclua credenciais, sessões, arquivos temporários, dependências compiladas e pacotes de distribuição.
 - **Arquivo privado** guarda o instalador, o hash, a revisão dos fontes e os relatórios. Restrinja o acesso. Um registro de desktop incorporado pode ser recuperado por quem recebe o binário.
 - **Canal oficial de atualização** serve um instalador completo por HTTPS. Desde a 4.0.0 o servidor exige um passe de 90 segundos para iniciar o download. O protocolo é aberto e não comprova a identidade do programa.
+
+### Assinatura da edição
+Defina INFINITYTUBE_SIGNING_KEY com o caminho privado da chave do canal na sessão do mantenedor antes de compilar. O script sign-client.mjs gera Tools/client.sig. A edição compilada dos fontes sem registro privado confere a assinatura do canal incorporada ao cliente.
 
 ### Preparar uma versão nova
 1. Atualize a versão em AssemblyInfo.cs, a documentação e o histórico. Gere de novo os PDFs. Escreva notas datadas em português, inglês e espanhol no arquivo da versão em update-worker/notes.

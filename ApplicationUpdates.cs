@@ -19,6 +19,25 @@ namespace YouTubeClient {
  public sealed class AppUpdateEnvelope {public string Payload{get;set;}public string Signature{get;set;}}
  public static class SignedAppUpdate {
   const string PublicKeyXml="<RSAKeyValue><Modulus>rfGQa37BtDWV+k68FSWjiCOHluMdphR18WC441c7zx/2GAotnxX6KyxrxeLYKazozO5uxEWBwOCN2nCHy+MElNia5UBXt3LLq7dFGCRiexVYVvjGV/0le6ivGZsWas2tVR6TvyiL7zII732Ams5Dl8jvRAqXcC+fU0Babcu98DRSJFM/XwFngA2EZbjA0GXr0savF9tgRFzRvVh64Ds6GED1DWZCt6Rz49hZ2s6l556dcSB1XQtpfBama6wd8B0StqKtSvxCxSQoj0tg9DscDfEoU+19/EIerqVnRSelKncxrfbKf4dYd0pzYodZaYYCxp1aIt2EV4tZPNwrYNO6dYnXsI84vLvzx2JLNGTepi6QIEyzOv6SYkF1VOketRcPT8P1mGN4XzHHOEL+V4Y0yGOA4+cf8icXXeb585UeY5ivzf+x+Dn5ALxVGIono0pw3N+mGhYuVfMiYB+rq3rsISdtFtrATdUB/9q3yORpIeQzChYQetFdTOTh1fqZvpzb</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+  internal static void VerifyEdition(string grant){
+   var app=typeof(SignedAppUpdate).Assembly;
+   using(var stream=app.GetManifestResourceStream("InfinityTube.Channel")){
+    if(stream==null)throw new InvalidDataException();
+    using(var reader=new StreamReader(stream))if(reader.ReadToEnd().Trim()!=grant)throw new InvalidDataException();
+   }
+   var fields=grant.Split(':');
+   using(var rsa=new RSACryptoServiceProvider()){
+    rsa.FromXmlString(PublicKeyXml);
+    if(fields.Length!=2||!rsa.VerifyData(System.Text.Encoding.UTF8.GetBytes("InfinityTube:v4:"+fields[0]),"SHA256",Convert.FromBase64String(fields[1])))throw new InvalidDataException();
+#if SIGNED_PROJECT_PACKAGE
+    using(var sha=SHA256.Create())using(var file=File.OpenRead(app.Location)){
+     var hash=BitConverter.ToString(sha.ComputeHash(file)).Replace("-","").ToLowerInvariant();
+     var sig=File.ReadAllBytes(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Tools","client.sig"));
+     if(!rsa.VerifyData(System.Text.Encoding.UTF8.GetBytes("InfinityTube:exe:v1:"+hash),"SHA256",sig))throw new InvalidDataException();
+    }
+#endif
+   }
+  }
   public static bool MatchesDownloadRoute(string feed,string version,string download){Uri source,target;if(!Uri.TryCreate(feed,UriKind.Absolute,out source)||!Uri.TryCreate(download,UriKind.Absolute,out target)||source.Scheme!="https"||target.Scheme!="https"||!String.IsNullOrEmpty(target.UserInfo)||!String.IsNullOrEmpty(target.Query)||!String.IsNullOrEmpty(target.Fragment))return false;return source.Authority.Equals(target.Authority,StringComparison.OrdinalIgnoreCase)&&target.AbsolutePath=="/api/download/"+Uri.EscapeDataString(version??"")+"/InfinityTube-Setup.exe";}  public static AppUpdateManifest Parse(string json){return ParseWithKey(json,PublicKeyXml);}
   internal static AppUpdateManifest ParseWithKey(string json,string publicKey){var serializer=new JavaScriptSerializer{MaxJsonLength=65536};var envelope=serializer.Deserialize<AppUpdateEnvelope>(json);if(envelope==null||String.IsNullOrEmpty(envelope.Payload)||String.IsNullOrEmpty(envelope.Signature)||envelope.Payload.Length>32768)throw new InvalidDataException();using(var rsa=new RSACryptoServiceProvider()){rsa.FromXmlString(publicKey);if(!rsa.VerifyData(System.Text.Encoding.UTF8.GetBytes(envelope.Payload),"SHA256",Convert.FromBase64String(envelope.Signature)))throw new InvalidDataException();}return serializer.Deserialize<AppUpdateManifest>(envelope.Payload);}
  } public sealed class AppUpdateManifest {public string Version {get;set;}public string DownloadUrl {get;set;}public string Sha256 {get;set;}public string Notes {get;set;}
@@ -309,6 +328,7 @@ namespace YouTubeClient {
   static void SignUpdateRequest(HttpRequestMessage message,string feed){
    var grant=File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Tools","channel.txt")).Trim();
    if(!Regex.IsMatch(grant,@"^[0-9a-f]{64}:[A-Za-z0-9+/=]{300,800}$"))throw new InvalidDataException();
+   SignedAppUpdate.VerifyEdition(grant);
    string time=DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture),nonce=Guid.NewGuid().ToString("N");
    var uri=message.RequestUri;
    if(uri.Scheme!="https"||uri.Authority!=new Uri(feed).Authority)throw new InvalidDataException();

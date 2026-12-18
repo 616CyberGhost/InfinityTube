@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 4.0.1 · 18/12/2026
+
+Clique simples e duplo alternam a reprodução uma vez no player e no PiP. O gesto mantém o modo de exibição.
+
 ## 4.0.0 · 18/12/2026
 
 - Ações de conta abrem o painel de login. O início continua livre para uso local.

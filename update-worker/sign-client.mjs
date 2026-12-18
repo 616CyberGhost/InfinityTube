@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {createHash,createPrivateKey,sign,verify} from "node:crypto";
+import {join} from "node:path";
+const dir=process.argv[2];
+const key=createPrivateKey(readFileSync(process.env.INFINITYTUBE_SIGNING_KEY));
+const [id,cert]=readFileSync(join(dir,"Tools/channel.txt"),"utf8").trim().split(":");
+if(!verify("sha256",Buffer.from("InfinityTube:v4:"+id),key,Buffer.from(cert,"base64")))throw Error("Invalid channel");
+const hash=createHash("sha256").update(readFileSync(join(dir,"InfinityTube.exe"))).digest("hex");
+const signature=sign("sha256",Buffer.from("InfinityTube:exe:v1:"+hash),key);
+writeFileSync(join(dir,"Tools/client.sig"),signature);

@@ -2,7 +2,7 @@
 
 Cliente independente para Windows x64 desenvolvido em C# e WPF como projeto de estudo. A interface oferece português, inglês e espanhol. O aplicativo reúne busca, reprodução, playlists, favoritos, histórico, inscrições, envio de vídeos, legendas, comandos de voz e assistente opcional.
 
-**Versão de referência 4.0.0** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-4.0.0.md) · [Guia do usuário](LEIA-ME.md)
+**Versão de referência 4.0.1** · [Mudanças](CHANGELOG.md) · [Registro de releases](docs/RELEASE-HISTORY.md) · [Auditoria](docs/AUDIT-4.0.1.md) · [Guia do usuário](LEIA-ME.md)
 
 ## Usar o programa do mantenedor
 

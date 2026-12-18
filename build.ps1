@@ -61,6 +61,7 @@ if ($CanalDoProjeto -or (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.tx
  if($CanalDoProjeto -or (Get-Content "$PSScriptRoot/Tools/update-feed-url.local.txt" -Raw).Trim()){
   if(!(Test-Path $channel) -or !(Get-Content $channel -Raw).StartsWith($fingerprint+':')){throw 'Fontes fora da edição assinada. Compile com ./compilar.ps1 -Independente ou assine seu canal.'}
   Copy-Item $channel "$appDir/Tools/channel.txt"
+  $refs += "/resource:$channel,InfinityTube.Channel"
  }
 }
 $registration = $null
@@ -85,6 +86,7 @@ try {
   [IO.File]::WriteAllText($registration, $code)
   $sources += $registration
   $refs += '/define:DESKTOP_REGISTRATION'
+  if($CanalDoProjeto){$refs += '/define:SIGNED_PROJECT_PACKAGE'}
  }
  & $csc /nologo /target:winexe /platform:x64 /optimize+ /langversion:5 "/win32manifest:$PSScriptRoot\app.manifest" "/win32icon:$icon" "/out:$appDir\InfinityTube.exe" @refs @sources
  if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o aplicativo.' }
@@ -146,6 +148,11 @@ New-Item -Type Directory -Path $guide -Force | Out-Null
 Copy-Item -LiteralPath "$PSScriptRoot/docs/img" -Destination $guide -Recurse
 Copy-Item -LiteralPath "$PSScriptRoot/docs/MANUAL.md","$PSScriptRoot/docs/cartilha-infinitytube.pdf" -Destination $guide
 Set-InfinityTubeSignature (Join-Path $appDir 'InfinityTube.exe')
+if($OAuth -and $CanalDoProjeto){
+ if(!$env:INFINITYTUBE_SIGNING_KEY){throw 'Defina INFINITYTUBE_SIGNING_KEY para assinar o cliente do mantenedor.'}
+ & node "$PSScriptRoot/update-worker/sign-client.mjs" $appDir
+ if($LASTEXITCODE){throw 'Falha na assinatura da edição.'}
+}
 $inventory = Get-ChildItem -Path $appDir -File -Recurse | Where-Object { $_.Extension -in '.exe','.dll','.bin','.zip','.ttf' } | ForEach-Object {
     [ordered]@{ file=$_.FullName.Substring($appDir.Length+1).Replace('\','/'); bytes=$_.Length; sha256=(Get-FileHash -LiteralPath $_.FullName).Hash }
 }
