@@ -445,7 +445,7 @@ A resposta depende do que o aplicativo conseguiu ler e dos serviços disponívei
 Experimente “Pesquise notícias desta semana sobre ciência no Brasil” e depois “Quais foram as fontes?”. Quando houver referências recuperadas, confira os links e a data da publicação. Um resultado incompleto pode exigir uma pergunta com lugar, pessoa ou período mais específicos.
 
 ### Com e sem conexão
-O assistente online pode enviar ao servidor e ao Gemini a pergunta, contexto, idioma, fuso e dados do vídeo. Sem internet, tente instruções simples como “Como ativo legendas?” ou “Onde ficam os downloads?”. A pesquisa pública e a análise nova de um vídeo dependem da rede.
+O assistente online pode enviar ao serviço de processamento a pergunta, contexto, idioma, fuso e dados do vídeo. Sem internet, tente instruções simples como “Como ativo legendas?” ou “Onde ficam os downloads?”. A pesquisa pública e a análise nova de um vídeo dependem da rede.
 
 > **Cuide dos dados.** Evite enviar senhas, códigos de acesso, arquivos de conta e informações privadas. Revise as respostas antes de tomar decisões.
 
@@ -464,7 +464,7 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-Desde a 4.0.0, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do projeto, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
+Se você usa uma compilação dos fontes públicos, atualize por recompilação ou pelo serviço configurado para essa distribuição. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do projeto, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 

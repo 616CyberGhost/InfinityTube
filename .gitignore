@@ -31,3 +31,4 @@ latest.json
 
 *.dpapi
 *oauth*.json
+/Tools/channel.txt

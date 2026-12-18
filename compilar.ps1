@@ -5,7 +5,6 @@
 )
 $ErrorActionPreference = 'Stop'
 if($Independente -and $CanalDoProjeto){throw 'Escolha apenas um canal.'}
-if(!$Independente -and !$OAuth){$CanalDoProjeto=$true}
 if(!$CanalDoProjeto -and (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")){
  $url=(Get-Content "$PSScriptRoot/Tools/update-feed-url.local.txt" -Raw)
  if($url -match 'infinitytube-updates[.]infinitytube-app[.]workers[.]dev'){throw 'Use seu próprio canal de atualizações.'}

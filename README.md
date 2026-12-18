@@ -10,7 +10,7 @@ Escolha como pretende usar o código. Abra o PowerShell 7.4 ou mais recente na r
 
 | Objetivo | Comando | Instruções |
 | --- | --- | --- |
-| Compilar a edição de referência e receber atualizações pelo app | `./compilar.ps1 -Testar` | [Guia](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
+| Compilar a edição de referência | `./compilar.ps1 -Testar` | [Guia](docs/PROJETO.md) · [PDF](docs/compilar-projeto.pdf) |
 | Modificar o programa e manter a própria versão | `./compilar.ps1 -Independente -Testar` | [Guia](docs/INDEPENDENTE.md) · [PDF](docs/compilar-independente.pdf) |
 
 Abra com `./abrir.ps1`. A pesquisa pública e as funções locais dispensam login. Para usar uma conta Google sem incorporar credenciais à compilação, abra a cópia com seu registro de desktop conforme o [guia de configuração](docs/INDEPENDENTE.md). Consulte os [pré-requisitos](docs/BUILD.md) antes de compilar.
@@ -22,7 +22,6 @@ Abra com `./abrir.ps1`. A pesquisa pública e as funções locais dispensam logi
 | Aprender a usar o aplicativo | [Cartilha ilustrada em PDF](docs/cartilha-infinitytube.pdf) · [Manual completo](docs/MANUAL.md) |
 | Conferir permissões de conta e preparar a análise do Google | [Markdown](docs/GOOGLE-CLOUD.md) · [PDF](docs/google-cloud.pdf) |
 | Entender o cliente e os serviços | [Arquitetura](docs/ARCHITECTURE.md) |
-| Configurar o assistente | [Servidor de IA](ai-proxy/README.md) |
 | Configurar atualizações da sua versão | [Atualizações](update-worker/README.md) |
 | Enviar uma contribuição ou comunicar um problema | [Contribuição](CONTRIBUTING.md) · [Segurança](SECURITY.md) |
 | Entender o uso de dados | [Privacidade](PRIVACY.md) · [Condições de uso](TERMS.md) |

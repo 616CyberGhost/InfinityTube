@@ -73,10 +73,10 @@ O instalador fica em **dist/propria/InfinityTube-Setup.exe**. Um cliente desktop
 
 ## 04. Configurar serviços e distribuir
 
-Para receber pacotes oficiais use ./compilar.ps1 sem parâmetros. Alterações próprias exigem -Independente e servidor próprio ou recompilação. O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do projeto não é oferecido automaticamente a essas cópias.
+As compilações públicas recebem novas versões por recompilação ou por um serviço de atualização próprio. Alterações próprias exigem -Independente e servidor próprio ou recompilação. O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do projeto não é oferecido automaticamente a essas cópias.
 
 ### Isolar uma versão modificada
-Para atualizar, selecione a nova versão dos fontes e repita a compilação em outra pasta. Guarde o registro OAuth e as configurações locais fora do Git. Para desativar também a IA online, crie o arquivo vazio abaixo antes de compilar.
+Para atualizar, selecione a nova versão dos fontes e repita a compilação em outra pasta. Guarde o registro OAuth e as configurações locais fora do Git. Para desativar também a assistente online, crie o arquivo vazio abaixo antes de compilar.
 
 ~~~powershell
 

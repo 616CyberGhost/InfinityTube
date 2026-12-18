@@ -47,7 +47,7 @@ Use um canal de teste sob seu controle, um vídeo próprio e uma conta sem infor
 1. Mostre a versão do aplicativo e o botão de login. Selecione o idioma **English** na tela de consentimento do Google. Mostre a identidade do app, as permissões completas e o retorno ao perfil conectado. Proteja senhas, códigos e informações de sessão.
 2. Demonstre a leitura do canal, inscrições e playlists. Mostre as ações em um item de teste, incluindo adicionar e retirar um vídeo de uma playlist. Explique o que o usuário acionou e qual dado foi alterado.
 3. Demonstre comentário e resposta com dados de teste, envio privado de vídeo próprio e escolha de miniatura. Mostre os pontos de acesso adicionais à autorização e as funções que usam o histórico. Distinga o que fica no PC do que depende da conta.
-4. Mostre as opções de saída, exclusão de dados locais e [revogação de acesso](https://myaccount.google.com/permissions). Explique os dados que chegam ao servidor de IA. Confira o [roteiro exigido pelo Google](https://support.google.com/cloud/answer/13804565?hl=en).
+4. Mostre as opções de saída, exclusão de dados locais e [revogação de acesso](https://myaccount.google.com/permissions). Explique os dados que chegam ao serviço do assistente. Confira o [roteiro exigido pelo Google](https://support.google.com/cloud/answer/13804565?hl=en).
 
 ### Conferência final
 Abra o link de demonstração em uma janela sem login para verificar o acesso dos revisores. Preencha justificativas verdadeiras, anexe o link e confira as informações antes de enviar a solicitação. Registre a data, a versão e o resultado. Depois da decisão, repita o teste com uma conta autorizada e sem concessão anterior.

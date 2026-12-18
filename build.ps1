@@ -48,6 +48,9 @@ function Set-InfinityTubeSignature([string]$Target) {
 }
 # Only the reviewed source set can use the signed project channel through this build script.
 $channel = Join-Path $PSScriptRoot 'Tools/channel.txt'
+if($CanalDoProjeto -and !$OAuth -and $env:INFINITYTUBE_PRINT_BUILD_HASH -ne '1'){
+ throw 'A distribuição do projeto exige o registro de compilação autorizado.'
+}
 if ($CanalDoProjeto -or (Test-Path "$PSScriptRoot/Tools/update-feed-url.local.txt")) {
  $files = @($sources) + @("$PSScriptRoot/Main.xaml","$PSScriptRoot/InfinityTube.exe.config","$PSScriptRoot/Setup.cs","$PSScriptRoot/Plugins/native-account/yt_dlp_plugins/extractor/native_account.py")
  $hashes = foreach($file in $files){
@@ -100,6 +103,10 @@ Copy-Item $icon (Join-Path $appDir 'InfinityTube.ico') -Force
 Copy-Item (Join-Path $DepsRoot 'mpv\libmpv-2.dll'), (Join-Path $DepsRoot 'yt-dlp.exe'), (Join-Path $DepsRoot 'qjs.exe') (Join-Path $appDir 'Tools') -Force
 foreach($name in 'assistant-proxy-url','update-feed-url'){
  $custom=Join-Path $PSScriptRoot "Tools/$name.local.txt"
+ if($name -eq 'update-feed-url' -and !$CanalDoProjeto -and (Test-Path -LiteralPath $custom)){
+  $configuredUrl = Get-Content -LiteralPath $custom -Raw
+  if($configuredUrl -match 'infinitytube-updates[.]infinitytube-app[.]workers[.]dev'){throw 'Configure um serviço de atualização próprio.'}
+ }
  if($name -eq 'update-feed-url' -and !$CanalDoProjeto -and !(Test-Path -LiteralPath $custom)){
   # A personal build must not silently switch to the maintainer's distribution.
   [IO.File]::WriteAllText((Join-Path $appDir 'Tools/update-feed-url.txt'),'')

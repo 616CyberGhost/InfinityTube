@@ -6,7 +6,7 @@
 
 ## 01. Preparar o computador
 
-Esta opção acompanha as atualizações do InfinityTube. Para personalizar o código, siga o guia da versão independente.
+Esta opção compila o código público. O atualizador fica desativado por padrão. Para personalizar o código, siga o guia da versão independente.
 
 ### Requisitos
 
@@ -16,14 +16,14 @@ Esta opção acompanha as atualizações do InfinityTube. Para personalizar o c�
 
 ### Obter os fontes
 
-No [GitHub](https://github.com/616CyberGhost/InfinityTube), selecione a tag v4.0.1 e escolha Code → Download ZIP. Extraia todo o conteúdo. Abra o PowerShell na pasta que contém compilar.ps1.
+No [GitHub](https://github.com/616CyberGhost/InfinityTube), selecione o ramo main e escolha Code → Download ZIP. Extraia todo o conteúdo. Abra o PowerShell na pasta que contém compilar.ps1.
 
 Com Git instalado, você também pode usar estes comandos.
 
 ~~~powershell
 git clone https://github.com/616CyberGhost/InfinityTube.git
 cd InfinityTube
-git switch --detach v4.0.1
+git switch main
 ~~~
 
 ## 02. Compilar e abrir
@@ -60,7 +60,7 @@ A compilação de referência não inclui registro OAuth de desktop. Para inicia
 
 ### Atualizações
 
-O aplicativo consulta novidades automaticamente. Para conferir na hora, abra Configurações → Atualizações → Verificar agora. Revise as notas antes de escolher Instalar. A atualização pode substituir alterações locais.
+Atualize sua cópia baixando os fontes mais recentes e compilando em outra pasta. Se quiser entregar atualizações pelo aplicativo, configure um serviço próprio conforme o [guia de distribuição](../update-worker/README.md).
 
 ### Se houver erro
 

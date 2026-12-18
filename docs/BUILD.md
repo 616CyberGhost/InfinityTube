@@ -4,7 +4,7 @@
 
 Escolha a edição conforme seu objetivo. Use PowerShell 7.4 ou superior no Windows x64.
 
-- [Edição de referência](PROJETO.md) · [PDF](compilar-projeto.pdf). Use **./compilar.ps1 -Testar** para acompanhar o projeto.
+- [Edição de referência](PROJETO.md) · [PDF](compilar-projeto.pdf). Use **./compilar.ps1 -Testar** para compilar os fontes públicos.
 - [Versão independente](INDEPENDENTE.md) · [PDF](compilar-independente.pdf). Use **./compilar.ps1 -Independente -Testar** para manter alterações próprias.
 - [Conta Google](GOOGLE-CLOUD.md) · [PDF](google-cloud.pdf). Configure o login da sua distribuição.
 
