@@ -12,7 +12,7 @@
 | Assistente | LocalAssistant.cs, AssistantProxy.cs, ai-proxy/src/index.js | Ajuda local, conversa, pesquisa e síntese online |
 | Distribuição | ApplicationUpdates.cs, Setup.cs, update-worker/ | Manifesto, download, verificação, troca e retorno após falha |
 
-O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. O perfil do mantenedor configura ambos os endereços. O comando compilar.ps1 usa o mesmo canal por padrão. A opção -Independente usa o assistente e deixa o canal de atualização vazio por padrão. Uma substituição local vazia desativa o respectivo serviço.
+O cliente executa no perfil do Windows. Os serviços do assistente e de atualizações são Workers separados. Uma indisponibilidade no servidor de versões não exige novo login do usuário. O comando compilar.ps1 usa o mesmo canal por padrão. A opção -Independente usa o assistente e deixa o canal de atualização vazio por padrão. Uma substituição local vazia desativa o respectivo serviço.
 
 ## Perfis de compilação
 

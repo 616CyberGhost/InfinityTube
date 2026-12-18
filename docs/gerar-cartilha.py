@@ -180,7 +180,7 @@ if __name__=='__main__':
              ['Conheça os controles do aplicativo em 30 capítulos.','As telas de demonstração usam dados fictícios.'])
     generate('GOOGLE-CLOUD','google-cloud','Conta Google','Permissões e verificação',
              ['Confira o acesso solicitado pelo InfinityTube.','Prepare o Console, a demonstração e a revisão.'])
-    generate('PROJETO','compilar-projeto','Compilar o InfinityTube','Perfil do mantenedor',
-             ['Use o registro de computador já autorizado pelo projeto.','Confira a versão, o pacote e o canal de atualização.'])
+    generate('PROJETO','compilar-projeto','Compilar o InfinityTube','Edição de referência',
+             ['Prepare o Windows e compile a partir dos fontes.','Confira a versão, o pacote e o canal de atualização.'])
     generate('INDEPENDENTE','compilar-independente','Compilar o InfinityTube','Versão independente',
              ['Crie uma cópia local e configure o seu próprio cliente.','Escolha os serviços e valide a sua distribuição.'])

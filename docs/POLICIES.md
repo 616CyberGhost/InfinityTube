@@ -10,7 +10,7 @@ Referência da versão 4.0.1, 18 de dezembro de 2026. Esta é uma lista de decis
 | Métricas e IA | Distinguir estimativas, dados da API e conteúdo gerado. Revisar os limites para dados derivados, armazenamento e envio ao provedor de IA. Garantir transparência e direitos de uso antes de transmitir informações ou legendas. |
 | Nome e marca | Preservar autoria e independência. Avaliar o nome e a arte em conjunto conforme as [diretrizes de marca](https://developers.google.com/youtube/terms/branding-guidelines). Não presumir que um aviso ou o uso de um termo isolado resolve o risco de associação. |
 | Privacidade | Identificar controlador, canal de contato, finalidade, base legal, retenção, exclusão e transferências. Validar revogação, eliminação e prazos da API. Revisar a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e os [termos de dados do Google](https://developers.google.com/terms/api-services-user-data-policy). |
-| Binários | Reunir avisos, licenças e fontes correspondentes às versões distribuídas, inclusive componentes transitivos e scripts exigidos pela [GPLv3 seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6). Ver [inventário](../THIRD-PARTY.md). O protocolo aberto de download não garante exclusividade de cliente. |
+| Binários | Reunir avisos, licenças e fontes correspondentes às versões distribuídas, inclusive componentes transitivos e scripts exigidos pela [GPLv3 seção 6](https://www.gnu.org/licenses/gpl-3.0.html#section6). Ver [inventário](../THIRD-PARTY.md). |
 
 ## Bases jurídicas brasileiras
 
@@ -29,3 +29,25 @@ O repositório separa credenciais, dados de usuários e artefatos. Não foi demo
 - Para cada finalidade, documente base de tratamento, necessidade, retenção, canal de exercício de direitos e operadores. Inclua identificadores de atualização, conteúdo do chat e transferências internacionais na avaliação dos arts. 6, 7, 9, 18, 33 e 46 da LGPD. A autorização OAuth não cobre automaticamente outros tratamentos.
 - Preserve a licença de cada dependência e disponibilize o código correspondente quando exigido, inclusive ao entregar atualizações privadas. Separe os direitos sobre código, marcas e conteúdo. Acesso gratuito e uso acadêmico não regularizam sozinhos a distribuição.
 - Registre evidências de consentimento e revisão de escopos antes de anunciar login irrestrito. Reavalie downloads, áudio separado, métricas derivadas e métodos internos antes de distribuir a terceiros. Não há aprovação jurídica ou do provedor implícita nesta versão.
+
+## Como avaliar uma distribuição própria
+
+### Código, componentes e marcas
+
+A [Lei do Software, arts. 2º e 9º](https://www.planalto.gov.br/ccivil_03/leis/l9609.htm) trata da proteção do programa e do licenciamento. Para reutilizar as partes cobertas pela MIT, conserve o aviso de direitos autorais e o texto de permissão nas cópias ou partes substanciais. Consulte a [licença do projeto](../LICENSE.txt). Verifique separadamente a autorização sobre imagens, fontes, ícones, nomes e demais componentes. Identifique claramente versões alteradas e seu responsável.
+
+Antes de entregar um pacote, registre nome, versão, origem, licença, modificações e forma de acesso ao código correspondente de cada dependência. Para componentes GPL, confira as condições concretas da [seção 6 da GPLv3](https://www.gnu.org/licenses/gpl-3.0.html#section6), quando aplicável. Uma referência genérica ao repositório de terceiros pode não identificar as fontes da versão distribuída. Conserve as instruções necessárias para reconstruí-la.
+
+### Conteúdo e contratos de plataforma
+
+Para cada operação, avalie separadamente o direito de usar a obra e a autorização contratual do serviço. A [Lei de Direitos Autorais, arts. 29 e 46](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm) distingue modalidades de uso e limitações legais. A finalidade acadêmica não constitui autorização geral para copiar uma obra integral.
+
+As [políticas dos serviços de API](https://developers.google.com/youtube/terms/developer-policies) estabelecem restrições próprias para armazenamento de conteúdo audiovisual, separação de áudio e reprodução em segundo plano. Obtenha as autorizações exigidas antes de oferecer essas funções. Quando não puder demonstrar a permissão, exclua a função da distribuição ou use uma alternativa autorizada. Uma autorização OAuth concede acesso técnico dentro do escopo aceito, sem substituir direitos autorais ou permissões contratuais.
+
+### Privacidade e atendimento aos titulares
+
+Documente separadamente dados que permanecem no computador e dados tratados nos serviços. Para cada finalidade indique responsável, destinatários, fundamento legal, retenção e forma de exclusão. Garanta um canal de atendimento para os direitos do art. 18 da [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm). Revogar uma autorização de conta não remove automaticamente cópias locais nem pedidos enviados a terceiros.
+
+Ao contratar infraestrutura ou IA no exterior, verifique se há transferência internacional. Registre o mecanismo aplicável conforme o art. 33 e a [orientação da ANPD sobre transferências internacionais](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados). Estabeleça também procedimentos de resposta a incidentes, avaliação de risco e comunicação quando exigida pelo art. 48.
+
+Este roteiro apoia a revisão de cada distribuição. Ele não comprova a regularidade de uma implantação específica.

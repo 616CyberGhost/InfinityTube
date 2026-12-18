@@ -39,12 +39,12 @@ Este manual acompanha a [cartilha ilustrada em PDF](cartilha-infinitytube.pdf). 
 
 ## 01. Instalar e começar
 
-O instalador do mantenedor inclui o aplicativo, os componentes de reprodução, os recursos de voz e os guias. O acesso à conta depende da autorização do Google.
+O instalador do projeto inclui o aplicativo, os componentes de reprodução, os recursos de voz e os guias. O acesso à conta depende da autorização do Google.
 
 ![Login em Configurações antes de conectar uma conta](img/conta.png)
 
 ### Primeira abertura
-1. No Windows x64, feche outras cópias do InfinityTube. Execute o instalador recebido do mantenedor. Confira o destino e escolha se deseja criar um atalho na área de trabalho.
+1. No Windows x64, feche outras cópias do InfinityTube. Execute o instalador recebido do projeto. Confira o destino e escolha se deseja criar um atalho na área de trabalho.
 2. Clique em **Instalar** e aguarde a conclusão. Deixe **Abrir InfinityTube ao concluir** marcado para iniciar imediatamente e clique em **Concluir**.
 3. A abertura leva ao **Início**. A busca pública, a reprodução disponível, os favoritos locais e os downloads permitidos funcionam sem login. Ações de conta abrem um convite que pode ser fechado.
 
@@ -464,13 +464,13 @@ Clique na engrenagem do cabeçalho. Role a página para acessar as seções de i
 
 ## 26. Atualizar e instalar
 
-Desde a 4.0.0, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do mantenedor, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
+Desde a 4.0.0, compile uma vez com ./compilar.ps1 para migrar de uma versão antiga. Sem convites ou conta Google, a edição oficial recebe atualizações. Na compilação padrão e na do projeto, o InfinityTube verifica o canal ao abrir e a cada seis horas. A instalação exige um clique em **Instalar**. Nas cópias independentes sem canal, atualize recompilando os fontes do GitHub.
 
 ![Aviso de pacote validado exibido junto ao ícone de atualização](img/atualizacao-pronta.png)
 
 ### Como ler o aviso
 - **Atualização disponível** indica uma versão mais nova que ainda precisa ser baixada ou verificada. Clique em **Baixar** se necessário. A preferência antiga de download automático continua valendo.
-- **Atualização pronta** aparece quando o pacote foi validado. Se o instalador já estiver no PC, o app confere o manifesto online e o arquivo antes de mostrar esse aviso na abertura.
+- **Atualização pronta** aparece quando o pacote foi validado. Se o instalador já estiver no PC, o app confere a versão disponível e o arquivo antes de mostrar esse aviso na abertura.
 - O aviso dura **8 segundos** e aparece no máximo uma vez por execução. Pode surgir mais tarde se a primeira detecção ocorrer depois da abertura. Se estiver visível ao fim do download, muda no mesmo lugar. Depois de fechado, fica o ponto vermelho.
 
 ### Ver as notas e instalar
@@ -488,7 +488,7 @@ Em **Configurações → Atualizações**, confira a versão em execução. Nas 
 - **Já baixei e fechei o aviso.** Clique nas setas circulares com o ponto vermelho. Se desligar e abrir o aplicativo novamente, ele poderá avisar uma vez nessa nova execução.
 - **Abri o instalador e cancelei.** O pacote pode permanecer no PC. Compare a versão em execução com a oferecida. Só abrir o instalador não atualiza o programa.
 - **O aviso não apareceu.** Verifique sua conexão. Uma falha silenciosa pode antecipar a próxima consulta para 15 minutos. Se já estiver na mesma versão, a consulta automática não exibe um aviso de novidade.
-- **O arquivo não passou na verificação.** Use o ícone para consultar e baixar novamente. O app compara a assinatura do manifesto e o SHA-256 do arquivo. Evite executar um pacote rejeitado.
+- **O arquivo não passou na verificação.** Use o ícone para consultar e baixar novamente. Evite executar um pacote rejeitado.
 
 > **Depois da troca.** Confira a versão em Configurações. Se continuar antiga, confira se o atalho que você abriu aponta para a pasta instalada ou para outra cópia.
 

@@ -6,7 +6,7 @@
 
 ## 01. Conferir a solicitação do app
 
-O usuário final da distribuição do mantenedor entra com a própria conta. A configuração abaixo cabe ao responsável pelo cliente de computador. Uma cópia independente precisa do registro do seu próprio projeto para oferecer login.
+O usuário final da distribuição do projeto entra com a própria conta. A configuração abaixo cabe ao responsável pelo cliente de computador. Uma cópia independente precisa do registro do seu próprio projeto para oferecer login.
 
 ### Permissões da versão 4.0.1
 - **https://www.googleapis.com/auth/youtube** permite gerenciar a conta. O InfinityTube verifica esse escopo ao habilitar o histórico da conta. Essa é uma condição do código. A API pública não documenta a inclusão de reproduções no histórico. Validar com o provedor se essa integração é permitida antes de oferecê-la.

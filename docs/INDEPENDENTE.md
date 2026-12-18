@@ -2,16 +2,16 @@
 
 **4.0.1** · Windows x64 · Perfil independente
 
-[Guia em PDF](compilar-independente.pdf) · [Versão do mantenedor](PROJETO.md) · [Manual](MANUAL.md)
+[Guia em PDF](compilar-independente.pdf) · [Edição de referência](PROJETO.md) · [Manual](MANUAL.md)
 
 ## 01. Primeira compilação
 
-Comece por uma cópia limpa dos [fontes do InfinityTube](https://github.com/616CyberGhost/InfinityTube). Para reproduzir uma versão, selecione a revisão correspondente. Quem recebeu o instalador do mantenedor pode ir direto ao [manual](MANUAL.md).
+Comece por uma cópia limpa dos [fontes do InfinityTube](https://github.com/616CyberGhost/InfinityTube). Para reproduzir uma versão, selecione a revisão correspondente. Quem recebeu o instalador do projeto pode ir direto ao [manual](MANUAL.md).
 
 ### Preparar o Windows
 1. Use Windows x64, PowerShell 7, .NET Framework 4.8 com o compilador Framework64 e WebView2 Runtime. Reserve alguns GB e conecte o computador à internet.
 2. Para os testes dos serviços, instale Node.js com fetch e Web Crypto. Na validação do projeto foi usado o Node.js 26.15.0.
-3. Abra o PowerShell 7 na pasta que contém compilar.ps1. Revise os scripts e os avisos de [componentes externos](../THIRD-PARTY.md).
+3. Abra o PowerShell 7.4 na pasta que contém compilar.ps1. Revise os scripts e os avisos de [componentes externos](../THIRD-PARTY.md).
 
 ~~~powershell
 ./compilar.ps1 -Independente -Testar
@@ -73,7 +73,7 @@ O instalador fica em **dist/propria/InfinityTube-Setup.exe**. Um cliente desktop
 
 ## 04. Configurar serviços e distribuir
 
-Para receber pacotes oficiais use ./compilar.ps1 sem parâmetros. Alterações próprias exigem -Independente e servidor próprio ou recompilação. O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do mantenedor não é oferecido automaticamente a essas cópias.
+Para receber pacotes oficiais use ./compilar.ps1 sem parâmetros. Alterações próprias exigem -Independente e servidor próprio ou recompilação. O assistente usa o endereço do InfinityTube por padrão. As cópias independentes são atualizadas pela recompilação dos fontes. O instalador do projeto não é oferecido automaticamente a essas cópias.
 
 ### Isolar uma versão modificada
 Para atualizar, selecione a nova versão dos fontes e repita a compilação em outra pasta. Guarde o registro OAuth e as configurações locais fora do Git. Para desativar também a IA online, crie o arquivo vazio abaixo antes de compilar.

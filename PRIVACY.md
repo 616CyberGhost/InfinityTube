@@ -11,7 +11,7 @@ Revisão de 18 de dezembro de 2026. Este arquivo descreve o código da versão 4
 
 Novas autorizações solicitam os escopos youtube e youtube.force-ssl para a gestão da conta, do canal e das interações. O operador deve revisar o uso de interfaces internas antes de publicar o serviço.
 
-O arquivo desktop.dpapi na pasta de compilação do mantenedor representa o registro da aplicação. Os dados de login de usuários não fazem parte desse arquivo nem dos guias do programa.
+O registro de um aplicativo identifica o cliente de software. Cada pessoa usa sua própria conta e concede acesso no navegador.
 
 ## Serviços externos
 
@@ -34,4 +34,4 @@ Quando a LGPD se aplicar, o operador deve documentar a hipótese legal para cada
 
 ## Canal de atualização
 
-O Windows gera uma chave RSA local por usuário e servidor. O serviço recebe chave pública, identificador pseudônimo derivado dela, assinatura da edição, IP, horário e identificador aleatório de requisição. O serviço conserva o último estado de prevenção de repetição por chave no R2. Entradas antigas perdem validade em até 180 segundos e são substituídas no próximo acesso. O último registro pode permanecer até exclusão administrativa. O protocolo não usa login, cookies, e-mail nem histórico de vídeos. Contas Google diferentes no mesmo perfil do Windows podem compartilhar dados locais. Para separar usuários do computador, use perfis do Windows distintos.
+A verificação automática usa um identificador pseudônimo por perfil do Windows, uma chave pública, a identificação da edição, o horário do pedido e o IP. A finalidade é validar solicitações e evitar repetições. Os dados de pedidos anteriores perdem validade em até 180 segundos e são substituídos no próximo acesso. O último registro pode permanecer até exclusão administrativa. A atualização dispensa login, e-mail, cookies e histórico de vídeos. Para separar os dados locais de diferentes pessoas, use perfis do Windows distintos.

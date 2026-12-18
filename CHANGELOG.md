@@ -7,7 +7,7 @@ Clique simples e duplo alternam a reprodução uma vez no player e no PiP. O ges
 ## 4.0.0 · 18/12/2026
 
 - Ações de conta abrem o painel de login. O início continua livre para uso local.
-- Atualização sem aprovação manual, com prova por instalação e assinatura de edição. Versões independentes precisam do próprio canal.
+- Atualização sem aprovação manual, com verificação da edição. Versões independentes precisam do próprio canal.
 
 ## 3.10.40 · 17/12/2026
 
@@ -16,7 +16,7 @@ Atualizador ativo na compilação padrão. O app solicita autorização temporá
 ## 3.10.39 · 17 de dezembro de 2026
 
 - Os novos logins usam a mesma lista de duas permissões. As sessões de versões anteriores continuam legíveis. [Guia de verificação](docs/GOOGLE-CLOUD.md).
-- A compilação independente deixa o atualizador desligado até que o responsável configure um canal. O pacote do mantenedor conserva a consulta no próprio app.
+- A compilação independente deixa o atualizador desligado até que o responsável configure um canal. O pacote do projeto conserva a consulta no próprio app.
 - Os eventos de interface acompanham as tarefas de atualização e verificam a página antes de reposicionar a rolagem. O monitor do envio libera a inscrição também em caso de falha.
 - O processo de compilação aceita assinatura opcional do Windows. O manifesto de atualização continua separado.
 
